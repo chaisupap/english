@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>รวมสูตร English Grammar 16 บทเรียน — Interactive Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fbeae8;
+      --focus: #1f4e5f;
+      --backdrop: rgba(23, 24, 26, 0.45);
+
+      /* Fonts (Noto Sans Thai first for Thai legibility) */
+      --font-headline: 'Noto Sans Thai', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Thai', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.04em;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Side Navigation */
+    .sidebar {
+      background: var(--surface-container);
+      border-right: var(--card-border);
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand-block {
+      border-top: 3px solid var(--outline);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) 0 var(--space-md);
+    }
+    .brand-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-xs);
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .nav-search-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      min-height: 44px;
+    }
+    .select-input {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.55rem 0.65rem;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-align: center;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--badge-radius);
+      padding: 0.1rem 0.25rem;
+    }
+    .nav-btn.active .nav-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .nav-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nav-status {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .nav-status.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .nav-btn.active .nav-status {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Mobile Header & Drawer */
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .sidebar-close-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 40;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* Main Content */
+    .main-area {
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      max-width: 1020px;
+      width: 100%;
+    }
+
+    /* Dossier Bar & Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Voice & Audio Control Panel */
+    .voice-toolbar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .voice-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .voice-status-note {
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover { background: var(--warning-bg); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Play Audio Button */
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .play-btn:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .play-btn.speaking {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .figure-val {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .figure-sub {
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Headings */
+    .page-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+    }
+    .standfirst {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    /* Lesson Cards & Content */
+    .section-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .subtopic-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .subtopic-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .formula-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+    .formula-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      min-width: 110px;
+    }
+    .formula-code {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .warning-note {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Vocabulary IPA Grid */
+    .vocab-section-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .vocab-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.4rem 0.5rem 0.4rem 0.75rem;
+    }
+    .vocab-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .vocab-word {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .vocab-ipa {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--secondary);
+    }
+    .vocab-meaning {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Example Sentences List */
+    .examples-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .example-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: 0.65rem 0.85rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .example-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .example-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .example-en {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+    .example-th {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Grammar Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+    }
+    .grammar-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-bottom: var(--section-rule);
+      font-weight: 700;
+    }
+    .grammar-table td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .grammar-table tr:last-child td { border-bottom: none; }
+    .overview-row-btn {
+      background: transparent;
+      border: none;
+      color: var(--secondary);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      padding: 0.25rem 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .overview-row-btn:hover { color: var(--primary); }
+
+    /* Quick Check Quiz */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .quiz-score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .quiz-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-q-text {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .quiz-opt-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .quiz-explanation {
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .quiz-explanation.ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-explanation.bad {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Lesson Footer Navigation */
+    .lesson-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+    }
+    .inline-msg {
+      font-size: 0.85rem;
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .footer-source {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-lg);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .mobile-topbar {
+        display: flex;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(310px, 86vw);
+        z-index: 50;
+        transform: translateX(-105%);
+        transition: transform var(--dur-short) var(--ease-out);
+        box-shadow: 4px 0 24px var(--backdrop);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-close-btn {
+        display: inline-flex;
+      }
+      .voice-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main-area {
+        padding: var(--space-md);
+      }
+      .section-card, .quiz-panel {
+        padding: var(--space-md);
+      }
+      .example-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleSidebar(true)" aria-expanded="false" aria-controls="sidebar-nav">
+      <i data-lucide="menu" aria-hidden="true"></i>
+      <span>เมนู 16 บทเรียน</span>
+    </button>
+    <span class="dossier-meta" id="mobile-current-label">ภาพรวมทั้งหมด</span>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar-nav" aria-label="สารบัญบทเรียนไวยากรณ์ภาษาอังกฤษ">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-sm);">
+        <div class="brand-block" style="flex:1;">
+          <span class="brand-pill">GRAMMAR DOSSIER</span>
+          <h2 class="brand-title">รวมสูตร Grammar 16 บท</h2>
+          <p class="brand-sub">สอบครั้งเดียว ผ่าน · ฉบับสมบูรณ์</p>
+        </div>
+        <button type="button" class="sidebar-close-btn" onclick="toggleSidebar(false)" aria-label="ปิดเมนู">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-search-wrap">
+        <label for="lesson-filter-input" class="field-label">ค้นหาหัวข้อ / คำสำคัญ</label>
+        <input id="lesson-filter-input" type="text" class="text-input" placeholder="เช่น Tense, used to, who..." oninput="filterNav(this.value)">
+      </div>
+
+      <ul class="nav-list" id="nav-list"></ul>
+    </aside>
+
+    <main class="main-area" id="main-content">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill" id="header-pill">OVERVIEW</span>
+          <span class="dossier-meta" id="header-meta">16 บทเรียน · คลังข้อสอบ 320 ข้อ · ออกเสียงภาษาอังกฤษ + IPA</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>ล้างสถิติการเรียน</span>
+        </button>
+      </div>
+
+      <section class="voice-toolbar" aria-label="ตั้งค่าเสียงอ่านภาษาอังกฤษ">
+        <div class="voice-control-group">
+          <label for="voice-select" class="field-label">เลือกเสียงอ่านภาษาอังกฤษ (จัดลำดับเสียง Natural en-US เป็นหลัก + เสียงในอุปกรณ์)</label>
+          <select id="voice-select" class="select-input" onchange="onVoiceChange(this.value)"></select>
+          <span class="voice-status-note" id="voice-status-note">กำลังโหลดรายการเสียงพูดจากอุปกรณ์…</span>
+        </div>
+        <div class="voice-control-group">
+          <label for="rate-select" class="field-label">ความเร็วเสียงพูด</label>
+          <select id="rate-select" class="select-input" onchange="onRateChange(this.value)">
+            <option value="0.75">0.75x (ช้า ชัดเจน)</option>
+            <option value="0.95" selected>0.95x (มาตรฐานการสอน)</option>
+            <option value="1.15">1.15x (เร็วขึ้น)</option>
+          </select>
+        </div>
+        <div class="voice-control-group">
+          <button type="button" class="btn btn-primary" onclick="testCurrentVoice()">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span>ทดสอบเสียง</span>
+          </button>
+        </div>
+      </section>
+
+      <div id="view-container"></div>
+
+      <footer class="footer-source">
+        แหล่งข้อมูลอ้างอิง: เอกสารประกอบการสอนไวยากรณ์ภาษาอังกฤษฉบับสมบูรณ์ (อ้างอิงชุดสรุป KruDew Basic English) · 16 บทเรียน · สัทอักษร IPA และคลังแบบฝึกหัดทบทวนความเข้าใจหัวข้อละ 20 ข้อ
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const PRIORITY_VOICES = [
+      `Microsoft Jenny Online (Natural)`,
+      `Microsoft Guy Online (Natural)`,
+      `Microsoft Aria Online (Natural)`,
+      `Microsoft Andrew Multilingual Online (Natural)`,
+      `Microsoft Emma Multilingual Online (Natural)`,
+      `Microsoft Brian Multilingual Online (Natural)`
+    ];
+
+    const LESSONS = [
+      {
+        id: 1,
+        shortTitle: `6 Tenses พื้นฐาน`,
+        title: `บทที่ 1: เห็นคำบอกเวลา กา Tense ได้เลย (6 Tenses พื้นฐาน)`,
+        focus: `โครงสร้างและคำบอกเวลาของ Present / Past / Future`,
+        intro: `หลักการสำคัญในการทำข้อสอบ Tense คือการสังเกต "คำบอกเวลา (Time Expressions)" เพื่อระบุช่วงเวลาของเหตุการณ์ แล้วเลือกโครงสร้างกริยาให้ถูกต้องตามประธาน`,
+        subtopics: [
+          {
+            title: `1.1 Present Simple Tense (ปัจจุบันกาลธรรมดา)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `V.1 (เติม s / es เมื่อประธานเป็นเอกพจน์บุรุษที่ 3)` },
+              { k: `การผันตามประธาน`, v: `I / You / We / They → V.1 | He / She / It → V.1 เติม s / es` }
+            ],
+            vocab: [
+              { w: `always`, ipa: `/ˈɔːl.weɪz/`, m: `เสมอ` },
+              { w: `usually`, ipa: `/ˈjuː.ʒu.ə.li/`, m: `โดยปกติ` },
+              { w: `often`, ipa: `/ˈɒf.ən/`, m: `บ่อย ๆ` },
+              { w: `sometimes`, ipa: `/ˈsʌm.taɪmz/`, m: `บางครั้ง` },
+              { w: `never`, ipa: `/ˈnev.ər/`, m: `ไม่เคย` },
+              { w: `every day`, ipa: `/ˈev.ri deɪ/`, m: `ทุกวัน` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `She always drinks coffee before work.`, th: `เธอดื่มกาแฟก่อนทำงานเสมอ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We walk to school every day.`, th: `พวกเราเดินไปโรงเรียนทุกวัน` }
+            ]
+          },
+          {
+            title: `1.2 Present Continuous Tense (ปัจจุบันกำลังกระทำ)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `is / am / are + V.ing` },
+              { k: `การผันตามประธาน`, v: `I → am | He / She / It → is | You / We / They → are` }
+            ],
+            vocab: [
+              { w: `now`, ipa: `/naʊ/`, m: `ตอนนี้` },
+              { w: `right now`, ipa: `/raɪt naʊ/`, m: `เดี๋ยวนี้` },
+              { w: `at the moment`, ipa: `/æt ðə ˈməʊ.mənt/`, m: `ขณะนี้` },
+              { w: `look`, ipa: `/lʊk/`, m: `ดูสิ!` },
+              { w: `listen`, ipa: `/ˈlɪs.ən/`, m: `ฟังสิ!` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Look! The children are playing in the garden.`, th: `ดูสิ! เด็ก ๆ กำลังเล่นอยู่ในสวน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `I am writing an email at the moment.`, th: `ฉันกำลังเขียนอีเมลอยู่ในขณะนี้` }
+            ]
+          },
+          {
+            title: `1.3 Present Perfect Tense (เสร็จแล้ว / ต่อเนื่องถึงปัจจุบัน)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `have / has + V.3` },
+              { k: `การผันตามประธาน`, v: `I / You / We / They → have | He / She / It → has` }
+            ],
+            vocab: [
+              { w: `since`, ipa: `/sɪns/`, m: `ตั้งแต่` },
+              { w: `for`, ipa: `/fɔːr/`, m: `เป็นเวลา` },
+              { w: `already`, ipa: `/ɔːlˈred.i/`, m: `...แล้ว` },
+              { w: `yet`, ipa: `/jet/`, m: `ยัง` },
+              { w: `just`, ipa: `/dʒʌst/`, m: `เพิ่งจะ` },
+              { w: `ever`, ipa: `/ˈev.ər/`, m: `เคย` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `They have lived in Chiang Mai since 2019.`, th: `พวกเขาอาศัยอยู่ที่เชียงใหม่ตั้งแต่ปี 2019` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `He has just finished his presentation.`, th: `เขาเพิ่งจะทำสไลด์นำเสนอเสร็จ` }
+            ]
+          },
+          {
+            title: `1.4 Past Simple Tense (อดีตกาลธรรมดา)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `V.2 (ใช้เหมือนกันทุกประธาน)` }
+            ],
+            vocab: [
+              { w: `yesterday`, ipa: `/ˈjes.tə.deɪ/`, m: `เมื่อวาน` },
+              { w: `last week`, ipa: `/lɑːst wiːk/`, m: `สัปดาห์ที่แล้ว` },
+              { w: `ago`, ipa: `/əˈɡəʊ/`, m: `...ที่แล้ว` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `We visited our grandparents last week.`, th: `พวกเราไปเยี่ยมคุณปู่คุณย่าเมื่อสัปดาห์ที่แล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `She bought a new laptop two days ago.`, th: `เธอซื้อแล็ปท็อปเครื่องใหม่เมื่อสองวันที่แล้ว` }
+            ]
+          },
+          {
+            title: `1.5 Past Continuous Tense (กำลังเกิดขึ้นในอดีต)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `was / were + V.ing` },
+              { k: `การผันตามประธาน`, v: `I / He / She / It → was | You / We / They → were` }
+            ],
+            vocab: [
+              { w: `while`, ipa: `/waɪl/`, m: `ขณะที่` },
+              { w: `at that time`, ipa: `/æt ðæt taɪm/`, m: `ตอนนั้น` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `I was reading a book at 8 p.m. yesterday.`, th: `ฉันกำลังอ่านหนังสืออยู่ตอน 2 ทุ่มเมื่อวาน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `They were having dinner while the phone rang.`, th: `พวกเขากำลังกินข้าวเย็นอยู่ขณะที่โทรศัพท์ดังขึ้น` }
+            ]
+          },
+          {
+            title: `1.6 Future Simple Tense (อนาคตกาลธรรมดา)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `will + V.1` }
+            ],
+            note: `ข้อควรจำ: V.1 หลัง will ไม่ผัน ไม่เติม s/es/ed/ing เลย`,
+            vocab: [
+              { w: `tomorrow`, ipa: `/təˈmɒr.əʊ/`, m: `พรุ่งนี้` },
+              { w: `next week`, ipa: `/nekst wiːk/`, m: `สัปดาห์หน้า` },
+              { w: `soon`, ipa: `/suːn/`, m: `เร็ว ๆ นี้` },
+              { w: `tonight`, ipa: `/təˈnaɪt/`, m: `คืนนี้` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The train will arrive at the station soon.`, th: `รถไฟจะมาถึงสถานีเร็ว ๆ นี้` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We will start the new project next week.`, th: `พวกเราจะเริ่มโครงการใหม่ในสัปดาห์หน้า` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: `A / The number of`,
+        title: `บทที่ 2: A number of และ The number of กริยาผันต่างกัน`,
+        focus: `การผันกริยาพหูพจน์และเอกพจน์ให้ตรงกับประธาน`,
+        intro: `แม้ทั้งสองวลีจะตามด้วยคำนามพหูพจน์เหมือนกัน แต่ความหมายและจุดเน้นของประธานต่างกัน ทำให้การผันคำกริยา (Subject-Verb Agreement) ต่างกันโดยสิ้นเชิง`,
+        subtopics: [
+          {
+            title: `2.1 A number of (หลาย ๆ / จำนวนมาก)`,
+            rules: [
+              { k: `ความหมาย`, v: `หลาย ๆ / จำนวนมาก (เน้นที่ตัวคำนามหลายสิ่ง)` },
+              { k: `โครงสร้าง`, v: `A number of + N. พหูพจน์ + V. พหูพจน์` }
+            ],
+            vocab: [
+              { w: `absent`, ipa: `/ˈæb.sənt/`, m: `ขาดเรียน / ไม่อยู่` },
+              { w: `tourists`, ipa: `/ˈtʊə.rɪsts/`, m: `นักท่องเที่ยว` },
+              { w: `donated`, ipa: `/dəʊˈneɪ.tɪd/`, m: `ถูกบริจาค` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `A number of students are absent.`, th: `นักเรียนหลายคนขาดเรียน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `A number of tourists visit Thailand every year.`, th: `นักท่องเที่ยวจำนวนมากมาเที่ยวประเทศไทยทุกปี` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `A number of books were donated to the library.`, th: `หนังสือหลายเล่มถูกบริจาคให้กับห้องสมุด` }
+            ]
+          },
+          {
+            title: `2.2 The number of (จำนวนของ...)`,
+            rules: [
+              { k: `ความหมาย`, v: `จำนวนของ... (เน้นที่ "ตัวเลข/จำนวน" ซึ่งเป็นเอกพจน์)` },
+              { k: `โครงสร้าง`, v: `The number of + N. พหูพจน์ + V. เอกพจน์` }
+            ],
+            vocab: [
+              { w: `increasing`, ipa: `/ɪnˈkriː.sɪŋ/`, m: `กำลังเพิ่มขึ้น` },
+              { w: `applicants`, ipa: `/ˈæp.lɪ.kənts/`, m: `ผู้สมัคร` },
+              { w: `doubled`, ipa: `/ˈdʌb.əld/`, m: `เพิ่มขึ้นสองเท่า` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `The number of students is increasing.`, th: `จำนวนนักเรียนกำลังเพิ่มขึ้น` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The number of applicants has doubled this year.`, th: `จำนวนผู้สมัครเพิ่มขึ้นเป็นสองเท่าในปีนี้` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `The number of cars on the road is very high.`, th: `จำนวนรถยนต์บนถนนมีมากทีเดียว` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: `If-Clause (Type 1-3)`,
+        title: `บทที่ 3: If-Clause ต้องจับคู่กริยา (ประโยคเงื่อนไข 3 แบบ)`,
+        focus: `การจับคู่ Tense ระหว่างฝั่ง If และฝั่งประโยคหลัก`,
+        intro: `ประโยคเงื่อนไข (Conditional Sentences) ประกอบด้วย 2 ส่วนคือ ฝั่งเงื่อนไข (If-clause) และฝั่งผลลัพธ์ (Main clause) ซึ่งต้องจับคู่รูปแบบกริยาให้ตรงตามประเภทของเงื่อนไขเสมอ`,
+        subtopics: [
+          {
+            title: `3.1 Type 1: เงื่อนไขที่เป็นไปได้จริง (ปัจจุบัน / อนาคต)`,
+            rules: [
+              { k: `หลักการจับคู่`, v: `If + S. + V.1 (เติม s/es ตามประธาน), S. + will + V.1` }
+            ],
+            vocab: [
+              { w: `rains`, ipa: `/reɪnz/`, m: `ฝนตก` },
+              { w: `studies`, ipa: `/ˈstʌd.iz/`, m: `ตั้งใจเรียน` },
+              { w: `catch`, ipa: `/kætʃ/`, m: `ขึ้นทัน / จับ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `If it rains, I will stay home.`, th: `ถ้าฝนตก ฉันจะอยู่บ้าน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `If she studies hard, she will pass the exam.`, th: `ถ้าเธอตั้งใจเรียน เธอจะสอบผ่าน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `If we leave now, we will catch the bus.`, th: `ถ้าเราออกเดินทางตอนนี้ เราจะขึ้นรถเมล์ทัน` }
+            ]
+          },
+          {
+            title: `3.2 Type 2: เงื่อนไขสมมติ ตรงข้ามกับปัจจุบัน`,
+            rules: [
+              { k: `หลักการจับคู่`, v: `If + S. + V.2 / were, S. + would + V.1` }
+            ],
+            note: `ใช้ were กับทุกประธานในประโยคสมมติ (เช่น If I were you)`,
+            vocab: [
+              { w: `were`, ipa: `/wɜːr/`, m: `เป็น/อยู่/คือ (สมมติ)` },
+              { w: `would`, ipa: `/wʊd/`, m: `คงจะ` },
+              { w: `knew`, ipa: `/njuː/`, m: `รู้ (V.2)` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `If I were you, I would go.`, th: `ถ้าฉันเป็นคุณ ฉันจะไป` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `If he had more time, he would travel around the world.`, th: `ถ้าเขามีเวลามากกว่านี้ เขาคงเดินทางรอบโลกไปแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `If I knew her phone number, I would call her.`, th: `ถ้าฉันรู้เบอร์โทรศัพท์ของเธอ ฉันคงโทรหาเธอแล้ว` }
+            ]
+          },
+          {
+            title: `3.3 Type 3: เงื่อนไขสมมติ ตรงข้ามกับอดีต (แก้ไขไม่ได้)`,
+            rules: [
+              { k: `หลักการจับคู่`, v: `If + S. + had + V.3, S. + would have + V.3` }
+            ],
+            vocab: [
+              { w: `passed`, ipa: `/pɑːst/`, m: `สอบผ่าน` },
+              { w: `umbrella`, ipa: `/ʌmˈbrel.ə/`, m: `ร่ม` },
+              { w: `wet`, ipa: `/wet/`, m: `เปียก` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `If I had studied, I would have passed.`, th: `ถ้าฉันตั้งใจเรียน ฉันคงสอบผ่านไปแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `If they had woken up earlier, they would have arrived on time.`, th: `ถ้าพวกเขาตื่นเร็วกว่านี้ พวกเขาคงมาถึงตรงเวลาแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `If she had taken an umbrella, she would not have gotten wet.`, th: `ถ้าเธอพกร่มมาด้วย เธอคงไม่เปียกฝนแล้ว` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: `Verb ชน Verb`,
+        title: `บทที่ 4: Verb ชน Verb (V.ing vs. to + V.1)`,
+        focus: `คำกริยาและวลีที่ตามด้วย V.ing หรือ to + V.1`,
+        intro: `เมื่อมีคำกริยา 2 ตัวเรียงต่อกัน กริยาตัวหลังจะเปลี่ยนรูปเป็น Gerund (V.ing) หรือ Infinitive (to + V.1) ขึ้นอยู่กับคำกริยาตัวหน้าเป็นหลัก`,
+        subtopics: [
+          {
+            title: `4.1 กลุ่มที่ตามด้วย V.ing (Gerund)`,
+            rules: [
+              { k: `กริยาที่ + V.ing`, v: `enjoy, mind, finish, avoid, recommend, can't help` },
+              { k: `วลีลงท้าย to + V.ing`, v: `look forward to, be used to` }
+            ],
+            vocab: [
+              { w: `enjoy`, ipa: `/ɪnˈdʒɔɪ/`, m: `สนุกกับ / ชอบ` },
+              { w: `mind`, ipa: `/maɪnd/`, m: `รังเกียจ / ใส่ใจ` },
+              { w: `finish`, ipa: `/ˈfɪn.ɪʃ/`, m: `ทำเสร็จ` },
+              { w: `avoid`, ipa: `/əˈvɔɪd/`, m: `หลีกเลี่ยง` },
+              { w: `recommend`, ipa: `/ˌrek.əˈmend/`, m: `แนะนำ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `I look forward to meeting you.`, th: `ฉันตั้งตารอที่จะได้พบคุณ` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `She enjoys listening to jazz music in the evening.`, th: `เธอชอบฟังเพลงแจ๊สในตอนเย็น` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Please avoid making noise in the library.`, th: `กรุณาหลีกเลี่ยงการส่งเสียงดังในห้องสมุด` }
+            ]
+          },
+          {
+            title: `4.2 กลุ่มที่ตามด้วย to + V.1 (Infinitive with to)`,
+            rules: [
+              { k: `กริยาที่ + to + V.1`, v: `want, need, decide, plan, hope, would like` }
+            ],
+            vocab: [
+              { w: `want`, ipa: `/wɒnt/`, m: `ต้องการ` },
+              { w: `need`, ipa: `/niːd/`, m: `จำเป็น` },
+              { w: `decide`, ipa: `/dɪˈsaɪd/`, m: `ตัดสินใจ` },
+              { w: `plan`, ipa: `/plæn/`, m: `วางแผน` },
+              { w: `hope`, ipa: `/həʊp/`, m: `หวังว่า` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `She decided to order another cup.`, th: `เธอตัดสินใจสั่งอีกแก้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `They plan to launch the new product next month.`, th: `พวกเขาวางแผนที่จะเปิดตัวสินค้าใหม่ในเดือนหน้า` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `I would like to book a table for two.`, th: `ฉันต้องการจองโต๊ะสำหรับสองท่าน` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: `used to vs. be used to`,
+        title: `บทที่ 5: หลัง used to ตามได้ 2 อย่าง (used to vs. be used to)`,
+        focus: `ความต่างระหว่างอดีตที่เคยทำ กับความเคยชิน`,
+        intro: `จุดสังเกตที่สำคัญที่สุดคือการดูว่าด้านหน้าคำว่า used to มี Verb to be (หรือ get) อยู่หรือไม่ เพราะจะเปลี่ยนทั้งรูปกริยาที่ตามหลังและความหมายของประโยค`,
+        subtopics: [
+          {
+            title: `5.1 used to + V.1 (อดีตเคยทำ ตอนนี้ไม่ทำแล้ว)`,
+            rules: [
+              { k: `หลักการใช้`, v: `used to + V.1 (ต้องไม่มี V. to be อยู่ข้างหน้า)` },
+              { k: `รูปปฏิเสธ`, v: `didn't use to + V.1` }
+            ],
+            vocab: [
+              { w: `used to`, ipa: `/ˈjuːst tuː/`, m: `เคย (ในอดีต)` },
+              { w: `weekend`, ipa: `/ˌwiːkˈend/`, m: `สุดสัปดาห์` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `He used to live in Paris.`, th: `เขาเคยอาศัยอยู่ที่ปารีส` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `I used to play football every weekend.`, th: `ฉันเคยเล่นฟุตบอลทุกสุดสัปดาห์ (ตอนนี้ไม่เล่นแล้ว)` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `She didn't use to drink tea, but now she loves it.`, th: `เธอไม่เคยดื่มชามาก่อน แต่ตอนนี้เธอชอบมาก` }
+            ]
+          },
+          {
+            title: `5.2 be used to / get used to + V.ing (เคยชิน)`,
+            rules: [
+              { k: `หลักการใช้`, v: `V. to be + used to + V.ing / Noun (แปลว่า เคยชิน)` },
+              { k: `รูปแบบเพิ่มเติม`, v: `get used to + V.ing (เริ่มชิน / ค่อย ๆ ชิน)` }
+            ],
+            vocab: [
+              { w: `pressure`, ipa: `/ˈpreʃ.ər/`, m: `ความกดดัน` },
+              { w: `early`, ipa: `/ˈɜː.li/`, m: `แต่เช้า / เร็ว` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `I am used to getting up early.`, th: `ฉันชินกับการตื่นเช้า` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `He is used to working under pressure.`, th: `เขาชินกับการทำงานภายใต้ความกดดัน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `You will soon get used to living in a big city.`, th: `อีกไม่นานคุณจะค่อย ๆ ชินกับการอาศัยอยู่ในเมืองใหญ่` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: `V. to be 3 รูปแบบ`,
+        title: `บทที่ 6: V. to be ไม่ได้ + Adj. อย่างเดียว`,
+        focus: `การใช้ be + V.ing, be + V.3, be + adj. และการผัน`,
+        intro: `คำกริยา V. to be (is, am, are, was, were) สามารถตามด้วยส่วนเติมเต็มได้ 3 รูปแบบหลัก ซึ่งแต่ละแบบให้ความหมายทางไวยากรณ์ที่แตกต่างกัน`,
+        subtopics: [
+          {
+            title: `6.1 รูปแบบที่ตามหลัง V. to be ทั้ง 3 แบบ`,
+            rules: [
+              { k: `1) be + V.ing`, v: `ประธานทำเอง (กำลังกระทำ...)` },
+              { k: `2) be + V.3`, v: `ประธานถูกกระทำ (Passive Voice)` },
+              { k: `3) be + adj.`, v: `บอกลักษณะ หรือความรู้สึก` }
+            ],
+            vocab: [
+              { w: `repaired`, ipa: `/rɪˈpeərd/`, m: `ถูกซ่อม` },
+              { w: `preparing`, ipa: `/prɪˈpeə.rɪŋ/`, m: `กำลังเตรียมตัว` },
+              { w: `happy`, ipa: `/ˈhæp.i/`, m: `มีความสุข` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน (V.ing)`, en: `She is cooking dinner.`, th: `เธอกำลังทำอาหารเย็น` },
+              { tag: `ตัวอย่างจากบทเรียน (V.3)`, en: `The car was repaired yesterday.`, th: `รถถูกซ่อมเมื่อวานนี้` },
+              { tag: `ตัวอย่างจากบทเรียน (Adj.)`, en: `He is happy today.`, th: `วันนี้เขามีความสุข` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The students are preparing for the science fair.`, th: `นักเรียนกำลังเตรียมตัวสำหรับงานสัปดาห์วิทยาศาสตร์` },
+              { tag: `ตัวอย่างเพิ่มเติม 2 (V.3)`, en: `The report was written by the manager.`, th: `รายงานถูกเขียนโดยผู้จัดการ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2 (Adj.)`, en: `The weather is very cold tonight.`, th: `คืนนี้อากาศหนาวมาก` }
+            ]
+          },
+          {
+            title: `6.2 ตารางการผัน V. to be ตามประธาน (ปัจจุบันและอดีต)`,
+            table: {
+              headers: [`ประเภทประธาน (Subject)`, `รูปปัจจุบัน (Present)`, `รูปอดีต (Past)`],
+              rows: [
+                [`I`, `am`, `was`],
+                [`He / She / It`, `is`, `was`],
+                [`You / We / They`, `are`, `were`],
+                [`คำนามเอกพจน์ (Singular Noun)`, `is`, `was`],
+                [`คำนามพหูพจน์ (Plural Noun)`, `are`, `were`],
+                [`คำนามนับไม่ได้ (Uncountable Noun)`, `is`, `was`]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: `การเปรียบเทียบ (Comp/Sup)`,
+        title: `บทที่ 7: เห็น than เลือก more/-er เห็น the เลือก most/-est`,
+        focus: `หลักการใช้ than, -er/more, the -est/most และสำนวนพิเศษ`,
+        intro: `การทำข้อสอบเปรียบเทียบ (Comparison) ให้สังเกตคำชี้แนะในประโยคเพื่อแยกแยะระหว่างขั้นกว่า (Comparative) และขั้นสุด (Superlative) รวมถึงโครงสร้างพิเศษที่ออกสอบบ่อย`,
+        subtopics: [
+          {
+            title: `7.1 การเปรียบเทียบขั้นกว่า (Comparative)`,
+            rules: [
+              { k: `หลักพื้นฐาน`, v: `ใช้ -er / more เมื่อเจอคำว่า than` },
+              { k: `ขั้นกว่า and ขั้นกว่า`, v: `ยิ่ง...ขึ้นเรื่อย ๆ (เช่น better and better)` },
+              { k: `The + ขั้นกว่า, the + ขั้นกว่า`, v: `ยิ่ง... ยิ่ง...` },
+              { k: `คำเน้นขั้นกว่า`, v: `much / far / even + ขั้นกว่า (...กว่ามาก)` }
+            ],
+            vocab: [
+              { w: `taller`, ipa: `/ˈtɔː.lər/`, m: `สูงกว่า` },
+              { w: `better`, ipa: `/ˈbet.ər/`, m: `ดีกว่า` },
+              { w: `expensive`, ipa: `/ɪkˈspen.sɪv/`, m: `แพง` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `She is taller than her sister.`, th: `เธอสูงกว่าพี่สาว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The harder you practice, the better you become.`, th: `ยิ่งคุณฝึกฝนหนักเท่าไร คุณก็ยิ่งเก่งขึ้นเท่านั้น` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `This smartphone is much more expensive than the old model.`, th: `สมาร์ตโฟนเครื่องนี้แพงกว่ารุ่นเก่ามาก` }
+            ]
+          },
+          {
+            title: `7.2 การเปรียบเทียบขั้นสุด (Superlative)`,
+            rules: [
+              { k: `หลักพื้นฐาน`, v: `ใช้ the + -est / the most เมื่อมีขอบเขตชัดเจน` },
+              { k: `in the + สถานที่/กลุ่ม`, v: `...ที่สุดใน...` },
+              { k: `of all / of the three`, v: `...ที่สุดในบรรดา...` },
+              { k: `one of the + ขั้นสุด + N.พหูพจน์`, v: `หนึ่งใน...ที่สุด` },
+              { k: `S. + have/has + ever + V.3`, v: `...ที่สุดเท่าที่เคย...` }
+            ],
+            vocab: [
+              { w: `largest`, ipa: `/ˈlɑː.dʒɪst/`, m: `ใหญ่ที่สุด` },
+              { w: `highest`, ipa: `/ˈhaɪ.ɪst/`, m: `สูงที่สุด` },
+              { w: `best`, ipa: `/best/`, m: `ดีที่สุด` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `The Sahara is the largest desert in the world.`, th: `ซาฮาราเป็นทะเลทรายที่ใหญ่ที่สุดในโลก` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Mount Everest is one of the highest mountains on Earth.`, th: `ยอดเขาเอเวอเรสต์เป็นหนึ่งในภูเขาที่สูงที่สุดในโลก` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `This is the best movie I have ever seen.`, th: `นี่คือภาพยนตร์ที่ดีที่สุดเท่าที่ฉันเคยดูมา` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: `Because vs. Because of`,
+        title: `บทที่ 8: คำเชื่อมบอกเหตุผล (Because vs. Because of)`,
+        focus: `คำเชื่อมบอกเหตุผลที่ตามด้วยประโยค vs. คำนาม/V.ing`,
+        intro: `คำเชื่อมกลุ่มนี้มีความหมายเหมือนกันคือ "เพราะว่า / เนื่องจาก" แต่สิ่งที่ตามหลังคำเชื่อมจะบังคับว่าต้องเลือกใช้คำใด`,
+        subtopics: [
+          {
+            title: `8.1 Because และคำที่ใช้แทนกันได้ (+ ประโยค)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `Because + S. + V. (ประโยคสมบูรณ์)` },
+              { k: `คำที่ใช้แทนได้`, v: `since / as / now that + S. + V.` }
+            ],
+            vocab: [
+              { w: `because`, ipa: `/bɪˈkɒz/`, m: `เพราะว่า` },
+              { w: `since`, ipa: `/sɪns/`, m: `เนื่องจาก` },
+              { w: `traffic`, ipa: `/ˈtræf.ɪk/`, m: `การจราจร` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `Because it rained, we stayed home.`, th: `เพราะฝนตก เราจึงอยู่บ้าน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Since the traffic was heavy, he arrived late for the meeting.`, th: `เพราะการจราจรติดขัด เขาจึงมาประชุมสาย` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We canceled the picnic because the weather turned cold.`, th: `พวกเรายกเลิกการปิกนิกเพราะอากาศหนาวลง` }
+            ]
+          },
+          {
+            title: `8.2 Because of และคำที่ใช้แทนกันได้ (+ คำนาม / V.ing)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `Because of + คำนาม (Noun) / V.ing` },
+              { k: `คำที่ใช้แทนได้`, v: `due to / owing to + N. / V.ing` }
+            ],
+            vocab: [
+              { w: `due to`, ipa: `/djuː tuː/`, m: `เนื่องจาก` },
+              { w: `owing to`, ipa: `/ˈəʊ.ɪŋ tuː/`, m: `เนื่องมาจาก` },
+              { w: `exhausted`, ipa: `/ɪɡˈzɔː.stɪd/`, m: `เหนื่อยล้า` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `Because of the rain, we stayed home.`, th: `เนื่องจากฝน เราจึงอยู่บ้าน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The flight was delayed due to the heavy fog.`, th: `เที่ยวบินล่าช้าเนื่องจากหมอกลงจัด` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Because of working overtime, she felt exhausted.`, th: `เนื่องจากการทำงานล่วงเวลา เธอจึงรู้สึกเหนื่อยล้า` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 9,
+        shortTitle: `Prepositions (in, on, at, by)`,
+        title: `บทที่ 9: Prepositions + เวลา ต้องเลือกให้ถูกแบบ (in, on, at, by)`,
+        focus: `การเลือกใช้บุพบทบอกเวลาตามขนาดของช่วงเวลา`,
+        intro: `การเลือกใช้คำบุพบทบอกเวลาให้ดูขนาดของเวลาหรือขอบเขตความหมายเป็นหลัก โดยเรียงจากช่วงเวลาที่ใหญ่ที่สุดไปจนถึงจุดเวลาและกำหนดเส้นตาย`,
+        subtopics: [
+          {
+            title: `9.1 ตารางเปรียบเทียบหลักการใช้ in, on, at, by`,
+            table: {
+              headers: [`คำบุพบท`, `หลักการจำ`, `การใช้งานและตัวอย่างในบทเรียน`],
+              rows: [
+                [`in`, `มากกว่าวัน (ช่วงเวลายาว)`, `เดือน (in May), ปี (in 2026), ฤดู (in summer), ช่วงของวัน (in the morning), ศตวรรษ (in the 21st century)`],
+                [`on`, `เท่ากับวัน`, `วัน (on Monday), วันที่ (on 5 May), วันพิเศษ (on New Year's Day), วัน + ช่วงของวัน (on Monday morning)`],
+                [`at`, `จุดเวลา`, `เวลานาฬิกา (at 8 o'clock), จุดเวลาในวัน (at noon), เทศกาล / วันหยุด (at Christmas)`],
+                [`by`, `ภายใน / ไม่เกิน (เส้นตาย)`, `เวลานาฬิกา (by 5 p.m.), วัน (by Friday), วันที่ (by 30 June), ช่วงเวลาในอนาคต (by next week)`]
+              ]
+            },
+            vocab: [
+              { w: `in`, ipa: `/ɪn/`, m: `ใน (เดือน/ปี/ฤดู)` },
+              { w: `on`, ipa: `/ɒn/`, m: `ในวัน/วันที่` },
+              { w: `at`, ipa: `/æt/`, m: `ณ เวลา/จุดเวลา` },
+              { w: `by`, ipa: `/baɪ/`, m: `ภายใน/ไม่เกิน` }
+            ]
+          },
+          {
+            title: `9.2 ตัวอย่างประโยคสำหรับใช้สอน (แยกตาม in, on, at, by)`,
+            examples: [
+              { tag: `in (มากกว่าวัน) — 1`, en: `Our school was founded in 1995.`, th: `โรงเรียนของเราก่อตั้งขึ้นในปี 1995` },
+              { tag: `in (มากกว่าวัน) — 2`, en: `Flowers bloom beautifully in spring.`, th: `ดอกไม้บานสะพรั่งอย่างสวยงามในฤดูใบไม้ผลิ` },
+              { tag: `on (เท่ากับวัน) — 1`, en: `The exam will be held on 15 October.`, th: `การสอบจะจัดขึ้นในวันที่ 15 ตุลาคม` },
+              { tag: `on (เท่ากับวัน) — 2`, en: `We always have a big dinner on New Year's Day.`, th: `พวกเรามักจะกินอาหารมื้อใหญ่ในวันปีใหม่เสมอ` },
+              { tag: `at (จุดเวลา) — 1`, en: `The class starts at 9 o'clock sharp.`, th: `ชั้นเรียนเริ่มเวลา 9 นาฬิกาตรง` },
+              { tag: `at (จุดเวลา) — 2`, en: `People exchange gifts at Christmas.`, th: `ผู้คนแลกเปลี่ยนของขวัญกันในเทศกาลคริสต์มาส` },
+              { tag: `by (ภายใน/ไม่เกิน) — 1`, en: `Please submit your assignment by Friday.`, th: `กรุณาส่งงานที่ได้รับมอบหมายภายในวันศุกร์` },
+              { tag: `by (ภายใน/ไม่เกิน) — 2`, en: `I must finish this report by 5 p.m. today.`, th: `ฉันต้องทำรายงานฉบับนี้ให้เสร็จภายใน 5 โมงเย็นวันนี้` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 10,
+        shortTitle: `have / has / had 4 หน้าที่`,
+        title: `บทที่ 10: have / has / had ไม่ได้ + V.3 อย่างเดียว`,
+        focus: `4 หน้าที่หลักของ have (Perfect, กิน/ดื่ม, มี, ต้อง)`,
+        intro: `คำว่า have / has / had มีบทบาททั้งเป็นกริยาช่วยใน Perfect Tense และเป็นกริยาแท้ที่มีความหมายหลากหลายตามคำที่ตามหลัง`,
+        subtopics: [
+          {
+            title: `10.1 have + V.3 (อยู่ใน Perfect Tense ทั้งหมด)`,
+            rules: [
+              { k: `หลักการใช้`, v: `ใช้สร้าง Perfect Tense โดยประธาน he / she / it ใช้ has` }
+            ],
+            vocab: [
+              { w: `novel`, ipa: `/ˈnɒv.əl/`, m: `นวนิยาย` },
+              { w: `twice`, ipa: `/twaɪs/`, m: `สองครั้ง` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `I have finished my homework.`, th: `ฉันทำการบ้านเสร็จแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `She has already read that novel twice.`, th: `เธออ่านนิยายเล่มนั้นจบไปสองรอบแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `They had left the office before the storm began.`, th: `พวกเขาออกจากสำนักงานไปแล้วก่อนที่พายุจะเริ่ม` }
+            ]
+          },
+          {
+            title: `10.2 have + ของกิน / มื้ออาหาร (แปลว่า กิน / ดื่ม)`,
+            rules: [
+              { k: `หลักการใช้`, v: `ตามด้วยอาหาร/เครื่องดื่ม แปลว่า กิน/ดื่ม และใช้รูป V.ing ได้ (having)` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `We have lunch at noon.`, th: `เรากินข้าวกลางวันตอนเที่ยง` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `He is having a cup of green tea right now.`, th: `เขากำลังดื่มชาเขียวหนึ่งแก้วอยู่ในขณะนี้` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Let's have breakfast together tomorrow morning.`, th: `พรุ่งนี้เช้ามากินข้าวเช้าด้วยกันนะ` }
+            ]
+          },
+          {
+            title: `10.3 have + สิ่งของ (แปลว่า มี / เป็นเจ้าของ)`,
+            rules: [
+              { k: `หลักการใช้`, v: `แสดงความเป็นเจ้าของสิ่งของหรือคุณลักษณะ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `She has a car.`, th: `เธอมีรถยนต์` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `My brother has two bicycles in the garage.`, th: `พี่ชายของฉันมีจักรยานสองคันอยู่ในโรงรถ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `This apartment has a large balcony.`, th: `อพาร์ตเมนต์แห่งนี้มีระเบียงขนาดใหญ่` }
+            ]
+          },
+          {
+            title: `10.4 have to + V.1 (แปลว่า ต้อง)`,
+            rules: [
+              { k: `หลักการใช้`, v: `I / You / We / They + have to | He / She / It + has to (+ V.1 เสมอ)` }
+            ],
+            vocab: [
+              { w: `uniform`, ipa: `/ˈjuː.nɪ.fɔːm/`, m: `เครื่องแบบ` },
+              { w: `strictly`, ipa: `/ˈstrɪkt.li/`, m: `อย่างเคร่งครัด` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `You have to wear a uniform.`, th: `คุณต้องใส่ชุดเครื่องแบบ` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `She has to wake up at 6 a.m. for her flight.`, th: `เธอต้องตื่นนอนตอน 6 โมงเช้าเพื่อไปขึ้นเครื่องบิน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We have to follow the safety rules strictly.`, th: `พวกเราต้องปฏิบัติตามกฎความปลอดภัยอย่างเคร่งครัด` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 11,
+        shortTitle: `คำเชื่อมคู่ (Correlative)`,
+        title: `บทที่ 11: คำเชื่อมคู่ มาด้วยกันเสมอ (Correlative Conjunctions)`,
+        focus: `การจับคู่และผันกริยาใน both...and, either...or, neither...nor, not only...but also`,
+        intro: `คำเชื่อมคู่จะปรากฏเป็นคู่ตายตัวเสมอในข้อสอบ และมีกฎการผันกริยาเมื่อทำหน้าที่เชื่อมประธานที่ผู้เรียนต้องจำให้แม่นยำ`,
+        subtopics: [
+          {
+            title: `11.1 both ... and (ทั้ง...และ...)`,
+            rules: [
+              { k: `การจับคู่`, v: `เจอ both กา and` },
+              { k: `การผันกริยา`, v: `Both A and B + V. พหูพจน์ เสมอ` }
+            ],
+            vocab: [
+              { w: `both`, ipa: `/bəʊθ/`, m: `ทั้งสอง` },
+              { w: `fluently`, ipa: `/ˈfluː.ənt.li/`, m: `อย่างคล่องแคล่ว` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `Both Tom and Ben are here.`, th: `ทั้งทอมและเบนอยู่ที่นี่` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Both Anna and Lisa speak Japanese fluently.`, th: `ทั้งแอนนาและลิซ่าพูดภาษาญี่ปุ่นได้อย่างคล่องแคล่ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Both the teacher and the students were excited about the trip.`, th: `ทั้งคุณครูและนักเรียนต่างตื่นเต้นกับการเดินทางครั้งนี้` }
+            ]
+          },
+          {
+            title: `11.2 either ... or (ไม่...ก็...)`,
+            rules: [
+              { k: `การจับคู่`, v: `เจอ either กา or` },
+              { k: `การผันกริยา`, v: `Either A or B + V. ผันตามประธานตัวหลัง or (B)` }
+            ],
+            vocab: [
+              { w: `either`, ipa: `/ˈaɪ.ðər/`, m: `ไม่...ก็...` },
+              { w: `assistant`, ipa: `/əˈsɪs.tənt/`, m: `ผู้ช่วย` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `Either you or he is wrong.`, th: `ไม่คุณก็เขาที่ผิด` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Either my sister or my parents are coming to pick me up.`, th: `ไม่พี่สาวของฉันก็พ่อแม่ของฉันกำลังมารับฉัน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Either the manager or the assistant has the key.`, th: `ไม่ผู้จัดการก็ผู้ช่วยที่ถือกุญแจอยู่` }
+            ]
+          },
+          {
+            title: `11.3 neither ... nor (ไม่ทั้ง...และไม่...)`,
+            rules: [
+              { k: `การจับคู่`, v: `เจอ neither กา nor` },
+              { k: `การผันกริยา`, v: `Neither A nor B + V. ผันตามประธานตัวหลัง nor (B)` }
+            ],
+            note: `ข้อควรจำ: ห้ามใส่ not ซ้ำ เพราะ neither มีความหมายปฏิเสธอยู่แล้ว`,
+            vocab: [
+              { w: `neither`, ipa: `/ˈnaɪ.ðər/`, m: `ไม่ทั้งสอง` },
+              { w: `nor`, ipa: `/nɔːr/`, m: `และไม่` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `Neither Mr. Smith nor Mrs. Jones came.`, th: `ทั้งคุณสมิธและคุณโจนส์ไม่ได้มา` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Neither the students nor the teacher knows the answer.`, th: `ทั้งนักเรียนและคุณครูต่างก็ไม่รู้คำตอบ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Neither John nor his friends were at the party.`, th: `ทั้งจอห์นและเพื่อน ๆ ของเขาไม่ได้อยู่ที่งานปาร์ตี้` }
+            ]
+          },
+          {
+            title: `11.4 not only ... but also (ไม่เพียงแต่...แต่ยัง...)`,
+            rules: [
+              { k: `การจับคู่`, v: `เจอ not only กา but also` },
+              { k: `การผันกริยา`, v: `Not only A but also B + V. ผันตามตัวหลัง but also (B)` }
+            ],
+            vocab: [
+              { w: `talented`, ipa: `/ˈtæl.ən.tɪd/`, m: `มีพรสวรรค์` },
+              { w: `victory`, ipa: `/ˈvɪk.tər.i/`, m: `ชัยชนะ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `He is not only smart but also kind.`, th: `เขาไม่เพียงฉลาดแต่ยังใจดีด้วย` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Not only the players but also the coach is proud of the victory.`, th: `ไม่เพียงแต่นักกีฬาเท่านั้น แต่โค้ชก็ภูมิใจกับชัยชนะด้วย` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `She is not only a talented singer but also a great dancer.`, th: `เธอไม่เพียงเป็นนักร้องที่มีพรสวรรค์ แต่ยังเป็นนักเต้นที่ยอดเยี่ยมด้วย` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 12,
+        shortTitle: `Despite vs. Although`,
+        title: `บทที่ 12: คำเชื่อมความขัดแย้ง (Despite / In spite of vs. Although / Even though)`,
+        focus: `คำเชื่อมแสดงความขัดแย้งที่ตามด้วยนาม vs. ประโยค`,
+        intro: `คำเชื่อมกลุ่มนี้แปลว่า "แม้ว่า / ทั้ง ๆ ที่" เหมือนกัน แต่แบ่งออกเป็น 2 กลุ่มตามโครงสร้างของคำที่ตามหลัง`,
+        subtopics: [
+          {
+            title: `12.1 Despite และ In spite of (+ คำนาม / V.ing)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `Despite / In spite of + คำนาม (Noun) / V.ing` }
+            ],
+            note: `ข้อควรระวังในการสอบ: despite ห้ามมี of ตามหลัง ส่วน in spite ต้องมี of เสมอ`,
+            vocab: [
+              { w: `despite`, ipa: `/dɪˈspaɪt/`, m: `แม้ว่า (+ นาม/V.ing)` },
+              { w: `in spite of`, ipa: `/ɪn spaɪt ɒv/`, m: `ทั้ง ๆ ที่ (+ นาม/V.ing)` },
+              { w: `delay`, ipa: `/dɪˈleɪ/`, m: `ความล่าช้า` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `Despite the delay, the project was on time.`, th: `แม้จะล่าช้า โครงการก็เสร็จตรงเวลา` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `In spite of the heavy rain, they continued playing football.`, th: `แม้ว่าฝนจะตกหนัก พวกเขาก็ยังคงเล่นฟุตบอลต่อไป` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Despite feeling tired, he finished all his work.`, th: `แม้จะรู้สึกเหนื่อย เขาก็ทำงานทั้งหมดจนเสร็จ` }
+            ]
+          },
+          {
+            title: `12.2 Although และ Even though (+ ประโยค S. + V.)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `Although / Even though + S. + V. (ประโยคสมบูรณ์)` },
+              { k: `รูปเชื่อมพิเศษ`, v: `Despite the fact that + S. + V.` }
+            ],
+            vocab: [
+              { w: `although`, ipa: `/ɔːlˈðəʊ/`, m: `แม้ว่า (+ ประโยค)` },
+              { w: `even though`, ipa: `/ˈiː.vən ðəʊ/`, m: `ถึงแม้ว่า (+ ประโยค)` },
+              { w: `confident`, ipa: `/ˈkɒn.fɪ.dənt/`, m: `มั่นใจ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `Although it rained, we went out.`, th: `แม้ฝนจะตก เราก็ออกไปข้างนอก` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Even though she studied all night, she still felt confident.`, th: `แม้ว่าเธอจะอ่านหนังสือทั้งคืน เธอก็ยังคงรู้สึกมั่นใจ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Despite the fact that the test was difficult, many students passed.`, th: `แม้ว่าข้อสอบจะยาก แต่นักเรียนหลายคนก็สอบผ่าน` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 13,
+        shortTitle: `some และ any`,
+        title: `บทที่ 13: บอกเล่าใช้ some ปฏิเสธ / คำถามใช้ any`,
+        focus: `หลักการใช้ในประโยคบอกเล่า ปฏิเสธ คำถาม และคำขอร้อง/เสนอ`,
+        intro: `ทั้ง some และ any ใช้ได้กับคำนามนับได้พหูพจน์และคำนามนับไม่ได้เหมือนกัน แต่แตกต่างกันที่ชนิดของประโยคและเจตนาของผู้พูด`,
+        subtopics: [
+          {
+            title: `13.1 การใช้ some (บาง... / ...บ้าง)`,
+            rules: [
+              { k: `คำนามที่ตามหลัง`, v: `some + N. พหูพจน์ / N. นับไม่ได้` },
+              { k: `ชนิดประโยค`, v: `ใช้ในประโยคบอกเล่าเป็นหลัก` },
+              { k: `ข้อยกเว้นคำถาม`, v: `ใช้ some ได้เมื่อเป็นประโยคขอร้อง หรือ เสนอ (...หน่อยไหม)` }
+            ],
+            vocab: [
+              { w: `some`, ipa: `/sʌm/`, m: `บ้าง / จำนวนหนึ่ง` },
+              { w: `refrigerator`, ipa: `/rɪˈfrɪdʒ.ə.reɪ.tər/`, m: `ตู้เย็น` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `I have some friends in Bangkok.`, th: `ฉันมีเพื่อนอยู่กรุงเทพฯ บ้าง` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `There is some milk left in the refrigerator.`, th: `มีนมเหลืออยู่บ้างในตู้เย็น` },
+              { tag: `ตัวอย่างเพิ่มเติม 2 (เสนอ)`, en: `Would you like some tea?`, th: `คุณรับชาหน่อยไหมครับ/คะ?` }
+            ]
+          },
+          {
+            title: `13.2 การใช้ any (...ใด ๆ / ไม่...เลย / ...บ้างไหม)`,
+            rules: [
+              { k: `คำนามที่ตามหลัง`, v: `any + N. พหูพจน์ / N. นับไม่ได้` },
+              { k: `ชนิดประโยค`, v: `ใช้ในประโยคปฏิเสธ (ไม่...เลย) และประโยคคำถามทั่วไป (...บ้างไหม)` }
+            ],
+            vocab: [
+              { w: `any`, ipa: `/ˈen.i/`, m: `ใด ๆ / บ้างไหม` },
+              { w: `questions`, ipa: `/ˈkwes.tʃənz/`, m: `คำถาม` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `I don't have any money.`, th: `ฉันไม่มีเงินเลย` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Do you have any questions about the lesson?`, th: `คุณมีคำถามเกี่ยวกับบทเรียนบ้างไหม?` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `She didn't buy any apples at the market.`, th: `เธอไม่ได้ซื้อแอปเปิลเลยที่ตลาด` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 14,
+        shortTitle: `คำบอกปริมาณ (Quantifiers)`,
+        title: `บทที่ 14: คำบอกปริมาณ (many / few / much / little / a lot of)`,
+        focus: `การเลือกใช้กับคำนามนับได้พหูพจน์และนามนับไม่ได้`,
+        intro: `หัวใจของการเลือกคำบอกปริมาณคือการแยกให้ออกว่าคำนามที่ตามหลังเป็น "คำนามนับได้พหูพจน์" หรือ "คำนามนับไม่ได้"`,
+        subtopics: [
+          {
+            title: `14.1 many / few (ใช้กับคำนามนับได้พหูพจน์)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `many / (a) few + N. นับได้พหูพจน์` },
+              { k: `a few vs. few`, v: `a few = มีบ้าง (พอมีอยู่บ้าง) | few = แทบไม่มี (ความหมายเชิงลบ)` }
+            ],
+            vocab: [
+              { w: `many`, ipa: `/ˈmen.i/`, m: `มาก (นับได้พหูพจน์)` },
+              { w: `few`, ipa: `/fjuː/`, m: `แทบไม่มี (นับได้)` },
+              { w: `a few`, ipa: `/ə fjuː/`, m: `มีอยู่บ้าง (นับได้)` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `There are many students here.`, th: `ที่นี่มีนักเรียนหลายคน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `I have a few good friends in this town.`, th: `ฉันมีเพื่อนที่ดีอยู่บ้างในเมืองนี้` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Few people attended the meeting because of the storm.`, th: `แทบไม่มีคนเข้าร่วมประชุมเลยเพราะพายุ` }
+            ]
+          },
+          {
+            title: `14.2 much / little (ใช้กับคำนามนับไม่ได้)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `much / (a) little + N. นับไม่ได้` },
+              { k: `การถามปริมาณ/ราคา`, v: `How much + N. นับไม่ได้ = ...เท่าไร หรือ ราคาเท่าไร` },
+              { k: `a little vs. little`, v: `a little = มีบ้าง | little = แทบไม่มี` }
+            ],
+            vocab: [
+              { w: `much`, ipa: `/mʌtʃ/`, m: `มาก (นับไม่ได้)` },
+              { w: `little`, ipa: `/ˈlɪt.əl/`, m: `แทบไม่มี (นับไม่ได้)` },
+              { w: `a little`, ipa: `/ə ˈlɪt.əl/`, m: `มีเล็กน้อย (นับไม่ได้)` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `I don't have much time.`, th: `ฉันมีเวลาไม่มาก` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Please add a little sugar to my coffee.`, th: `กรุณาเติมน้ำตาลลงในกาแฟของฉันเล็กน้อย` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `There is little water left in the bottle.`, th: `แทบไม่มีน้ำเหลืออยู่ในขวดเลย` }
+            ]
+          },
+          {
+            title: `14.3 a lot of / lots of (ใช้ได้ทั้งนามนับได้พหูพจน์และนับไม่ได้)`,
+            rules: [
+              { k: `โครงสร้าง`, v: `a lot of / lots of + N. นับได้พหูพจน์ และ N. นับไม่ได้` },
+              { k: `การใช้งาน`, v: `ใช้บ่อยในประโยคบอกเล่า (a lot of และ lots of ใช้แทนกันได้)` }
+            ],
+            vocab: [
+              { w: `vocabulary`, ipa: `/vəˈkæb.jə.lər.i/`, m: `คำศัพท์` },
+              { w: `shelf`, ipa: `/ʃelf/`, m: `ชั้นวาง` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `She has a lot of money.`, th: `เธอมีเงินเยอะมาก` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `There are lots of books on the shelf.`, th: `มีหนังสือจำนวนมากอยู่บนชั้นวาง` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We learned a lot of new vocabulary today.`, th: `วันนี้พวกเราได้เรียนรู้คำศัพท์ใหม่ ๆ เยอะมาก` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 15,
+        shortTitle: `other / others / another`,
+        title: `บทที่ 15: กลุ่ม other ต้องดูนามข้างหลัง!`,
+        focus: `ความแตกต่างของ other, others และ another`,
+        intro: `คำในกลุ่ม other มักทำให้ผู้เรียนสับสนเรื่องการเติม s และชนิดของคำนามที่ตามหลัง ให้ยึดหลักการดูว่ามีคำนามตามหลังหรือไม่ และเป็นเอกพจน์หรือพหูพจน์`,
+        subtopics: [
+          {
+            title: `15.1 Other และ Others`,
+            rules: [
+              { k: `Other`, v: `หลัง other + N. พหูพจน์ / นามเอกพจน์นับไม่ได้` },
+              { k: `Others`, v: `เป็นคำสรรพนาม (Pronoun) ใช้ยืนเดี่ยว ๆ ไม่ต้อง + คำนามตามหลัง` }
+            ],
+            vocab: [
+              { w: `other`, ipa: `/ˈʌð.ər/`, m: `อื่น ๆ (+ คำนาม)` },
+              { w: `others`, ipa: `/ˈʌð.əz/`, m: `สิ่ง/คนอื่น ๆ (ยืนเดี่ยว)` },
+              { w: `diamonds`, ipa: `/ˈdaɪ.ə.məndz/`, m: `เพชร` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `The diamonds of other countries are always the most beautiful.`, th: `เพชรของประเทศอื่นสวยที่สุดเสมอ` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Some students prefer math, while other students prefer art.`, th: `นักเรียนบางคนชอบคณิตศาสตร์ ในขณะที่นักเรียนคนอื่น ๆ ชอบศิลปะ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Some people like tea, and others prefer coffee.`, th: `บางคนชอบชา และคนอื่น ๆ ชอบกาแฟ (others ยืนเดี่ยว)` }
+            ]
+          },
+          {
+            title: `15.2 Another (+ นามเอกพจน์นับได้ หรือยืนเดี่ยว)`,
+            rules: [
+              { k: `Another + N.`, v: `หลัง another + N. เอกพจน์นับได้ (อีก 1 สิ่ง/คน)` },
+              { k: `Another (Pronoun)`, v: `สามารถใช้ another เป็น pronoun ยืนเดี่ยว ๆ ได้` }
+            ],
+            vocab: [
+              { w: `another`, ipa: `/əˈnʌð.ər/`, m: `อีกหนึ่งอัน/คน` },
+              { w: `slice`, ipa: `/slaɪs/`, m: `ชิ้น (เค้ก/ขนมปัง)` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `She decided to order another cup of coffee.`, th: `เธอตัดสินใจสั่งกาแฟอีกแก้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Would you like another slice of cake?`, th: `คุณต้องการเค้กอีกสักชิ้นไหม?` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `This pen is broken; please give me another.`, th: `ปากกาด้ามนี้เสียแล้ว กรุณาหยิบอีกด้ามให้ฉันหน่อย` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 16,
+        shortTitle: `who, whom, whose`,
+        title: `บทที่ 16: who, whom, whose ต่างที่ตัวตามหลัง!`,
+        focus: `การเลือกใช้ Relative Pronouns ตามหน้าที่ในประโยค`,
+        intro: `คำสรรพนามเชื่อมความ (Relative Pronouns) ทั้ง 3 คำนี้ใช้ขยายคำนามข้างหน้า แต่มีวิธีเลือกใช้อย่างรวดเร็วโดยดูที่คำด้านหน้าและคำที่ตามหลังทันที`,
+        subtopics: [
+          {
+            title: `16.1 who = ผู้ซึ่ง (ทำหน้าที่ประธาน)`,
+            rules: [
+              { k: `หน้า who`, v: `ต้องเป็น คน` },
+              { k: `หลัง who`, v: `ตามด้วย V. (กริยา)` }
+            ],
+            vocab: [
+              { w: `who`, ipa: `/huː/`, m: `ผู้ซึ่ง (ทำหน้าที่ประธาน)` },
+              { w: `competition`, ipa: `/ˌkɒm.pəˈtɪʃ.ən/`, m: `การแข่งขัน` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `The man who lives next door is a doctor.`, th: `ผู้ชายที่อยู่ข้างบ้านเป็นหมอ` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The girl who won the competition is my cousin.`, th: `เด็กผู้หญิงที่ชนะการแข่งขันเป็นลูกพี่ลูกน้องของฉัน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Anyone who arrives late will miss the introduction.`, th: `ใครก็ตามที่มาสายจะพลาดช่วงแนะนำบทเรียน` }
+            ]
+          },
+          {
+            title: `16.2 whom = ผู้ซึ่ง (ทำหน้าที่กรรม)`,
+            rules: [
+              { k: `หน้า whom`, v: `ต้องเป็น คน` },
+              { k: `หลัง whom`, v: `ตามด้วย S. + V. (ประธาน + กริยา)` }
+            ],
+            vocab: [
+              { w: `whom`, ipa: `/huːm/`, m: `ผู้ซึ่ง (ทำหน้าที่กรรม)` },
+              { w: `praised`, ipa: `/preɪzd/`, m: `ชมเชย` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `The woman whom I met yesterday is my teacher.`, th: `ผู้หญิงที่ฉันพบเมื่อวานเป็นครูของฉัน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The student whom the teacher praised was very happy.`, th: `นักเรียนที่คุณครูชมเชยรู้สึกดีใจมาก` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `He is the friend whom we invited to the wedding.`, th: `เขาคือเพื่อนที่พวกเราเชิญไปงานแต่งงาน` }
+            ]
+          },
+          {
+            title: `16.3 whose = ซึ่ง...ของเขา (แสดงความเป็นเจ้าของ)`,
+            rules: [
+              { k: `หน้า whose`, v: `เป็นได้ทั้ง คน หรือ สิ่งของ` },
+              { k: `หลัง whose`, v: `ตามด้วย N. (คำนามที่ถูกเป็นเจ้าของ)` }
+            ],
+            vocab: [
+              { w: `whose`, ipa: `/huːz/`, m: `ซึ่ง...ของเขา/มัน` },
+              { w: `bicycle`, ipa: `/ˈbaɪ.sɪ.kəl/`, m: `จักรยาน` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, en: `I know a girl whose father is a pilot.`, th: `ฉันรู้จักเด็กผู้หญิงที่พ่อเป็นนักบิน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `That is the boy whose bicycle was stolen yesterday.`, th: `นั่นคือเด็กผู้ชายที่จักรยานของเขาถูกขโมยเมื่อวาน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We visited a house whose roof was painted bright blue.`, th: `พวกเราไปเยี่ยมชมบ้านหลังหนึ่งที่หลังคาของมันทาสีฟ้าสดใส` }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // 20-question bank per lesson (16 * 20 = 320 questions)
+    const QUIZ_BANKS = {
+      1: [
+        { q: `She usually ___ green tea every morning.`, o: [`drinks`, `drink`, `is drinking`, `drank`], a: 0, e: `มีคำว่า usually และ every morning บ่งบอก Present Simple ประธาน She (เอกพจน์) กริยาเติม s → drinks` },
+        { q: `Look! The bus ___ right now.`, o: [`comes`, `is coming`, `came`, `will come`], a: 1, e: `คำว่า Look! และ right now ใช้ Present Continuous (is/am/are + V.ing) → is coming` },
+        { q: `They ___ in Bangkok since 2018.`, o: [`live`, `lived`, `have lived`, `are living`], a: 2, e: `คำว่า since 2018 บ่งบอก Present Perfect (have/has + V.3) → have lived` },
+        { q: `We ___ the museum yesterday afternoon.`, o: [`visit`, `visited`, `have visited`, `will visit`], a: 1, e: `คำว่า yesterday เป็นอดีตที่จบแล้ว ใช้ Past Simple (V.2) → visited` },
+        { q: `At 8 p.m. last night, I ___ my homework.`, o: [`do`, `did`, `was doing`, `have done`], a: 2, e: `ระบุเวลาชัดเจนในอดีต (At 8 p.m. last night) ใช้ Past Continuous → was doing` },
+        { q: `The manager ___ the report tomorrow morning.`, o: [`will send`, `sends`, `sent`, `has sent`], a: 0, e: `คำว่า tomorrow เป็นอนาคต ใช้ Future Simple (will + V.1) → will send` },
+        { q: `My brother ___ never late for school.`, o: [`are`, `is`, `am`, `were`], a: 1, e: `never เป็น Present Simple ประธาน My brother เอกพจน์ → is` },
+        { q: `Listen! Someone ___ at the door.`, o: [`knocks`, `knocked`, `is knocking`, `will knock`], a: 2, e: `Listen! บ่งบอกเหตุการณ์กำลังเกิดขึ้นตอนนี้ ใช้ Present Continuous → is knocking` },
+        { q: `She has ___ finished cooking dinner.`, o: [`yesterday`, `just`, `ago`, `tomorrow`], a: 1, e: `คำบอกเวลาของ Present Perfect (has + V.3) คือ just (เพิ่งจะ)` },
+        { q: `He bought a new bicycle two days ___.`, o: [`since`, `for`, `ago`, `yet`], a: 2, e: `Past Simple ใช้คู่กับ ago (two days ago = สองวันที่แล้ว)` },
+        { q: `They ___ football while it started to rain.`, o: [`were playing`, `played`, `are playing`, `play`], a: 0, e: `เหตุการณ์กำลังทำอยู่ต่อเนื่องในอดีตคู่กับ while ใช้ Past Continuous → were playing` },
+        { q: `We ___ to Chiang Mai next week.`, o: [`travel`, `traveled`, `will travel`, `have traveled`], a: 2, e: `next week เป็นคำบอกอนาคต ใช้ will + V.1 → will travel` },
+        { q: `Water ___ at 100 degrees Celsius.`, o: [`boil`, `boils`, `is boiling`, `boiled`], a: 1, e: `ความจริงทางวิทยาศาสตร์ใช้ Present Simple ประธาน Water นับไม่ได้ (เอกพจน์) → boils` },
+        { q: `I ___ an email at the moment.`, o: [`write`, `wrote`, `am writing`, `have written`], a: 2, e: `at the moment ใช้ Present Continuous → am writing` },
+        { q: `Have you ___ eaten sushi?`, o: [`ever`, `ago`, `yesterday`, `now`], a: 0, e: `ประโยคคำถามประสบการณ์ใน Present Perfect ใช้ ever` },
+        { q: `She ___ her keys last Monday.`, o: [`loses`, `lost`, `is losing`, `will lose`], a: 1, e: `last Monday เป็น Past Simple ใช้ V.2 ของ lose คือ lost` },
+        { q: `What were you doing ___ that time?`, o: [`since`, `at`, `ago`, `tomorrow`], a: 1, e: `สำนวนคำบอกเวลา Past Continuous คือ at that time` },
+        { q: `Don't worry, the package ___ arrive soon.`, o: [`will`, `is`, `has`, `was`], a: 0, e: `soon บอกอนาคต ใช้ will + V.1 (arrive)` },
+        { q: `Tom and Jerry ___ to school together every day.`, o: [`walks`, `walk`, `is walking`, `walked`], a: 1, e: `every day ใช้ Present Simple ประธาน Tom and Jerry เป็นพหูพจน์ กริยาไม่เติม s → walk` },
+        { q: `He hasn't replied to my message ___.`, o: [`already`, `yet`, `ago`, `now`], a: 1, e: `ประโยคปฏิเสธใน Present Perfect ใช้ yet วางท้ายประโยค` }
+      ],
+      2: [
+        { q: `A number of students ___ absent today.`, o: [`is`, `are`, `was`, `has`], a: 1, e: `A number of + N.พหูพจน์ ใช้กริยาพหูพจน์ → are` },
+        { q: `The number of applicants ___ increasing rapidly.`, o: [`is`, `are`, `were`, `have`], a: 0, e: `The number of + N.พหูพจน์ เน้น "จำนวน" ซึ่งเป็นเอกพจน์ ใช้กริยาเอกพจน์ → is` },
+        { q: `A number of tourists ___ Chiang Mai every winter.`, o: [`visits`, `visit`, `is visiting`, `has visited`], a: 1, e: `A number of + N.พหูพจน์ ใช้กริยาพหูพจน์ไม่เติม s → visit` },
+        { q: `The number of cars on the road ___ very high.`, o: [`are`, `is`, `were`, `have been`], a: 1, e: `The number of เน้นตัวเลข/จำนวน ใช้กริยาเอกพจน์ → is` },
+        { q: `A number of books ___ donated to our school last month.`, o: [`was`, `were`, `is`, `has been`], a: 1, e: `A number of + N.พหูพจน์ ในอดีตใช้กริยาพหูพจน์ → were` },
+        { q: `The number of participants ___ doubled this year.`, o: [`have`, `has`, `are`, `were`], a: 1, e: `The number of ใช้กริยาช่วยเอกพจน์ → has` },
+        { q: `A number of employees ___ working from home today.`, o: [`is`, `are`, `was`, `has`], a: 1, e: `A number of + employees ใช้กริยาพหูพจน์ → are` },
+        { q: `The number of traffic accidents ___ decreased since last year.`, o: [`have`, `has`, `are`, `were`], a: 1, e: `The number of ใช้กริยาเอกพจน์ → has` },
+        { q: `A number of trees ___ planted in the park yesterday.`, o: [`was`, `were`, `is`, `has`], a: 1, e: `A number of เป็นพหูพจน์ อดีตใช้ were` },
+        { q: `The number of online shoppers ___ growing every year.`, o: [`are`, `is`, `were`, `have`], a: 1, e: `The number of เป็นเอกพจน์ ใช้ is` },
+        { q: `___ number of people have complained about the noise.`, o: [`The`, `A`, `An`, `One`], a: 1, e: `กริยาเป็นพหูพจน์ (have) ดังนั้นข้างหน้าต้องเป็น A number of` },
+        { q: `___ number of visitors to the museum is over 5,000.`, o: [`A`, `The`, `Many`, `Several`], a: 1, e: `กริยาเป็นเอกพจน์ (is) ดังนั้นข้างหน้าต้องเป็น The number of` },
+        { q: `A number of new cafés ___ opened near the university.`, o: [`has`, `have`, `is`, `was`], a: 1, e: `A number of ใช้กริยาพหูพจน์ → have` },
+        { q: `The number of stray dogs in this area ___ concerning.`, o: [`are`, `is`, `were`, `have`], a: 1, e: `The number of ใช้กริยาเอกพจน์ → is` },
+        { q: `A number of questions ___ raised during the seminar.`, o: [`was`, `were`, `is`, `has`], a: 1, e: `A number of + questions ใช้กริยาพหูพจน์ → were` },
+        { q: `The number of pages in this book ___ 320.`, o: [`are`, `is`, `were`, `have`], a: 1, e: `The number of ใช้กริยาเอกพจน์ → is` },
+        { q: `A number of doctors ___ volunteering at the clinic.`, o: [`is`, `are`, `was`, `has`], a: 1, e: `A number of + doctors ใช้กริยาพหูพจน์ → are` },
+        { q: `The number of errors in the report ___ small.`, o: [`are`, `is`, `were`, `have`], a: 1, e: `The number of ใช้กริยาเอกพจน์ → is` },
+        { q: `A number of athletes ___ ready for the race.`, o: [`is`, `are`, `was`, `has`], a: 1, e: `A number of ใช้กริยาพหูพจน์ → are` },
+        { q: `The number of members in our club ___ steadily rising.`, o: [`are`, `is`, `were`, `have`], a: 1, e: `The number of ใช้กริยาเอกพจน์ → is` }
+      ],
+      3: [
+        { q: `If it rains, I ___ stay home.`, o: [`will`, `would`, `would have`, `am`], a: 0, e: `If + V.1 (Type 1) ฝั่งประโยคหลักใช้ will + V.1` },
+        { q: `If I ___ you, I would accept that job offer.`, o: [`am`, `was`, `were`, `had been`], a: 2, e: `If-Clause Type 2 ประโยคสมมติ ใช้ were กับทุกประธาน` },
+        { q: `If she had studied harder, she ___ the exam.`, o: [`will pass`, `would pass`, `would have passed`, `passed`], a: 2, e: `Type 3: If + had + V.3, ฝั่งหลักใช้ would have + V.3` },
+        { q: `If he ___ more time, he would travel around the world.`, o: [`has`, `had`, `had had`, `will have`], a: 1, e: `ฝั่งหลักเป็น would + V.1 (Type 2) ดังนั้นฝั่ง If ใช้ V.2 → had` },
+        { q: `If we leave now, we ___ the early train.`, o: [`will catch`, `would catch`, `caught`, `would have caught`], a: 0, e: `ฝั่ง If เป็น V.1 (leave) เป็น Type 1 → will catch` },
+        { q: `If they had woken up earlier, they ___ on time.`, o: [`will arrive`, `would arrive`, `would have arrived`, `arrived`], a: 2, e: `If + had woken (Type 3) → would have arrived` },
+        { q: `If she ___ hard, she will get a scholarship.`, o: [`study`, `studies`, `studied`, `had studied`], a: 1, e: `ฝั่งหลักเป็น will get (Type 1) ประธาน she เอกพจน์ → studies` },
+        { q: `If I knew her number, I ___ her right now.`, o: [`will call`, `would call`, `would have called`, `call`], a: 1, e: `ฝั่ง If เป็น knew (V.2) เป็น Type 2 → would call` },
+        { q: `If he had taken an umbrella, he ___ wet.`, o: [`won't get`, `wouldn't get`, `wouldn't have gotten`, `didn't get`], a: 2, e: `Type 3 (If + had taken) → wouldn't have gotten` },
+        { q: `If you heat ice, it ___ into water.`, o: [`melts`, `melted`, `would melt`, `had melted`], a: 0, e: `ข้อเท็จจริงทั่วไป (Zero/Type 1) ใช้ V.1 → melts` },
+        { q: `If I ___ rich, I would buy a big house by the sea.`, o: [`am`, `were`, `will be`, `had been`], a: 1, e: `Type 2 (would buy) ใช้ were ในฝั่ง If` },
+        { q: `If we ___ missed the flight, we would have arrived last night.`, o: [`haven't`, `didn't`, `hadn't`, `wouldn't`], a: 2, e: `ฝั่งหลักเป็น would have arrived (Type 3) ฝั่ง If ใช้ hadn't + V.3` },
+        { q: `She will be angry if you ___ late again.`, o: [`are`, `were`, `had been`, `will be`], a: 0, e: `ฝั่งหลักเป็น will be (Type 1) ฝั่ง If ใช้ Present Simple → are` },
+        { q: `What would you do if you ___ a million baht?`, o: [`win`, `won`, `had won`, `will win`], a: 1, e: `ฝั่งหลักเป็น would do (Type 2) ฝั่ง If ใช้ V.2 → won` },
+        { q: `If John ___ the map, he wouldn't have gotten lost.`, o: [`checks`, `checked`, `had checked`, `would check`], a: 2, e: `ฝั่งหลักเป็น wouldn't have gotten (Type 3) ฝั่ง If ใช้ had checked` },
+        { q: `If the weather ___ nice tomorrow, we will go hiking.`, o: [`is`, `was`, `were`, `will be`], a: 0, e: `หลัง If ใน Type 1 ไม่ใช้ will แต่ใช้ Present Simple → is` },
+        { q: `If I ___ wings, I would fly to Chiang Mai.`, o: [`have`, `had`, `had had`, `will have`], a: 1, e: `Type 2 (would fly) ใช้ V.2 ในฝั่ง If → had` },
+        { q: `If you had told me earlier, I ___ you.`, o: [`will help`, `would help`, `would have helped`, `helped`], a: 2, e: `If + had told (Type 3) → would have helped` },
+        { q: `If Tom doesn't hurry, he ___ the meeting.`, o: [`misses`, `will miss`, `would miss`, `would have missed`], a: 1, e: `Type 1 (If + doesn't hurry) → will miss` },
+        { q: `If she were taller, she ___ basketball professionally.`, o: [`plays`, `will play`, `would play`, `would have played`], a: 2, e: `If + were (Type 2) → would play` }
+      ],
+      4: [
+        { q: `I look forward to ___ you next week.`, o: [`meet`, `meeting`, `to meet`, `met`], a: 1, e: `look forward to แม้ลงท้ายด้วย to แต่ต้องตามด้วย V.ing → meeting` },
+        { q: `She decided ___ another cup of coffee.`, o: [`order`, `ordering`, `to order`, `ordered`], a: 2, e: `decide เป็นกริยาที่ตามด้วย to + V.1 → to order` },
+        { q: `He enjoys ___ jazz music in the evening.`, o: [`listen`, `to listen`, `listening`, `listened`], a: 2, e: `enjoy ตามด้วย V.ing เสมอ → listening` },
+        { q: `Please avoid ___ noise in the library.`, o: [`make`, `to make`, `making`, `made`], a: 2, e: `avoid ตามด้วย V.ing → making` },
+        { q: `They plan ___ the new product next month.`, o: [`launch`, `launching`, `to launch`, `launched`], a: 2, e: `plan ตามด้วย to + V.1 → to launch` },
+        { q: `I would like ___ a table for two, please.`, o: [`book`, `booking`, `to book`, `booked`], a: 2, e: `would like ตามด้วย to + V.1 → to book` },
+        { q: `Would you mind ___ the window?`, o: [`open`, `to open`, `opening`, `opened`], a: 2, e: `mind ตามด้วย V.ing เสมอ → opening` },
+        { q: `We have finished ___ the classroom.`, o: [`clean`, `to clean`, `cleaning`, `cleaned`], a: 2, e: `finish ตามด้วย V.ing เสมอ → cleaning` },
+        { q: `She hopes ___ a scholarship to study abroad.`, o: [`win`, `winning`, `to win`, `won`], a: 2, e: `hope ตามด้วย to + V.1 → to win` },
+        { q: `I can't help ___ when I watch that comedy.`, o: [`laugh`, `to laugh`, `laughing`, `laughed`], a: 2, e: `can't help (อดไม่ได้ที่จะ...) ตามด้วย V.ing → laughing` },
+        { q: `The doctor recommended ___ more vegetables.`, o: [`eat`, `to eat`, `eating`, `ate`], a: 2, e: `recommend ตามด้วย V.ing → eating` },
+        { q: `Students need ___ hard before final exams.`, o: [`review`, `reviewing`, `to review`, `reviewed`], a: 2, e: `need ตามด้วย to + V.1 → to review` },
+        { q: `My little sister wants ___ a doctor.`, o: [`be`, `being`, `to be`, `been`], a: 2, e: `want ตามด้วย to + V.1 → to be` },
+        { q: `He is used to ___ late at night.`, o: [`work`, `working`, `worked`, `to working`], a: 1, e: `be used to ตามด้วย V.ing → working` },
+        { q: `Do you enjoy ___ novels on weekends?`, o: [`read`, `to read`, `reading`, `reads`], a: 2, e: `enjoy + V.ing → reading` },
+        { q: `We decided ___ at home because of the rain.`, o: [`stay`, `staying`, `to stay`, `stayed`], a: 2, e: `decide + to + V.1 → to stay` },
+        { q: `She avoided ___ directly about the problem.`, o: [`talk`, `to talk`, `talking`, `talked`], a: 2, e: `avoid + V.ing → talking` },
+        { q: `I look forward to ___ from you soon.`, o: [`hear`, `hearing`, `heard`, `to hear`], a: 1, e: `look forward to + V.ing → hearing` },
+        { q: `They want ___ their English speaking skills.`, o: [`improve`, `improving`, `to improve`, `improved`], a: 2, e: `want + to + V.1 → to improve` },
+        { q: `Have you finished ___ your lunch yet?`, o: [`eat`, `to eat`, `eating`, `ate`], a: 2, e: `finish + V.ing → eating` }
+      ],
+      5: [
+        { q: `He used to ___ in Paris when he was young.`, o: [`live`, `living`, `lived`, `lives`], a: 0, e: `ด้านหน้า used to ไม่มี V. to be ดังนั้นตามด้วย V.1 → live` },
+        { q: `I am used to ___ up early on weekdays.`, o: [`get`, `getting`, `got`, `gets`], a: 1, e: `มี am (V. to be) หน้า used to แปลว่าเคยชิน ตามด้วย V.ing → getting` },
+        { q: `She didn't ___ to drink tea, but now she loves it.`, o: [`used`, `use`, `using`, `uses`], a: 1, e: `รูปปฏิเสธหลัง didn't ต้องกลับเป็น V.1 คือ use to` },
+        { q: `You will soon get used to ___ in a big city.`, o: [`live`, `living`, `lived`, `lives`], a: 1, e: `get used to (เริ่มชิน) ตามด้วย V.ing → living` },
+        { q: `My grandfather used to ___ football every weekend.`, o: [`play`, `playing`, `played`, `plays`], a: 0, e: `ไม่มี be หน้า used to จึงใช้ V.1 → play` },
+        { q: `He is used to ___ under tight deadlines.`, o: [`work`, `working`, `worked`, `works`], a: 1, e: `is used to + V.ing → working` },
+        { q: `Are you used to ___ spicy Thai food?`, o: [`eat`, `eating`, `ate`, `eats`], a: 1, e: `Are (V. to be) + used to + V.ing → eating` },
+        { q: `There used to ___ a cinema on this street.`, o: [`be`, `being`, `is`, `was`], a: 0, e: `used to + V.1 (รูปเดิมของ is/was คือ be)` },
+        { q: `They aren't used to ___ in cold weather yet.`, o: [`drive`, `driving`, `drove`, `driven`], a: 1, e: `aren't used to + V.ing → driving` },
+        { q: `Did you ___ to walk to school when you were a kid?`, o: [`used`, `use`, `using`, `uses`], a: 1, e: `ประโยคคำถามมี Did ช่วยแล้ว ใช้ use to + V.1` },
+        { q: `She quickly got used to ___ the new software.`, o: [`use`, `using`, `used`, `uses`], a: 1, e: `got used to + V.ing → using` },
+        { q: `I used to ___ afraid of dogs, but now I have two.`, o: [`be`, `being`, `am`, `was`], a: 0, e: `used to + V.1 → be` },
+        { q: `Nurses are used to ___ night shifts.`, o: [`work`, `working`, `worked`, `works`], a: 1, e: `are used to + V.ing → working` },
+        { q: `We didn't ___ to have smartphones twenty years ago.`, o: [`used`, `use`, `using`, `uses`], a: 1, e: `didn't + use to + V.1` },
+        { q: `Tom is getting used to ___ with chopsticks.`, o: [`eat`, `eating`, `ate`, `eats`], a: 1, e: `getting used to + V.ing → eating` },
+        { q: `She used to ___ long hair in high school.`, o: [`have`, `having`, `had`, `has`], a: 0, e: `ไม่มี V. to be หน้า used to จึงใช้ V.1 → have` },
+        { q: `I'm not used to ___ to bed so late.`, o: [`go`, `going`, `went`, `gone`], a: 1, e: `I'm not used to + V.ing → going` },
+        { q: `He used to ___ a lot of coffee every day.`, o: [`drink`, `drinking`, `drank`, `drinks`], a: 0, e: `used to + V.1 → drink` },
+        { q: `My dog is used to ___ around the park at 6 a.m.`, o: [`run`, `running`, `ran`, `runs`], a: 1, e: `is used to + V.ing → running` },
+        { q: `She wasn't used to ___ in front of a large crowd.`, o: [`speak`, `speaking`, `spoke`, `spoken`], a: 1, e: `wasn't used to + V.ing → speaking` }
+      ],
+      6: [
+        { q: `The car ___ repaired yesterday.`, o: [`is`, `was`, `are`, `were`], a: 1, e: `The car เอกพจน์ และมี yesterday (อดีต) → was (be + V.3 ถูกซ่อม)` },
+        { q: `She is ___ dinner in the kitchen right now.`, o: [`cook`, `cooks`, `cooking`, `cooked`], a: 2, e: `ประธานทำเองและกำลังกระทำใช้ be + V.ing → cooking` },
+        { q: `The report was ___ by the manager.`, o: [`write`, `wrote`, `written`, `writing`], a: 2, e: `รายงานถูกเขียน (Passive Voice) ใช้ be + V.3 → written` },
+        { q: `Water ___ essential for all living things.`, o: [`is`, `are`, `were`, `be`], a: 0, e: `Water เป็นคำนามนับไม่ได้ ใช้กริยาเอกพจน์ → is` },
+        { q: `The students ___ preparing for the science fair.`, o: [`is`, `are`, `was`, `am`], a: 1, e: `The students พหูพจน์ ใช้ are` },
+        { q: `The weather ___ very cold tonight.`, o: [`is`, `are`, `were`, `be`], a: 0, e: `The weather นับไม่ได้ (เอกพจน์) + adj. (cold) → is` },
+        { q: `These emails ___ sent two hours ago.`, o: [`is`, `was`, `are`, `were`], a: 3, e: `These emails พหูพจน์ และมี ago (อดีต) → were` },
+        { q: `I ___ happy to see you again!`, o: [`is`, `am`, `are`, `were`], a: 1, e: `ประธาน I รูปปัจจุบัน ใช้ am (+ adj. happy)` },
+        { q: `English ___ spoken in many countries.`, o: [`is`, `are`, `were`, `have`], a: 0, e: `ภาษาอังกฤษ (เอกพจน์) ถูกพูด → is spoken` },
+        { q: `The children were ___ soundly when we got home.`, o: [`sleep`, `slept`, `sleeping`, `sleeps`], a: 2, e: `เด็ก ๆ กำลังนอนหลับเอง ใช้ be + V.ing → sleeping` },
+        { q: `All the cookies ___ eaten by the kids.`, o: [`was`, `were`, `is`, `has`], a: 1, e: `All the cookies พหูพจน์ (Passive ในอดีต) → were` },
+        { q: `My luggage ___ very heavy.`, o: [`is`, `are`, `were`, `have`], a: 0, e: `luggage เป็นคำนามนับไม่ได้ ใช้กริยาเอกพจน์ → is` },
+        { q: `The bridge was ___ in 1990.`, o: [`build`, `built`, `building`, `builds`], a: 1, e: `สะพานถูกสร้าง (Passive Voice) ใช้ be + V.3 → built` },
+        { q: `Why ___ you so tired yesterday?`, o: [`was`, `were`, `are`, `is`], a: 1, e: `ประธาน you ในรูปอดีต (yesterday) ใช้ were` },
+        { q: `The information ___ clearly explained.`, o: [`was`, `were`, `are`, `have`], a: 0, e: `information เป็นนามนับไม่ได้ ใช้เอกพจน์ → was` },
+        { q: `Look! The cat is ___ on the sofa.`, o: [`sleep`, `slept`, `sleeping`, `sleeps`], a: 2, e: `แมวกำลังนอนเอง → is sleeping` },
+        { q: `The windows ___ cleaned every Friday.`, o: [`is`, `are`, `was`, `has`], a: 1, e: `The windows พหูพจน์ + every Friday (ปัจจุบัน) → are` },
+        { q: `This soup ___ delicious.`, o: [`is`, `are`, `were`, `be`], a: 0, e: `soup นับไม่ได้ (เอกพจน์) + adj. (delicious) → is` },
+        { q: `Both of my brothers ___ engineers.`, o: [`is`, `are`, `was`, `am`], a: 1, e: `Both of my brothers พหูพจน์ → are` },
+        { q: `The package ___ delivered tomorrow morning.`, o: [`is`, `will be`, `was`, `were`], a: 1, e: `อนาคต Passive Voice (tomorrow) → will be delivered` }
+      ],
+      7: [
+        { q: `She is ___ than her sister.`, o: [`tall`, `taller`, `tallest`, `the tallest`], a: 1, e: `เห็นคำว่า than ใช้ขั้นกว่า → taller` },
+        { q: `The Sahara is ___ desert in the world.`, o: [`large`, `larger`, `the larger`, `the largest`], a: 3, e: `มี in the world เป็นขอบเขตขั้นสุด ใช้ the + -est → the largest` },
+        { q: `The harder you practice, ___ you become.`, o: [`better`, `the better`, `the best`, `good`], a: 1, e: `โครงสร้าง The + ขั้นกว่า, the + ขั้นกว่า → the better` },
+        { q: `This smartphone is ___ expensive than the old model.`, o: [`more`, `most`, `much`, `very`], a: 0, e: `มี than และคำยาว (expensive) ใช้ more` },
+        { q: `Mount Everest is one of the ___ mountains on Earth.`, o: [`high`, `higher`, `highest`, `most high`], a: 2, e: `โครงสร้าง one of the + ขั้นสุด + N.พหูพจน์ → highest` },
+        { q: `This is the ___ movie I have ever seen.`, o: [`good`, `better`, `best`, `most good`], a: 2, e: `มี the ... have ever seen ใช้ขั้นสุดของ good คือ best` },
+        { q: `Your English is getting ___ and better.`, o: [`good`, `better`, `best`, `well`], a: 1, e: `โครงสร้าง ขั้นกว่า and ขั้นกว่า (ยิ่งขึ้นเรื่อย ๆ) → better` },
+        { q: `This laptop is much ___ than mine.`, o: [`fast`, `faster`, `fastest`, `more fast`], a: 1, e: `มี much ขยายเน้นขั้นกว่า และมี than → faster` },
+        { q: `Of all the runners, Tom is the ___.`, o: [`fast`, `faster`, `fastest`, `more fast`], a: 2, e: `มี Of all + the ใช้ขั้นสุด → fastest` },
+        { q: `Gold is ___ heavier than silver.`, o: [`very`, `more`, `far`, `most`], a: 2, e: `คำเน้นขั้นกว่า (heavier) ใช้ much / far / even (ห้ามใช้ very)` },
+        { q: `The sooner we start, ___ we will finish.`, o: [`earlier`, `the earlier`, `the earliest`, `early`], a: 1, e: `โครงสร้าง The + ขั้นกว่า, the + ขั้นกว่า → the earlier` },
+        { q: `Which city is ___, Bangkok or Tokyo?`, o: [`crowded`, `more crowded`, `most crowded`, `the most crowded`], a: 1, e: `เปรียบเทียบ 2 เมือง ใช้ขั้นกว่า → more crowded` },
+        { q: `She is the ___ student in our class.`, o: [`intelligent`, `more intelligent`, `most intelligent`, `less intelligent`], a: 2, e: `มี the ... in our class ใช้ขั้นสุด → most intelligent` },
+        { q: `Health is ___ important than money.`, o: [`more`, `most`, `much`, `the most`], a: 0, e: `มี than และคำยาว important ใช้ more` },
+        { q: `That was the ___ day of my life.`, o: [`bad`, `worse`, `worst`, `most bad`], a: 2, e: `ขั้นสุดของ bad คือ worst (the worst)` },
+        { q: `The weather is getting colder and ___.`, o: [`cold`, `colder`, `coldest`, `more cold`], a: 1, e: `ขั้นกว่า and ขั้นกว่า → colder` },
+        { q: `Bangkok is one of the ___ popular destinations in Asia.`, o: [`more`, `most`, `much`, `very`], a: 1, e: `one of the + ขั้นสุด → most` },
+        { q: `This problem is ___ easier than I thought.`, o: [`very`, `many`, `even`, `most`], a: 2, e: `much / far / even + ขั้นกว่า (easier) → even` },
+        { q: `He drives ___ carefully than his brother.`, o: [`more`, `most`, `much`, `the most`], a: 0, e: `มี than ใช้ขั้นกว่าของ adverb (carefully) → more` },
+        { q: `She is the ___ of the three sisters.`, o: [`young`, `younger`, `youngest`, `more young`], a: 2, e: `เปรียบเทียบ 3 คน (of the three) ใช้ขั้นสุด → youngest` }
+      ],
+      8: [
+        { q: `___ it rained heavily, we stayed at home.`, o: [`Because of`, `Due to`, `Because`, `Owing to`], a: 2, e: `it rained เป็นประโยค (S. + V.) ต้องใช้ Because` },
+        { q: `___ the heavy rain, we stayed at home.`, o: [`Because`, `Since`, `As`, `Because of`], a: 3, e: `the heavy rain เป็นกลุ่มคำนาม ไม่มีกริยา ใช้ Because of` },
+        { q: `The flight was delayed ___ the heavy fog.`, o: [`because`, `due to`, `since`, `now that`], a: 1, e: `the heavy fog เป็นคำนาม ใช้ due to (+ Noun)` },
+        { q: `___ working overtime, she felt exhausted.`, o: [`Because`, `Since`, `Because of`, `As`], a: 2, e: `working overtime เป็น V.ing ใช้ Because of` },
+        { q: `___ the traffic was heavy, he arrived late.`, o: [`Because of`, `Due to`, `Owing to`, `Since`], a: 3, e: `the traffic was heavy เป็นประโยค ใช้ Since (แทน Because ได้)` },
+        { q: `We canceled the picnic because the weather ___ cold.`, o: [`turn`, `turned`, `turning`, `to turn`], a: 1, e: `หลัง because ต้องเป็นประโยคที่มี S. + V. → turned` },
+        { q: `The match was postponed ___ the slippery field.`, o: [`because`, `as`, `owing to`, `since`], a: 2, e: `the slippery field เป็นคำนาม ใช้ owing to` },
+        { q: `She couldn't sleep ___ the loud noise outside.`, o: [`because`, `because of`, `since`, `as`], a: 1, e: `the loud noise outside เป็นคำนาม ใช้ because of` },
+        { q: `Now ___ everyone is here, let's start the meeting.`, o: [`of`, `to`, `that`, `for`], a: 2, e: `สำนวน now that (+ S. + V.) แปลว่าเนื่องจากตอนนี้` },
+        { q: `He succeeded ___ his hard work and determination.`, o: [`because`, `since`, `due to`, `as`], a: 2, e: `his hard work and determination เป็นคำนาม ใช้ due to` },
+        { q: `___ I had no money, I couldn't buy the ticket.`, o: [`Because of`, `Due to`, `As`, `Owing to`], a: 2, e: `I had no money เป็นประโยค ใช้ As (+ S. + V.)` },
+        { q: `Because of ___ late, he missed the bus.`, o: [`wake up`, `waking up`, `he woke up`, `woke up`], a: 1, e: `หลัง Because of ต้องตามด้วย N. หรือ V.ing → waking up` },
+        { q: `They stayed indoors ___ the storm.`, o: [`because`, `since`, `because of`, `as`], a: 2, e: `the storm เป็นคำนาม ใช้ because of` },
+        { q: `Because the road ___ flooded, we took another route.`, o: [`is`, `was`, `being`, `be`], a: 1, e: `หลัง Because ต้องเป็นประโยคสมบูรณ์ (S. + V.) และสอดคล้องกับ took (อดีต) → was` },
+        { q: `The company grew rapidly ___ its innovative products.`, o: [`because`, `since`, `owing to`, `as`], a: 2, e: `its innovative products เป็นนามวลี ใช้ owing to` },
+        { q: `___ she forgot her passport, she couldn't board the plane.`, o: [`Because of`, `Due to`, `Because`, `Owing to`], a: 2, e: `she forgot her passport เป็นประโยค ใช้ Because` },
+        { q: `He retired early ___ poor health.`, o: [`because`, `since`, `because of`, `now that`], a: 2, e: `poor health เป็นคำนาม ใช้ because of` },
+        { q: `Due to ___ too fast, the driver lost control.`, o: [`drive`, `driving`, `he drove`, `drove`], a: 1, e: `หลัง Due to ตามด้วย N. หรือ V.ing → driving` },
+        { q: `I stayed up late ___ I had to finish my project.`, o: [`because`, `because of`, `due to`, `owing to`], a: 0, e: `I had to finish... เป็นประโยค ใช้ because` },
+        { q: `The concert was canceled due to ___ weather.`, o: [`it rained`, `bad`, `it was bad`, `rainy was`], a: 1, e: `due to + คำนาม/นามวลี → bad weather` }
+      ],
+      9: [
+        { q: `Our school was founded ___ 1995.`, o: [`in`, `on`, `at`, `by`], a: 0, e: `ปี ค.ศ. (ช่วงเวลายาวกว่าวัน) ใช้ in` },
+        { q: `The exam will be held ___ 15 October.`, o: [`in`, `on`, `at`, `by`], a: 1, e: `วันที่ (เท่ากับวัน) ใช้ on` },
+        { q: `The class starts ___ 9 o'clock sharp.`, o: [`in`, `on`, `at`, `by`], a: 2, e: `เวลานาฬิกา (จุดเวลา) ใช้ at` },
+        { q: `Please submit your assignment ___ Friday.`, o: [`in`, `on`, `at`, `by`], a: 3, e: `ความหมาย "ภายใน / ไม่เกินวันศุกร์" (เส้นตาย) ใช้ by` },
+        { q: `Flowers bloom beautifully ___ spring.`, o: [`in`, `on`, `at`, `by`], a: 0, e: `ฤดูกาล (ช่วงเวลายาวกว่าวัน) ใช้ in` },
+        { q: `We always have a big dinner ___ New Year's Day.`, o: [`in`, `on`, `at`, `by`], a: 1, e: `วันพิเศษที่มีคำว่า Day ใช้ on` },
+        { q: `People exchange gifts ___ Christmas.`, o: [`in`, `on`, `at`, `by`], a: 2, e: `เทศกาล (ไม่มีคำว่า Day) ใช้ at` },
+        { q: `I must finish this report ___ 5 p.m. today.`, o: [`in`, `on`, `at`, `by`], a: 3, e: `กำหนดเส้นตาย (ภายใน/ไม่เกิน 5 โมงเย็น) ใช้ by` },
+        { q: `I usually drink coffee ___ the morning.`, o: [`in`, `on`, `at`, `by`], a: 0, e: `ช่วงของวัน (the morning) ใช้ in` },
+        { q: `We have a team meeting ___ Monday morning.`, o: [`in`, `on`, `at`, `by`], a: 1, e: `วัน + ช่วงของวัน (Monday morning) นับเป็นวัน ใช้ on` },
+        { q: `Let's have lunch together ___ noon.`, o: [`in`, `on`, `at`, `by`], a: 2, e: `จุดเวลาในวัน (noon / midnight) ใช้ at` },
+        { q: `Her birthday is ___ May.`, o: [`in`, `on`, `at`, `by`], a: 0, e: `เดือน (ไม่มีวันที่) ใช้ in` },
+        { q: `Her birthday is ___ May 5th.`, o: [`in`, `on`, `at`, `by`], a: 1, e: `เดือน + วันที่ ใช้ on` },
+        { q: `We live ___ the 21st century.`, o: [`in`, `on`, `at`, `by`], a: 0, e: `ศตวรรษ (ช่วงเวลายาว) ใช้ in` },
+        { q: `All applications must be received ___ 30 June.`, o: [`in`, `on`, `at`, `by`], a: 3, e: `เส้นตาย (ไม่เกินวันที่ 30 มิถุนายน) ใช้ by` },
+        { q: `The train arrives ___ 7:30 a.m.`, o: [`in`, `on`, `at`, `by`], a: 2, e: `เวลานาฬิกา ใช้ at` },
+        { q: `They are going to Japan ___ December.`, o: [`in`, `on`, `at`, `by`], a: 0, e: `เดือน ใช้ in` },
+        { q: `The shop is closed ___ Sundays.`, o: [`in`, `on`, `at`, `by`], a: 1, e: `วันในสัปดาห์ ใช้ on` },
+        { q: `I will send you the files ___ next week at the latest.`, o: [`in`, `on`, `at`, `by`], a: 3, e: `ภายใน/อย่างช้าสุดสัปดาห์หน้า ใช้ by` },
+        { q: `The stars shine brightly ___ night.`, o: [`in`, `on`, `at`, `by`], a: 2, e: `สำนวน at night ใช้ at` }
+      ],
+      10: [
+        { q: `She ___ already read that novel twice.`, o: [`have`, `has`, `is`, `having`], a: 1, e: `Present Perfect (already + V.3 read) ประธาน She ใช้ has` },
+        { q: `He is ___ a cup of green tea right now.`, o: [`have`, `has`, `having`, `had`], a: 2, e: `have + เครื่องดื่ม (แปลว่าดื่ม) สามารถใช้ V.ing หลัง is ได้ → having` },
+        { q: `You ___ wear a uniform at this school.`, o: [`have`, `has`, `have to`, `had to be`], a: 2, e: `แปลว่า "ต้อง" + V.1 (wear) ใช้ have to` },
+        { q: `My brother ___ two bicycles in the garage.`, o: [`have`, `has`, `having`, `has to`], a: 1, e: `แปลว่า "มี/เป็นเจ้าของ" ประธาน My brother เอกพจน์ → has` },
+        { q: `They ___ left the office before the storm began.`, o: [`have`, `has`, `had`, `are`], a: 2, e: `Past Perfect (เหตุการณ์เกิดก่อนอดีต began) ใช้ had + V.3` },
+        { q: `She ___ wake up at 6 a.m. for her flight.`, o: [`have to`, `has to`, `having to`, `has`], a: 1, e: `have to แปลว่าต้อง ประธาน She ใช้ has to` },
+        { q: `We ___ lunch at noon every day.`, o: [`have`, `has`, `having`, `are having`], a: 0, e: `every day (นิสัย) ประธาน We ใช้ have (แปลว่ากิน)` },
+        { q: `I have ___ my homework.`, o: [`finish`, `finishing`, `finished`, `to finish`], a: 2, e: `ความหมายทำเสร็จแล้วใน Perfect Tense ใช้ have + V.3 → finished` },
+        { q: `This apartment ___ a large balcony.`, o: [`have`, `has`, `is having`, `have to`], a: 1, e: `แสดงความเป็นเจ้าของ (ไม่ใช้ V.ing) ประธานเอกพจน์ → has` },
+        { q: `We have to ___ the safety rules strictly.`, o: [`follow`, `follows`, `followed`, `following`], a: 0, e: `หลัง have to ตามด้วย V.1 ไม่ผัน → follow` },
+        { q: `Let's ___ breakfast together tomorrow morning.`, o: [`have`, `has`, `had`, `having`], a: 0, e: `หลัง Let's ตามด้วย V.1 → have` },
+        { q: `___ you ever been to Japan?`, o: [`Has`, `Have`, `Had`, `Do`], a: 1, e: `Present Perfect คำถาม ประธาน you ใช้ Have` },
+        { q: `Yesterday, I ___ to stay late at the office.`, o: [`have`, `has`, `had`, `having`], a: 2, e: `มี Yesterday เป็นอดีต รูปอดีตของ have to คือ had to` },
+        { q: `Look! The kids are ___ ice cream in the garden.`, o: [`have`, `has`, `having`, `had`], a: 2, e: `are + V.ing (กำลังกินไอศกรีม) → having` },
+        { q: `Does she ___ to work on Saturdays?`, o: [`has`, `have`, `had`, `having`], a: 1, e: `มี Does ช่วยในคำถาม กริยาแท้กลับเป็น V.1 → have (to)` },
+        { q: `They have ___ in this city for ten years.`, o: [`live`, `living`, `lived`, `lives`], a: 2, e: `have + V.3 (for ten years) → lived` },
+        { q: `A spider ___ eight legs.`, o: [`have`, `has`, `having`, `is having`], a: 1, e: `ข้อเท็จจริงแสดงความเป็นเจ้าของ ประธาน A spider เอกพจน์ → has` },
+        { q: `He ___ a terrible headache this morning.`, o: [`had`, `have`, `having`, `to have`], a: 0, e: `อดีต/เล่าเหตุการณ์เมื่อเช้านี้ ใช้ had` },
+        { q: `Students don't ___ to bring dictionaries to the exam.`, o: [`has`, `have`, `had`, `having`], a: 1, e: `หลัง don't ตามด้วย V.1 → have` },
+        { q: `She has ___ three cups of coffee today.`, o: [`drink`, `drank`, `drunk`, `drinking`], a: 2, e: `has + V.3 (Present Perfect) ของ drink คือ drunk` }
+      ],
+      11: [
+        { q: `Both Tom and Ben ___ here right now.`, o: [`is`, `are`, `was`, `has`], a: 1, e: `Both ... and เป็นประธานใช้กริยาพหูพจน์เสมอ → are` },
+        { q: `Either you or he ___ wrong.`, o: [`am`, `is`, `are`, `were`], a: 1, e: `Either ... or ผันกริยาตามประธานตัวหลัง or (he) → is` },
+        { q: `Neither Mr. Smith nor Mrs. Jones ___ to the meeting.`, o: [`come`, `came`, `didn't come`, `not came`], a: 1, e: `Neither ... nor มีความหมายปฏิเสธอยู่แล้ว ห้ามใส่ not ซ้ำ → came` },
+        { q: `Not only the players but also the coach ___ proud of the victory.`, o: [`are`, `is`, `were`, `have`], a: 1, e: `Not only ... but also ผันตามตัวหลัง but also (the coach เอกพจน์) → is` },
+        { q: `Both Anna and Lisa ___ Japanese fluently.`, o: [`speaks`, `speak`, `is speaking`, `has spoken`], a: 1, e: `Both ... and ใช้กริยาพหูพจน์ (ไม่เติม s) → speak` },
+        { q: `Either my sister or my parents ___ coming to pick me up.`, o: [`is`, `are`, `was`, `has`], a: 1, e: `Either ... or ผันตามตัวหลัง or (my parents พหูพจน์) → are` },
+        { q: `Neither the students nor the teacher ___ the answer.`, o: [`know`, `knows`, `are knowing`, `were knowing`], a: 1, e: `Neither ... nor ผันตามตัวหลัง nor (the teacher เอกพจน์) → knows` },
+        { q: `He is not only smart ___ kind.`, o: [`and`, `or`, `nor`, `but also`], a: 3, e: `คำเชื่อมคู่ของ not only คือ but also` },
+        { q: `Neither John nor his friends ___ at the party last night.`, o: [`was`, `were`, `is`, `are`], a: 1, e: `Neither ... nor ผันตามตัวหลัง nor (his friends พหูพจน์ในอดีต) → were` },
+        { q: `Either the manager ___ the assistant has the key.`, o: [`and`, `nor`, `or`, `but`], a: 2, e: `คำเชื่อมคู่ของ either คือ or` },
+        { q: `Both the teacher and the students ___ excited about the trip.`, o: [`was`, `were`, `is`, `has been`], a: 1, e: `Both ... and ใช้กริยาพหูพจน์เสมอ → were` },
+        { q: `Neither the cat ___ the dog likes taking a bath.`, o: [`or`, `and`, `nor`, `but`], a: 2, e: `คำเชื่อมคู่ของ neither คือ nor` },
+        { q: `Not only Lisa ___ Jennie attended the event.`, o: [`and`, `or`, `nor`, `but also`], a: 3, e: `Not only จับคู่กับ but also` },
+        { q: `___ my brother and I enjoy playing badminton.`, o: [`Either`, `Neither`, `Both`, `Not only`], a: 2, e: `มีคำว่า and อยู่ตรงกลาง ใช้ Both ... and` },
+        { q: `Either the red dress or the blue shoes ___ on sale.`, o: [`is`, `are`, `was`, `has`], a: 1, e: `ผันตามตัวหลัง or (the blue shoes พหูพจน์) → are` },
+        { q: `Neither coffee nor tea ___ available right now.`, o: [`are`, `is`, `were`, `have`], a: 1, e: `ผันตามตัวหลัง nor (tea นับไม่ได้/เอกพจน์) → is` },
+        { q: `Not only the boss but also the workers ___ happy with the bonus.`, o: [`is`, `are`, `was`, `has been`], a: 1, e: `ผันตามตัวหลัง but also (the workers พหูพจน์) → are` },
+        { q: `Both of the cars ___ repaired yesterday.`, o: [`was`, `were`, `is`, `has`], a: 1, e: `Both ใช้กริยาพหูพจน์ → were` },
+        { q: `Either she or I ___ going to present the project.`, o: [`is`, `are`, `am`, `were`], a: 2, e: `ผันตามตัวหลัง or (I) → am` },
+        { q: `Neither the boys nor their father ___ swimming.`, o: [`like`, `likes`, `are liking`, `were liking`], a: 1, e: `ผันตามตัวหลัง nor (their father เอกพจน์) → likes` }
+      ],
+      12: [
+        { q: `___ the delay, the project was finished on time.`, o: [`Although`, `Even though`, `Despite`, `In spite`], a: 2, e: `the delay เป็นคำนาม ใช้ Despite (ห้ามมี of) หรือ In spite of` },
+        { q: `___ it rained, we went out for dinner.`, o: [`Despite`, `In spite of`, `Although`, `Despite of`], a: 2, e: `it rained เป็นประโยค (S. + V.) ใช้ Although` },
+        { q: `In spite ___ the heavy rain, they continued playing football.`, o: [`to`, `of`, `for`, `with`], a: 1, e: `in spite ต้องมี of ตามหลังเสมอ → In spite of` },
+        { q: `Despite ___ tired, he finished all his work.`, o: [`feel`, `feeling`, `he felt`, `felt`], a: 1, e: `หลัง Despite ตามด้วย Noun หรือ V.ing → feeling` },
+        { q: `___ she studied all night, she still felt confident.`, o: [`Despite`, `In spite of`, `Even though`, `Despite of`], a: 2, e: `she studied all night เป็นประโยค ใช้ Even though` },
+        { q: `Despite the fact ___ the test was difficult, many students passed.`, o: [`of`, `that`, `which`, `what`], a: 1, e: `โครงสร้างเชื่อมประโยคคือ Despite the fact that + S. + V.` },
+        { q: `___ having a headache, she went to work.`, o: [`Although`, `Even though`, `In spite of`, `Despite of`], a: 2, e: `having a headache เป็น V.ing ใช้ In spite of (ห้ามใช้ Despite of)` },
+        { q: `Although he ___ very busy, he helped me.`, o: [`is`, `was`, `being`, `to be`], a: 1, e: `หลัง Although ต้องเป็นประโยค (S. + V.) สอดคล้องกับ helped → was` },
+        { q: `___ her young age, she plays the piano brilliantly.`, o: [`Although`, `Even though`, `Despite`, `In spite`], a: 2, e: `her young age เป็นนามวลี ใช้ Despite` },
+        { q: `We enjoyed the trip ___ the cold weather.`, o: [`although`, `even though`, `in spite of`, `despite of`], a: 2, e: `the cold weather เป็นคำนาม ใช้ in spite of` },
+        { q: `Even though the car was old, it ___ very well.`, o: [`ran`, `running`, `to run`, `was run`], a: 0, e: `Even though + S. + V. ใช้กริยาแท้ → ran` },
+        { q: `___ the high price, many people bought the new phone.`, o: [`Although`, `Even though`, `Despite`, `Because`], a: 2, e: `the high price เป็นคำนาม และความหมายขัดแย้ง ใช้ Despite` },
+        { q: `Despite ___ hard, he didn't win the prize.`, o: [`try`, `trying`, `he tried`, `tried`], a: 1, e: `หลัง Despite + V.ing → trying` },
+        { q: `Although ___ was raining, the marathon continued.`, o: [`there`, `it`, `that`, `what`], a: 1, e: `หลัง Although ต้องมีประธานและกริยา → it (was raining)` },
+        { q: `In spite of the fact ___ she was nervous, she spoke clearly.`, o: [`of`, `that`, `what`, `which`], a: 1, e: `In spite of the fact that + S. + V.` },
+        { q: `___ the noise, the baby slept peacefully.`, o: [`Although`, `Even though`, `Despite`, `Despite of`], a: 2, e: `the noise เป็นคำนาม ใช้ Despite` },
+        { q: `She failed the driving test ___ she practiced every day.`, o: [`despite`, `in spite of`, `even though`, `due to`], a: 2, e: `she practiced every day เป็นประโยค ใช้ even though` },
+        { q: `___ being warned, he touched the wet paint.`, o: [`Although`, `Even though`, `Despite`, `Because`], a: 2, e: `being warned เป็น V.ing ใช้ Despite` },
+        { q: `They arrived on time ___ the heavy traffic.`, o: [`although`, `in spite of`, `even though`, `despite of`], a: 1, e: `the heavy traffic เป็นคำนาม ใช้ in spite of` },
+        { q: `Although I ___ tired, I couldn't fall asleep.`, o: [`am`, `was`, `being`, `be`], a: 1, e: `หลัง Although เป็นประโยค สอดคล้องกับ couldn't → was` }
+      ],
+      13: [
+        { q: `I have ___ friends in Bangkok.`, o: [`some`, `any`, `a`, `an`], a: 0, e: `ประโยคบอกเล่า + นามพหูพจน์ ใช้ some` },
+        { q: `I don't have ___ money left in my wallet.`, o: [`some`, `any`, `many`, `a few`], a: 1, e: `ประโยคปฏิเสธ ใช้ any` },
+        { q: `Would you like ___ tea?`, o: [`any`, `some`, `a`, `many`], a: 1, e: `ประโยคคำถามที่เป็นการเสนอ (Would you like...?) ใช้ some` },
+        { q: `Do you have ___ questions about the lesson?`, o: [`some`, `any`, `a`, `much`], a: 1, e: `ประโยคคำถามทั่วไป ใช้ any` },
+        { q: `There is ___ milk left in the refrigerator.`, o: [`some`, `any`, `a`, `many`], a: 0, e: `ประโยคบอกเล่า + นามนับไม่ได้ ใช้ some` },
+        { q: `She didn't buy ___ apples at the market.`, o: [`some`, `any`, `a`, `an`], a: 1, e: `ประโยคปฏิเสธ ใช้ any` },
+        { q: `Can I have ___ water, please?`, o: [`any`, `some`, `a`, `many`], a: 1, e: `ประโยคคำถามที่เป็นการขอร้อง (Can I have...?) ใช้ some` },
+        { q: `Are there ___ cookies in the jar?`, o: [`some`, `any`, `a`, `much`], a: 1, e: `ประโยคคำถามทั่วไป ใช้ any` },
+        { q: `We need ___ sugar to make this cake.`, o: [`some`, `any`, `a`, `many`], a: 0, e: `ประโยคบอกเล่า ใช้ some` },
+        { q: `There aren't ___ chairs in that empty room.`, o: [`some`, `any`, `a`, `much`], a: 1, e: `ประโยคปฏิเสธ ใช้ any` },
+        { q: `Could you lend me ___ paper?`, o: [`any`, `some`, `many`, `a few`], a: 1, e: `ประโยคคำถามขอร้องอย่างสุภาพ (Could you...?) ใช้ some` },
+        { q: `He never makes ___ mistakes in his reports.`, o: [`some`, `any`, `a`, `much`], a: 1, e: `never มีความหมายปฏิเสธ ใช้ any` },
+        { q: `Did you see ___ dolphins during the boat trip?`, o: [`some`, `any`, `a`, `much`], a: 1, e: `คำถามทั่วไป ใช้ any` },
+        { q: `She bought ___ beautiful flowers for her mother.`, o: [`some`, `any`, `a`, `much`], a: 0, e: `ประโยคบอกเล่า ใช้ some` },
+        { q: `There isn't ___ butter in the fridge.`, o: [`some`, `any`, `many`, `few`], a: 1, e: `ประโยคปฏิเสธ + นามนับไม่ได้ ใช้ any` },
+        { q: `Would you care for ___ orange juice?`, o: [`any`, `some`, `many`, `a`], a: 1, e: `ประโยคเสนอ ใช้ some` },
+        { q: `Has anyone seen ___ keys on the table?`, o: [`some`, `any`, `a`, `much`], a: 1, e: `คำถามทั่วไป ใช้ any` },
+        { q: `Let's listen to ___ music while we study.`, o: [`some`, `any`, `a`, `many`], a: 0, e: `ประโยคบอกเล่า/ชักชวน ใช้ some` },
+        { q: `Without ___ help, he finished the job alone.`, o: [`some`, `any`, `many`, `a`], a: 1, e: `Without มีความหมายปฏิเสธ (ปราศจาก) ใช้ any` },
+        { q: `May I borrow ___ pens from you?`, o: [`any`, `some`, `much`, `a little`], a: 1, e: `ประโยคขอร้อง (May I...?) ใช้ some` }
+      ],
+      14: [
+        { q: `There are ___ students in the auditorium.`, o: [`much`, `many`, `little`, `a little`], a: 1, e: `students เป็นคำนามนับได้พหูพจน์ ใช้ many` },
+        { q: `I don't have ___ time to chat today.`, o: [`many`, `few`, `a few`, `much`], a: 3, e: `time เป็นคำนามนับไม่ได้ ใช้ much` },
+        { q: `Please add ___ sugar to my coffee.`, o: [`a few`, `few`, `a little`, `many`], a: 2, e: `sugar นับไม่ได้ และต้องการเติม "เล็กน้อย (มีบ้าง)" ใช้ a little` },
+        { q: `___ people attended the meeting because of the storm.`, o: [`Little`, `A little`, `Few`, `Much`], a: 2, e: `people นับได้พหูพจน์ และ "แทบไม่มีคนมาเลย" (เชิงลบ) ใช้ Few` },
+        { q: `I have ___ good friends in this town.`, o: [`a few`, `a little`, `much`, `little`], a: 0, e: `friends นับได้พหูพจน์ และมีอยู่บ้าง (เชิงบวก) ใช้ a few` },
+        { q: `There is ___ water left in the bottle; we need to buy more.`, o: [`few`, `a few`, `little`, `many`], a: 2, e: `water นับไม่ได้ และแทบไม่เหลือเลย (ต้องซื้อเพิ่ม) ใช้ little` },
+        { q: `She has ___ money in her bank account.`, o: [`many`, `a lot of`, `few`, `a few`], a: 1, e: `money นับไม่ได้ ประโยคบอกเล่า ใช้ a lot of` },
+        { q: `How ___ does this jacket cost?`, o: [`many`, `much`, `few`, `little`], a: 1, e: `ถามราคา ใช้ How much` },
+        { q: `There are ___ of books on the shelf.`, o: [`many`, `much`, `lots`, `a lot`], a: 2, e: `มี of ตามหลัง ใช้ lots (lots of)` },
+        { q: `We learned ___ new vocabulary today.`, o: [`many`, `a few`, `a lot of`, `few`], a: 2, e: `vocabulary เป็นคำนามนับไม่ได้ ใช้ a lot of` },
+        { q: `How ___ chairs do we need for the guests?`, o: [`much`, `many`, `little`, `a little`], a: 1, e: `chairs นับได้พหูพจน์ ถามจำนวนใช้ How many` },
+        { q: `He gave me ___ useful advice before I left.`, o: [`many`, `a few`, `a little`, `few`], a: 2, e: `advice เป็นคำนามนับไม่ได้ ใช้ a little` },
+        { q: `Very ___ tourists visit this remote island in winter.`, o: [`little`, `a little`, `few`, `much`], a: 2, e: `tourists นับได้พหูพจน์ ความหมายแทบไม่มี ใช้ few` },
+        { q: `Does this soup need ___ salt?`, o: [`many`, `few`, `a few`, `much`], a: 3, e: `salt นับไม่ได้ ใช้ much` },
+        { q: `We still have ___ minutes before the movie starts.`, o: [`a little`, `little`, `a few`, `much`], a: 2, e: `minutes นับได้พหูพจน์ (พอมีเวลาอยู่บ้าง) ใช้ a few` },
+        { q: `There isn't ___ traffic on the highway at midnight.`, o: [`many`, `few`, `much`, `a few`], a: 2, e: `traffic นับไม่ได้ ใช้ much` },
+        { q: `She drinks ___ coffee every morning.`, o: [`many`, `a few`, `a lot of`, `few`], a: 2, e: `coffee นับไม่ได้ ใช้ a lot of` },
+        { q: `I can speak ___ Japanese, just enough to order food.`, o: [`a few`, `few`, `a little`, `many`], a: 2, e: `ภาษา (Japanese) นับไม่ได้ พอพูดได้บ้าง ใช้ a little` },
+        { q: `___ students passed the difficult exam; only two out of fifty.`, o: [`Few`, `A few`, `Little`, `Many`], a: 0, e: `สอบผ่านน้อยมาก (แทบไม่มี) กับนามนับได้พหูพจน์ ใช้ Few` },
+        { q: `How ___ sugar do you want in your tea?`, o: [`many`, `much`, `few`, `a few`], a: 1, e: `sugar นับไม่ได้ ใช้ How much` }
+      ],
+      15: [
+        { q: `She decided to order ___ cup of coffee.`, o: [`other`, `others`, `another`, `the others`], a: 2, e: `cup เป็นคำนามเอกพจน์นับได้ (อีก 1 แก้ว) ใช้ another` },
+        { q: `Some people like tea, and ___ prefer coffee.`, o: [`other`, `others`, `another`, `each other`], a: 1, e: `ไม่มีคำนามตามหลัง (ยืนเดี่ยว แทนคนอื่น ๆ พหูพจน์) ใช้ others` },
+        { q: `The diamonds of ___ countries are always beautiful.`, o: [`other`, `others`, `another`, `the other`], a: 0, e: `countries เป็นคำนามพหูพจน์ตามหลัง ใช้ other` },
+        { q: `Would you like ___ slice of cake?`, o: [`other`, `others`, `another`, `many`], a: 2, e: `slice เป็นคำนามเอกพจน์นับได้ ใช้ another` },
+        { q: `This pen is broken; please give me ___.`, o: [`other`, `others`, `another`, `other one`], a: 2, e: `another ใช้ยืนเดี่ยวแทนคำนามเอกพจน์ (อีกด้ามหนึ่ง) ได้` },
+        { q: `Some students prefer math, while ___ students prefer art.`, o: [`other`, `others`, `another`, `one`], a: 0, e: `มีคำนามพหูพจน์ students ตามหลัง ใช้ other` },
+        { q: `We need ___ five minutes to finish the test.`, o: [`other`, `others`, `another`, `more`], a: 2, e: `another + ตัวเลข + พหูพจน์ (another five minutes = อีก 5 นาที)` },
+        { q: `Do you have any ___ questions?`, o: [`another`, `others`, `other`, `one`], a: 2, e: `questions เป็นนามพหูพจน์ ใช้ other` },
+        { q: `Some books are on the desk, and ___ are on the shelf.`, o: [`other`, `others`, `another`, `the other`], a: 1, e: `ยืนเดี่ยว + กริยาพหูพจน์ are ใช้ others` },
+        { q: `I don't like this shirt; show me ___ one, please.`, o: [`other`, `others`, `another`, `the others`], a: 2, e: `one เป็นเอกพจน์ ใช้ another` },
+        { q: `There are ___ ways to solve this math problem.`, o: [`another`, `other`, `others`, `an other`], a: 1, e: `ways เป็นนามพหูพจน์ ใช้ other` },
+        { q: `He ate one apple and then asked for ___.`, o: [`other`, `others`, `another`, `many`], a: 2, e: `ขออีก 1 ลูก (ยืนเดี่ยวเอกพจน์) ใช้ another` },
+        { q: `We should always be kind to ___ people.`, o: [`another`, `others`, `other`, `the others`], a: 2, e: `people เป็นพหูพจน์ ใช้ other` },
+        { q: `Some tourists went to the beach, while ___ visited the temple.`, o: [`other`, `others`, `another`, `each`], a: 1, e: `ยืนเดี่ยวไม่มีนามตามหลัง ใช้ others` },
+        { q: `Can I have ___ glass of orange juice?`, o: [`other`, `others`, `another`, `few`], a: 2, e: `glass เป็นเอกพจน์ ใช้ another` },
+        { q: `I will stay here for ___ two days.`, o: [`other`, `others`, `another`, `the other`], a: 2, e: `another + ตัวเลข + ช่วงเวลา (อีก 2 วัน)` },
+        { q: `She has ___ information about the trip.`, o: [`another`, `others`, `other`, `many`], a: 2, e: `information เป็นนามเอกพจน์นับไม่ได้ ใช้ other` },
+        { q: `Some dogs bark loudly, but ___ are very quiet.`, o: [`other`, `others`, `another`, `this`], a: 1, e: `ยืนเดี่ยวแทนสุนัขตัวอื่น ๆ ใช้ others` },
+        { q: `Let's meet ___ day when you are free.`, o: [`other`, `others`, `another`, `both`], a: 2, e: `day เป็นเอกพจน์นับได้ ใช้ another` },
+        { q: `Where are the ___ teachers?`, o: [`another`, `others`, `other`, `each`], a: 2, e: `teachers เป็นคำนามพหูพจน์ตามหลัง ใช้ other` }
+      ],
+      16: [
+        { q: `The man ___ lives next door is a doctor.`, o: [`who`, `whom`, `whose`, `which`], a: 0, e: `ข้างหน้าเป็นคน (The man) ข้างหลังเป็นกริยา (lives) ใช้ who` },
+        { q: `The woman ___ I met yesterday is my teacher.`, o: [`who`, `whom`, `whose`, `which`], a: 1, e: `ข้างหน้าเป็นคน (The woman) ข้างหลังเป็น S. + V. (I met) ใช้ whom` },
+        { q: `I know a girl ___ father is a pilot.`, o: [`who`, `whom`, `whose`, `which`], a: 2, e: `ข้างหลังเป็นคำนามที่ถูกเป็นเจ้าของ (father) ใช้ whose` },
+        { q: `The girl ___ won the competition is my cousin.`, o: [`who`, `whom`, `whose`, `which`], a: 0, e: `ข้างหลังเป็นกริยา (won) ใช้ who` },
+        { q: `The student ___ the teacher praised was very happy.`, o: [`who`, `whom`, `whose`, `which`], a: 1, e: `ข้างหลังเป็น S. + V. (the teacher praised) ใช้ whom` },
+        { q: `That is the boy ___ bicycle was stolen yesterday.`, o: [`who`, `whom`, `whose`, `which`], a: 2, e: `ข้างหลังเป็นคำนาม (bicycle) แสดงความเป็นเจ้าของ ใช้ whose` },
+        { q: `We visited a house ___ roof was painted bright blue.`, o: [`who`, `whom`, `whose`, `what`], a: 2, e: `house เป็นสิ่งของ แต่ข้างหลังเป็นคำนาม (roof = หลังคาของบ้าน) ใช้ whose` },
+        { q: `Anyone ___ arrives late will miss the introduction.`, o: [`who`, `whom`, `whose`, `which`], a: 0, e: `Anyone (คน) + กริยา (arrives) ใช้ who` },
+        { q: `He is the friend ___ we invited to the wedding.`, o: [`who`, `whom`, `whose`, `which`], a: 1, e: `ข้างหน้าเป็นคน ข้างหลังเป็น S. + V. (we invited) ใช้ whom` },
+        { q: `Do you know the author ___ wrote this book?`, o: [`who`, `whom`, `whose`, `which`], a: 0, e: `ข้างหน้าเป็นคน (author) ข้างหลังเป็นกริยา (wrote) ใช้ who` },
+        { q: `The doctor ___ treated my grandmother is very kind.`, o: [`who`, `whom`, `whose`, `which`], a: 0, e: `ข้างหน้าเป็นคน ข้างหลังเป็นกริยา (treated) ใช้ who` },
+        { q: `The artist ___ paintings are famous worldwide lives here.`, o: [`who`, `whom`, `whose`, `which`], a: 2, e: `ข้างหลังเป็นคำนาม (paintings ของศิลปิน) ใช้ whose` },
+        { q: `The candidate ___ the committee selected has great experience.`, o: [`who`, `whom`, `whose`, `which`], a: 1, e: `ข้างหน้าเป็นคน ข้างหลังเป็น S. + V. (the committee selected) ใช้ whom` },
+        { q: `Students ___ study regularly usually get good grades.`, o: [`who`, `whom`, `whose`, `which`], a: 0, e: `ข้างหลังเป็นกริยา (study) ใช้ who` },
+        { q: `I spoke to the manager ___ office is on the second floor.`, o: [`who`, `whom`, `whose`, `which`], a: 2, e: `ข้างหลังเป็นคำนาม (office ของผู้จัดการ) ใช้ whose` },
+        { q: `The person ___ you are looking for just stepped out.`, o: [`who`, `whom`, `whose`, `which`], a: 1, e: `ข้างหน้าเป็นคน ข้างหลังเป็น S. + V. (you are looking) ใช้ whom` },
+        { q: `She is a singer ___ voice is admired by millions.`, o: [`who`, `whom`, `whose`, `which`], a: 2, e: `ข้างหลังเป็นคำนาม (voice ของนักร้อง) ใช้ whose` },
+        { q: `The waiter ___ served us was very polite.`, o: [`who`, `whom`, `whose`, `which`], a: 0, e: `ข้างหน้าเป็นคน ข้างหลังเป็นกริยา (served) ใช้ who` },
+        { q: `Mr. Lee, ___ everyone respects, is retiring next month.`, o: [`who`, `whom`, `whose`, `which`], a: 1, e: `ข้างหน้าเป็นคน ข้างหลังเป็น S. + V. (everyone respects) ใช้ whom` },
+        { q: `We adopted a puppy ___ fur is soft and white.`, o: [`who`, `whom`, `whose`, `what`], a: 2, e: `ข้างหลังเป็นคำนาม (fur ของลูกสุนัข) ใช้ whose` }
+      ]
+    };
+
+    const APP_STATE = {
+      activeLesson: 0, // 0 = overview, 1..16 = lesson
+      completedLessons: [],
+      quizBestScores: {}, // { lessonId: maxScoreOutOf4 }
+      preferredVoice: PRIORITY_VOICES[0],
+      speechRate: 0.95,
+      navFilter: ``,
+      activeQuizzes: {} // { lessonId: { questions: [...4], answers: [null,null,null,null] } }
+    };
+
+    let availableVoices = [];
+    let activePlayBtn = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function encodeSpeechText(text) {
+      return encodeURIComponent(text);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeLesson: APP_STATE.activeLesson,
+            completedLessons: APP_STATE.completedLessons,
+            quizBestScores: APP_STATE.quizBestScores,
+            preferredVoice: APP_STATE.preferredVoice,
+            speechRate: APP_STATE.speechRate
+          });
+        } catch (err) {
+          // Ignore transient host persistence errors
+        }
+      }
+    }
+
+    function loadVoices() {
+      if (!(`speechSynthesis` in window)) {
+        const note = document.getElementById(`voice-status-note`);
+        if (note) note.textContent = `เบราว์เซอร์นี้ไม่รองรับ Web Speech API`;
+        return;
+      }
+
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      const enVoices = allVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(`en`));
+
+      const voiceSelect = document.getElementById(`voice-select`);
+      const note = document.getElementById(`voice-status-note`);
+      if (!voiceSelect) return;
+
+      const prioritized = [];
+      const others = [];
+
+      PRIORITY_VOICES.forEach((pName) => {
+        const found = enVoices.find((v) => v.name.includes(pName));
+        if (found) {
+          prioritized.push({ label: `${found.name} (${found.lang})`, voiceName: found.name, available: true });
+        } else {
+          prioritized.push({ label: `${pName} (en-US · Fallback อัตโนมัติหากอุปกรณ์ไม่มี)`, voiceName: pName, available: false });
+        }
+      });
+
+      enVoices.forEach((v) => {
+        const alreadyInPriority = PRIORITY_VOICES.some((pName) => v.name.includes(pName));
+        if (!alreadyInPriority) {
+          others.push({ label: `${v.name} (${v.lang})`, voiceName: v.name, available: true });
+        }
+      });
+
+      availableVoices = enVoices;
+
+      let html = `<optgroup label="เสียงธรรมชาติแนะนำ (Priority en-US)">`;
+      prioritized.forEach((item) => {
+        const sel = APP_STATE.preferredVoice === item.voiceName ? `selected` : ``;
+        html += `<option value="${escapeHtml(item.voiceName)}" ${sel}>${escapeHtml(item.label)}</option>`;
+      });
+      html += `</optgroup>`;
+
+      if (others.length > 0) {
+        html += `<optgroup label="เสียงภาษาอังกฤษที่มีในอุปกรณ์ (${others.length} เสียง)">`;
+        others.forEach((item) => {
+          const sel = APP_STATE.preferredVoice === item.voiceName ? `selected` : ``;
+          html += `<option value="${escapeHtml(item.voiceName)}" ${sel}>${escapeHtml(item.label)}</option>`;
+        });
+        html += `</optgroup>`;
+      }
+
+      voiceSelect.innerHTML = html;
+
+      // Auto-select first available priority voice if current preferred isn't installed and an available priority exists
+      const exactMatch = enVoices.find((v) => v.name === APP_STATE.preferredVoice || v.name.includes(APP_STATE.preferredVoice));
+      if (!exactMatch) {
+        const firstAvailablePriority = prioritized.find((p) => p.available);
+        if (firstAvailablePriority) {
+          APP_STATE.preferredVoice = firstAvailablePriority.voiceName;
+          voiceSelect.value = firstAvailablePriority.voiceName;
+        }
+      }
+
+      if (note) {
+        const naturalCount = prioritized.filter((p) => p.available).length;
+        if (enVoices.length === 0) {
+          note.textContent = `ยังไม่พบเสียงในอุปกรณ์ ระบบจะใช้เสียงเริ่มต้นของเบราว์เซอร์เมื่อกดฟัง`;
+        } else {
+          note.textContent = `พบเสียงภาษาอังกฤษในอุปกรณ์ ${enVoices.length} เสียง (เสียง Natural ตามรายการ ${naturalCount}/6 เสียง)`;
+        }
+      }
+    }
+
+    function resolveVoiceObject() {
+      if (!(`speechSynthesis` in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const pref = APP_STATE.preferredVoice;
+      let match = voices.find((v) => v.name === pref || v.name.includes(pref));
+      if (!match) {
+        for (let i = 0; i < PRIORITY_VOICES.length; i++) {
+          match = voices.find((v) => v.name.includes(PRIORITY_VOICES[i]));
+          if (match) break;
+        }
+      }
+      if (!match) {
+        match = voices.find((v) => v.lang && v.lang.toLowerCase() === `en-us`);
+      }
+      if (!match) {
+        match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(`en`));
+      }
+      return match || null;
+    }
+
+    function speakEncoded(encodedText, btnEl) {
+      const text = decodeURIComponent(encodedText);
+      if (!(`speechSynthesis` in window)) return;
+
+      window.speechSynthesis.cancel();
+      if (activePlayBtn) {
+        activePlayBtn.classList.remove(`speaking`);
+        activePlayBtn = null;
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = `en-US`;
+      utter.rate = Number(APP_STATE.speechRate) || 0.95;
+
+      const voiceObj = resolveVoiceObject();
+      if (voiceObj) utter.voice = voiceObj;
+
+      if (btnEl) {
+        btnEl.classList.add(`speaking`);
+        activePlayBtn = btnEl;
+      }
+
+      utter.onend = function() {
+        if (btnEl) btnEl.classList.remove(`speaking`);
+        if (activePlayBtn === btnEl) activePlayBtn = null;
+      };
+      utter.onerror = function() {
+        if (btnEl) btnEl.classList.remove(`speaking`);
+        if (activePlayBtn === btnEl) activePlayBtn = null;
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function testCurrentVoice() {
+      speakEncoded(encodeSpeechText(`Hello! Welcome to the English Grammar 16 lessons dashboard.`), null);
+    }
+
+    function onVoiceChange(val) {
+      APP_STATE.preferredVoice = val;
+      persistState();
+    }
+
+    function onRateChange(val) {
+      APP_STATE.speechRate = parseFloat(val) || 0.95;
+      persistState();
+    }
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById(`sidebar-nav`);
+      const backdrop = document.getElementById(`sidebar-backdrop`);
+      const btn = document.getElementById(`mobile-menu-btn`);
+      if (!sidebar || !backdrop) return;
+      if (open) {
+        sidebar.classList.add(`open`);
+        backdrop.classList.add(`open`);
+        if (btn) btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        sidebar.classList.remove(`open`);
+        backdrop.classList.remove(`open`);
+        if (btn) btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function filterNav(query) {
+      APP_STATE.navFilter = query.trim().toLowerCase();
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const navList = document.getElementById(`nav-list`);
+      if (!navList) return;
+      const q = APP_STATE.navFilter;
+
+      let html = `
+        <li>
+          <button type="button" class="nav-btn ${APP_STATE.activeLesson === 0 ? `active` : ``}" onclick="selectLesson(0)">
+            <span class="nav-num">00</span>
+            <span class="nav-title">ภาพรวมทั้งหมด (16 บท)</span>
+            <span class="nav-status">${APP_STATE.completedLessons.length}/16</span>
+          </button>
+        </li>
+      `;
+
+      LESSONS.forEach((lesson) => {
+        const matchText = `${lesson.id} ${lesson.shortTitle} ${lesson.title} ${lesson.focus}`.toLowerCase();
+        if (q && !matchText.includes(q)) return;
+
+        const isDone = APP_STATE.completedLessons.includes(lesson.id);
+        const best = APP_STATE.quizBestScores[lesson.id];
+        const statusText = best !== undefined ? `${best}/4` : (isDone ? `อ่านแล้ว` : ``);
+        const statusCls = isDone || best === 4 ? `done` : ``;
+        const numStr = lesson.id < 10 ? `0${lesson.id}` : `${lesson.id}`;
+
+        html += `
+          <li>
+            <button type="button" class="nav-btn ${APP_STATE.activeLesson === lesson.id ? `active` : ``}" onclick="selectLesson(${lesson.id})">
+              <span class="nav-num">${numStr}</span>
+              <span class="nav-title">${escapeHtml(lesson.shortTitle)}</span>
+              ${statusText ? `<span class="nav-status ${statusCls}">${statusText}</span>` : `<span></span>`}
+            </button>
+          </li>
+        `;
+      });
+
+      navList.innerHTML = html;
+    }
+
+    function sampleFourQuestions(lessonId) {
+      const bank = QUIZ_BANKS[lessonId] || [];
+      const indices = bank.map((_, idx) => idx);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = indices[i];
+        indices[i] = indices[j];
+        indices[j] = tmp;
+      }
+      const picked = indices.slice(0, 4).map((idx) => bank[idx]);
+      APP_STATE.activeQuizzes[lessonId] = {
+        questions: picked,
+        answers: [null, null, null, null]
+      };
+    }
+
+    function ensureQuiz(lessonId) {
+      if (!APP_STATE.activeQuizzes[lessonId]) {
+        sampleFourQuestions(lessonId);
+      }
+      return APP_STATE.activeQuizzes[lessonId];
+    }
+
+    function rerandomizeQuiz(lessonId) {
+      sampleFourQuestions(lessonId);
+      renderMainView();
+    }
+
+    function answerQuizQuestion(lessonId, qIndex, optIndex) {
+      const quiz = APP_STATE.activeQuizzes[lessonId];
+      if (!quiz) return;
+      if (quiz.answers[qIndex] !== null) return;
+      quiz.answers[qIndex] = optIndex;
+
+      let score = 0;
+      let answeredCount = 0;
+      quiz.questions.forEach((q, idx) => {
+        if (quiz.answers[idx] !== null) {
+          answeredCount++;
+          if (quiz.answers[idx] === q.a) score++;
+        }
+      });
+
+      if (answeredCount === quiz.questions.length) {
+        const prevBest = APP_STATE.quizBestScores[lessonId] || 0;
+        if (score >= prevBest) {
+          APP_STATE.quizBestScores[lessonId] = score;
+        }
+        if (!APP_STATE.completedLessons.includes(lessonId)) {
+          APP_STATE.completedLessons.push(lessonId);
+        }
+        persistState();
+        renderSidebar();
+      }
+
+      renderMainView();
+    }
+
+    function toggleLessonComplete(lessonId) {
+      const idx = APP_STATE.completedLessons.indexOf(lessonId);
+      if (idx >= 0) {
+        APP_STATE.completedLessons.splice(idx, 1);
+      } else {
+        APP_STATE.completedLessons.push(lessonId);
+      }
+      persistState();
+      renderSidebar();
+      renderMainView();
+    }
+
+    function selectLesson(lessonId) {
+      APP_STATE.activeLesson = lessonId;
+      toggleSidebar(false);
+      persistState();
+      renderSidebar();
+      renderMainView();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `คลิกอีกครั้งเพื่อยืนยันการล้างข้อมูล`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `ล้างสถิติการเรียน`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `ล้างสถิติการเรียน`;
+      APP_STATE.completedLessons = [];
+      APP_STATE.quizBestScores = {};
+      APP_STATE.activeQuizzes = {};
+      persistState();
+      renderSidebar();
+      renderMainView();
+    }
+
+    function renderOverview() {
+      const container = document.getElementById(`view-container`);
+      if (!container) return;
+
+      const totalCompleted = APP_STATE.completedLessons.length;
+      const scoresList = Object.values(APP_STATE.quizBestScores);
+      const totalBestScore = scoresList.reduce((acc, s) => acc + s, 0);
+      const quizAttempted = scoresList.length;
+
+      let rowsHtml = ``;
+      LESSONS.forEach((l) => {
+        const done = APP_STATE.completedLessons.includes(l.id);
+        const best = APP_STATE.quizBestScores[l.id];
+        const statusLabel = best !== undefined ? `คะแนนสูงสุด ${best}/4` : (done ? `ทบทวนแล้ว` : `ยังไม่เริ่ม`);
+        rowsHtml += `
+          <tr>
+            <td style="font-family:var(--font-mono);font-weight:700;">${l.id < 10 ? `0` + l.id : l.id}</td>
+            <td><button type="button" class="overview-row-btn" onclick="selectLesson(${l.id})">${escapeHtml(l.title)}</button></td>
+            <td>${escapeHtml(l.focus)}</td>
+            <td style="font-family:var(--font-mono);white-space:nowrap;">${statusLabel}</td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div>
+          <h1 class="page-title">รวมสูตร English Grammar 16 บทเรียน (สอบครั้งเดียว ผ่าน)</h1>
+          <p class="standfirst">สื่อการเรียนรู้ไวยากรณ์ภาษาอังกฤษแบบ Interactive ครบ 16 บท พร้อมฟังเสียงสำเนียงธรรมชาติ สัทอักษร IPA และคลังข้อสอบ 320 ข้อ</p>
+        </div>
+
+        <section class="kpi-grid" aria-label="สรุปความก้าวหน้าการเรียนรู้">
+          <div class="figure-card">
+            <span class="figure-label">บทเรียนที่ศึกษาแล้ว</span>
+            <span class="figure-val">${totalCompleted} / 16</span>
+            <span class="figure-sub">คิดเป็น ${Math.round((totalCompleted / 16) * 100)}% ของหลักสูตร</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-label">บทที่ทำ Quick Check แล้ว</span>
+            <span class="figure-val">${quizAttempted} / 16</span>
+            <span class="figure-sub">คะแนนสะสมที่ดีที่สุด ${totalBestScore} / ${quizAttempted * 4 || 0}</span>
+          </div>
+          <div class="figure-card">
+            <span class="figure-label">คลังข้อสอบทั้งหมด</span>
+            <span class="figure-val">320 ข้อ</span>
+            <span class="figure-sub">หัวข้อละ 20 ข้อ · สุ่มทำครั้งละ 4 ข้อ</span>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="subtopic-head">
+            <h2 class="subtopic-title">สารบัญ 16 บทเรียน (คลิกเพื่อเปิดบทเรียน)</h2>
+            <button type="button" class="btn btn-primary" onclick="selectLesson(1)">
+              <span>เริ่มบทที่ 1 ทันที</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>บท</th>
+                  <th>หัวข้อไวยากรณ์ (Grammar Topic)</th>
+                  <th>จุดเน้นสำคัญในการสอน</th>
+                  <th>สถานะ</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLesson(lessonId) {
+      const container = document.getElementById(`view-container`);
+      if (!container) return;
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      if (!lesson) return;
+
+      const isDone = APP_STATE.completedLessons.includes(lesson.id);
+      const quiz = ensureQuiz(lesson.id);
+      const answeredCount = quiz.answers.filter((a) => a !== null).length;
+      const currentScore = quiz.questions.reduce((acc, q, i) => acc + (quiz.answers[i] === q.a ? 1 : 0), 0);
+
+      let subtopicsHtml = ``;
+      lesson.subtopics.forEach((sub) => {
+        let rulesHtml = ``;
+        if (sub.rules && sub.rules.length > 0) {
+          rulesHtml += `<div class="formula-box">`;
+          sub.rules.forEach((r) => {
+            rulesHtml += `
+              <div class="formula-row">
+                <span class="formula-tag">${escapeHtml(r.k)}:</span>
+                <span class="formula-code">${escapeHtml(r.v)}</span>
+              </div>
+            `;
+          });
+          rulesHtml += `</div>`;
+        }
+
+        let noteHtml = sub.note ? `<div class="warning-note">${escapeHtml(sub.note)}</div>` : ``;
+
+        let tableHtml = ``;
+        if (sub.table) {
+          tableHtml += `<div class="table-wrap"><table class="grammar-table"><thead><tr>`;
+          sub.table.headers.forEach((h) => { tableHtml += `<th>${escapeHtml(h)}</th>`; });
+          tableHtml += `</tr></thead><tbody>`;
+          sub.table.rows.forEach((row) => {
+            tableHtml += `<tr>`;
+            row.forEach((cell) => { tableHtml += `<td>${escapeHtml(cell)}</td>`; });
+            tableHtml += `</tr>`;
+          });
+          tableHtml += `</tbody></table></div>`;
+        }
+
+        let vocabHtml = ``;
+        if (sub.vocab && sub.vocab.length > 0) {
+          vocabHtml += `<div class="vocab-section-label">คำศัพท์สำคัญ + สัทอักษร IPA (กดปุ่ม Play เพื่อฟังเสียงอ่าน)</div><div class="vocab-grid">`;
+          sub.vocab.forEach((v) => {
+            vocabHtml += `
+              <div class="vocab-chip">
+                <div class="vocab-info">
+                  <span class="vocab-word">${escapeHtml(v.w)}</span>
+                  <span class="vocab-ipa">${escapeHtml(v.ipa)}</span>
+                  <span class="vocab-meaning">${escapeHtml(v.m)}</span>
+                </div>
+                <button type="button" class="play-btn" onclick="speakEncoded('${encodeSpeechText(v.w)}', this)" aria-label="ฟังเสียงคำศัพท์ ${escapeHtml(v.w)}">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                </button>
+              </div>
+            `;
+          });
+          vocabHtml += `</div>`;
+        }
+
+        let examplesHtml = ``;
+        if (sub.examples && sub.examples.length > 0) {
+          examplesHtml += `<div class="vocab-section-label">ตัวอย่างประโยคสำหรับใช้สอน (กด Play เพื่อฟังเสียงประโยค)</div><div class="examples-list">`;
+          sub.examples.forEach((ex) => {
+            examplesHtml += `
+              <div class="example-item">
+                <div class="example-text">
+                  <span class="example-badge">${escapeHtml(ex.tag)}</span>
+                  <span class="example-en">${escapeHtml(ex.en)}</span>
+                  <span class="example-th">${escapeHtml(ex.th)}</span>
+                </div>
+                <button type="button" class="play-btn" onclick="speakEncoded('${encodeSpeechText(ex.en)}', this)" aria-label="ฟังเสียงประโยค ${escapeHtml(ex.en)}">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                  <span>Play</span>
+                </button>
+              </div>
+            `;
+          });
+          examplesHtml += `</div>`;
+        }
+
+        subtopicsHtml += `
+          <section class="section-card">
+            <div class="subtopic-head">
+              <h2 class="subtopic-title">${escapeHtml(sub.title)}</h2>
+            </div>
+            ${rulesHtml}
+            ${noteHtml}
+            ${tableHtml}
+            ${vocabHtml}
+            ${examplesHtml}
+          </section>
+        `;
+      });
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let quizCardsHtml = ``;
+      quiz.questions.forEach((q, qIdx) => {
+        const userAns = quiz.answers[qIdx];
+        const isAnswered = userAns !== null;
+        const spokenQuestion = q.q.replace(/___/g, `blank`);
+
+        let optsHtml = ``;
+        q.o.forEach((opt, oIdx) => {
+          let cls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (oIdx === q.a) cls += ` correct`;
+            else if (oIdx === userAns) cls += ` wrong`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuizQuestion(${lesson.id}, ${qIdx}, ${oIdx})">
+              <span class="quiz-opt-letter">${letters[oIdx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        });
+
+        let expHtml = ``;
+        if (isAnswered) {
+          const isRight = userAns === q.a;
+          expHtml = `
+            <div class="quiz-explanation ${isRight ? `ok` : `bad`}">
+              <strong>${isRight ? `ถูกต้อง!` : `ยังไม่ถูกต้อง — เฉลย: ${letters[q.a]}. ${escapeHtml(q.o[q.a])}`}</strong><br>
+              ${escapeHtml(q.e)}
+            </div>
+          `;
+        }
+
+        quizCardsHtml += `
+          <div class="quiz-card">
+            <div class="quiz-q-head">
+              <p class="quiz-q-text">ข้อที่ ${qIdx + 1}. ${escapeHtml(q.q)}</p>
+              <button type="button" class="play-btn" onclick="speakEncoded('${encodeSpeechText(spokenQuestion)}', this)" aria-label="ฟังเสียงคำถามข้อ ${qIdx + 1}">
+                <i data-lucide="play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${expHtml}
+          </div>
+        `;
+      });
+
+      const prevBtn = lesson.id > 1
+        ? `<button type="button" class="btn btn-secondary" onclick="selectLesson(${lesson.id - 1})"><i data-lucide="arrow-left" aria-hidden="true"></i><span>บทก่อนหน้า (บทที่ ${lesson.id - 1})</span></button>`
+        : `<button type="button" class="btn btn-secondary" onclick="selectLesson(0)"><i data-lucide="layout-grid" aria-hidden="true"></i><span>กลับหน้าภาพรวม</span></button>`;
+
+      const nextBtn = lesson.id < 16
+        ? `<button type="button" class="btn btn-primary" onclick="selectLesson(${lesson.id + 1})"><span>บทถัดไป (บทที่ ${lesson.id + 1})</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>`
+        : `<button type="button" class="btn btn-primary" onclick="selectLesson(0)"><span>กลับหน้าภาพรวม 16 บท</span><i data-lucide="check-circle" aria-hidden="true"></i></button>`;
+
+      container.innerHTML = `
+        <div>
+          <h1 class="page-title">${escapeHtml(lesson.title)}</h1>
+          <p class="standfirst">${escapeHtml(lesson.intro)}</p>
+        </div>
+
+        ${subtopicsHtml}
+
+        <section class="quiz-panel" aria-label="แบบฝึกหัดทบทวนความเข้าใจ Quick Check">
+          <div class="quiz-header">
+            <div class="quiz-title-group">
+              <h2 class="subtopic-title">Quick Check: แบบฝึกหัดทบทวนความเข้าใจ</h2>
+              <span class="field-label">สุ่มครั้งละ 4 ข้อ จากคลังข้อสอบประจำบททั้งหมด 20 ข้อ</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+              <span class="quiz-score-pill">ทำแล้ว ${answeredCount}/4 · คะแนน ${currentScore}/4</span>
+              <button type="button" class="btn btn-gold" onclick="rerandomizeQuiz(${lesson.id})">
+                <i data-lucide="shuffle" aria-hidden="true"></i>
+                <span>สุ่มชุดคำถามใหม่ (4 ข้อ)</span>
+              </button>
+            </div>
+          </div>
+          ${quizCardsHtml}
+        </section>
+
+        <div class="lesson-footer-nav">
+          <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+            ${prevBtn}
+            <button type="button" class="btn ${isDone ? `btn-gold` : `btn-secondary`}" onclick="toggleLessonComplete(${lesson.id})">
+              <i data-lucide="${isDone ? `check-square` : `square`}" aria-hidden="true"></i>
+              <span>${isDone ? `ทำเครื่องหมายว่าเรียนจบแล้ว` : `บันทึกว่าเรียนบทนี้แล้ว`}</span>
+            </button>
+          </div>
+          ${nextBtn}
+        </div>
+      `;
+    }
+
+    function renderMainView() {
+      const pill = document.getElementById(`header-pill`);
+      const meta = document.getElementById(`header-meta`);
+      const mobileLabel = document.getElementById(`mobile-current-label`);
+
+      if (APP_STATE.activeLesson === 0) {
+        if (pill) pill.textContent = `OVERVIEW`;
+        if (meta) meta.textContent = `16 บทเรียน · คลังข้อสอบ 320 ข้อ · ออกเสียงภาษาอังกฤษ + IPA`;
+        if (mobileLabel) mobileLabel.textContent = `ภาพรวม 16 บท`;
+        renderOverview();
+      } else {
+        const lesson = LESSONS.find((l) => l.id === APP_STATE.activeLesson);
+        if (pill) pill.textContent = `LESSON ${APP_STATE.activeLesson < 10 ? `0` + APP_STATE.activeLesson : APP_STATE.activeLesson}`;
+        if (meta && lesson) meta.textContent = `จุดเน้น: ${lesson.focus}`;
+        if (mobileLabel && lesson) mobileLabel.textContent = `บทที่ ${lesson.id}: ${lesson.shortTitle}`;
+        renderLesson(APP_STATE.activeLesson);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeLesson === `number`) APP_STATE.activeLesson = saved.activeLesson;
+            if (Array.isArray(saved.completedLessons)) APP_STATE.completedLessons = saved.completedLessons;
+            if (saved.quizBestScores && typeof saved.quizBestScores === `object`) APP_STATE.quizBestScores = saved.quizBestScores;
+            if (typeof saved.preferredVoice === `string`) APP_STATE.preferredVoice = saved.preferredVoice;
+            if (typeof saved.speechRate === `number`) APP_STATE.speechRate = saved.speechRate;
+          }
+        } catch (err) {
+          // Ignore state load failures
+        }
+      }
+
+      const rateSelect = document.getElementById(`rate-select`);
+      if (rateSelect) rateSelect.value = String(APP_STATE.speechRate);
+
+      loadVoices();
+      if (`speechSynthesis` in window && typeof window.speechSynthesis.onvoiceschanged !== `undefined`) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      renderSidebar();
+      renderMainView();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
