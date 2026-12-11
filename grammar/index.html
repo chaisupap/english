@@ -1,0 +1,3717 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>รวมสูตร Grammar สอบครั้งเดียว ผ่าน — Interactive Teaching Dashboard (16 บทเรียน)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Noto+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Briefing warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fceae8;
+
+      /* Semantic & Status */
+      --positive: #2b6e52;
+      --positive-soft: #e5f1eb;
+      --warning: #8a5600;
+      --focus: #1f4e5f;
+      --backdrop: rgba(23, 24, 26, 0.48);
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Thai', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Thai', 'Plus Jakarta Sans', 'Noto Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans Thai', monospace;
+      --font-ipa: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--data-context);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background-color: var(--surface-container);
+      border-right: var(--card-border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 40;
+    }
+
+    .sidebar-header {
+      padding: var(--space-md) var(--space-md) var(--space-sm);
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container);
+    }
+
+    .sidebar-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .sidebar-close-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .sidebar-search-wrap {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      background-color: var(--surface-container);
+    }
+
+    .field-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+
+    .text-input:hover, .select-input:hover {
+      border-color: var(--secondary);
+    }
+
+    .sidebar-nav-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-group-title {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.65rem;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      text-align: left;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .nav-btn.is-active {
+      background-color: var(--surface-container-low);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+
+    .nav-index {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: var(--secondary-soft);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-btn.is-active .nav-index {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .nav-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .nav-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+
+    .nav-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .nav-done-mark {
+      color: var(--positive);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    .sidebar-footer {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--card-border);
+      background-color: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      height: 6px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Mobile Top Bar */
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop);
+      z-index: 35;
+    }
+
+    .mobile-backdrop.is-open { display: block; }
+
+    /* Main Content Workspace */
+    .main-workspace {
+      min-width: 0;
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-pill.is-thai {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .hero-header {
+      padding-bottom: var(--space-sm);
+    }
+
+    .page-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 var(--space-sm);
+      line-height: 1.5;
+    }
+
+    .hero-desc {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .figure-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Voice & Audio Control Panel */
+    .voice-studio {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .voice-studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .voice-studio-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .voice-controls-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 1.4fr) minmax(240px, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .speed-control-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+
+    .range-input {
+      flex: 1 1 auto;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 28px;
+    }
+
+    .speed-badge {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.5rem;
+      min-width: 3.4rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .speed-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .preset-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.6rem;
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-btn:hover { background-color: var(--surface-container-high); }
+    .preset-btn.is-active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .voice-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover { background-color: var(--secondary); border-color: var(--secondary); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover { background-color: var(--surface-container-high); }
+
+    .voice-tip-box {
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .voice-priority-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: var(--space-xs);
+    }
+
+    .voice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .voice-chip.is-available {
+      color: var(--positive);
+      border-color: var(--positive);
+      background-color: var(--positive-soft);
+    }
+
+    .voice-chip.is-selected {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--data-context);
+      display: inline-block;
+    }
+
+    .voice-chip.is-available .status-dot { background-color: var(--positive); }
+    .voice-chip.is-selected .status-dot { background-color: var(--primary-container); }
+
+    .speech-status-inline {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+
+    /* Mode & Filter Bar */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Overview Table */
+    .overview-section {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      background-color: var(--surface-container-low);
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    .table-jump-btn {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      white-space: nowrap;
+    }
+
+    .table-jump-btn:hover {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Chapter Article Cards */
+    .lessons-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .lesson-section {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      scroll-margin-top: 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .lesson-section.is-hidden {
+      display: none;
+    }
+
+    .lesson-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .lesson-lead {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      max-width: 78ch;
+    }
+
+    .mastered-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mastered-toggle-btn:hover { background-color: var(--surface-container-high); }
+
+    .mastered-toggle-btn.is-done {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Subtopic Block */
+    .subtopics-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .subtopic-block {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .subtopic-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .rule-box {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: 0.2rem;
+    }
+
+    .rule-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .warning-callout {
+      background-color: var(--tertiary-soft);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Single Word IPA Vocabulary Chips */
+    .vocab-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .vocab-heading {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .vocab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.35rem 0.45rem 0.35rem 0.65rem;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .vocab-chip:hover {
+      border-color: var(--secondary);
+    }
+
+    .vocab-chip.is-speaking {
+      background-color: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+
+    .vocab-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .vocab-word-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .vocab-word {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .vocab-ipa {
+      font-family: var(--font-ipa);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .vocab-meaning {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sentence Example Cards with Play Icon */
+    .examples-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .example-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .example-item:hover {
+      border-color: var(--secondary);
+    }
+
+    .example-item.is-speaking {
+      background-color: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+
+    .example-content {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .example-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .example-tag.is-core {
+      background-color: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+
+    .example-en {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.45;
+      overflow-wrap: break-word;
+    }
+
+    .example-th {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Play Buttons (Sentence & Word) */
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.65rem;
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border: 0;
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .play-btn:hover { background-color: var(--primary); }
+    .play-btn:active { transform: scale(0.97); }
+    .play-btn.is-playing {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .play-btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0;
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .play-btn-sm:hover {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .play-btn-sm.is-playing {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Inline Phrase Pill inside Tables */
+    .inline-audio-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .inline-phrase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.35rem 0.25rem 0.55rem;
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+    }
+
+    /* Practice Quiz Section */
+    .quiz-section {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      scroll-margin-top: 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .quiz-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover { background-color: var(--surface-container); border-color: var(--secondary); }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.85rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-feedback.is-visible { display: flex; }
+    .quiz-feedback.is-ok { background-color: var(--positive-soft); color: var(--positive); }
+    .quiz-feedback.is-err { background-color: var(--error-soft); color: var(--error); }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .empty-state-box {
+      padding: var(--space-xl);
+      text-align: center;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .empty-state-box.is-visible { display: flex; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(320px, 88vw);
+        height: 100vh;
+        transform: translateX(-105%);
+        transition: transform var(--dur-short) var(--ease-out);
+      }
+
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close-btn {
+        display: inline-flex;
+      }
+
+      .main-workspace {
+        padding: var(--space-md);
+      }
+
+      .voice-controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main-workspace {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+
+      .lesson-section, .overview-section, .voice-studio, .quiz-section {
+        padding: var(--space-md);
+      }
+
+      .example-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .play-btn {
+        align-self: flex-end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Header Bar -->
+  <div class="mobile-bar">
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-open" onclick="openMobileSidebar()" aria-label="เปิดเมนูบทเรียน">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>เมนู 16 บทเรียน</span>
+    </button>
+    <span class="dossier-pill is-thai">KruDew Grammar</span>
+    <button type="button" class="btn-secondary" onclick="jumpToSection('voice-studio-section')" style="min-height:44px; padding:0 0.65rem;" aria-label="ไปที่ตั้งค่าเสียงอ่าน">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    </button>
+  </div>
+
+  <div class="mobile-backdrop" id="mobile-backdrop" onclick="closeMobileSidebar()"></div>
+
+  <div class="app-shell">
+    <!-- Side Navigation Bar -->
+    <aside class="sidebar" id="sidebar" aria-label="สารบัญบทเรียนไวยากรณ์ 16 บท">
+      <div class="sidebar-header">
+        <div class="sidebar-brand-row">
+          <div>
+            <span class="dossier-pill">GRAMMAR DOSSIER</span>
+            <div style="font-weight:700; font-size:0.95rem; margin-top:0.35rem;">สารบัญ 16 บทเรียน</div>
+          </div>
+          <button type="button" class="sidebar-close-btn" onclick="closeMobileSidebar()" aria-label="ปิดเมนูบทเรียน">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-search-wrap">
+        <label class="field-label" for="search-input">ค้นหาหัวข้อ / คำศัพท์ / สูตร</label>
+        <input type="search" id="search-input" class="text-input" placeholder="เช่น Tense, used to, whom..." oninput="handleSearchInput(this.value)">
+      </div>
+
+      <nav class="sidebar-nav-scroll" id="sidebar-nav">
+        <div class="nav-group-title">เครื่องมือ &amp; ภาพรวม</div>
+        <button type="button" class="nav-btn is-active" data-nav="overview-section" onclick="navigateTo('overview-section')">
+          <span class="nav-index">00</span>
+          <span class="nav-text">
+            <span class="nav-title">ภาพรวมหลักสูตร 16 บทเรียน</span>
+            <span class="nav-sub">ตารางสรุปจุดเน้นสำคัญ</span>
+          </span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="voice-studio-section" onclick="navigateTo('voice-studio-section')">
+          <span class="nav-index">TTS</span>
+          <span class="nav-text">
+            <span class="nav-title">ตั้งค่าเสียงอ่าน &amp; ความเร็ว</span>
+            <span class="nav-sub">เลือกสำเนียง Natural en-US</span>
+          </span>
+        </button>
+
+        <div class="nav-group-title">บทเรียนทั้งหมด (บทที่ 1 – 16)</div>
+        <div id="sidebar-lessons-list"></div>
+
+        <div class="nav-group-title">ทบทวนความรู้</div>
+        <button type="button" class="nav-btn" data-nav="quiz-section" onclick="navigateTo('quiz-section')">
+          <span class="nav-index">Q16</span>
+          <span class="nav-text">
+            <span class="nav-title">แบบฝึกหัดทบทวน 16 บท</span>
+            <span class="nav-sub">เช็กความแม่นยำพร้อมเสียงอ่าน</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-row">
+          <span>ความคืบหน้าการเรียน/สอน</span>
+          <span id="progress-label">0 / 16 บท</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Workspace -->
+    <main class="main-workspace" id="main-workspace">
+      <header class="hero-header">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill is-thai">เอกสารประกอบการสอนฉบับสมบูรณ์</span>
+            <span class="dossier-meta">อ้างอิงชุดสรุป KruDew Basic English • 16 บทเรียน • IPA + Web Speech Audio</span>
+          </div>
+          <span class="dossier-meta" id="voice-count-badge">กำลังโหลดรายชื่อเสียง...</span>
+        </div>
+
+        <h1 class="page-title">รวมสูตร Grammar สอบครั้งเดียว ผ่าน</h1>
+        <p class="standfirst">แดชบอร์ดการสอนและเรียนรู้ไวยากรณ์ภาษาอังกฤษครบทั้ง 16 บทเรียน พร้อมคำอ่านสัทอักษร IPA และเสียงอ่านภาษาอังกฤษทุกคำศัพท์และประโยคตัวอย่าง</p>
+        <p class="hero-desc">ออกแบบมาสำหรับผู้สอนและผู้เรียนเพื่อใช้บรรยายในชั้นเรียนหรือทบทวนด้วยตนเอง ครบทุกหลักการจำ สูตรการทำข้อสอบ ตารางเปรียบเทียบ ตัวอย่างประโยคเดิมจากบทเรียน และตัวอย่างเพิ่มเติมหัวข้อละ 2 ประโยคพร้อมคำแปลภาษาไทย</p>
+      </header>
+
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid" aria-label="สรุปข้อมูลบทเรียน">
+        <div class="figure-card">
+          <span class="figure-label">จำนวนบทเรียนทั้งหมด</span>
+          <span class="figure-value">16 บท</span>
+          <span class="figure-note">ครอบคลุมไวยากรณ์ออกสอบหลัก</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">หัวข้อย่อยและโครงสร้าง</span>
+          <span class="figure-value" id="kpi-subtopics">41 หัวข้อ</span>
+          <span class="figure-note">แยกสูตร ตาราง และจุดระวังชัดเจน</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">ประโยคตัวอย่างพร้อมเสียง</span>
+          <span class="figure-value" id="kpi-sentences">117 ประโยค</span>
+          <span class="figure-note">คลิกปุ่ม Play ท้ายประโยคได้ทันที</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">บทเรียนที่ทำเครื่องหมายแล้ว</span>
+          <span class="figure-value" id="kpi-completed">0 / 16</span>
+          <span class="figure-note">บันทึกความคืบหน้าอัตโนมัติ</span>
+        </div>
+      </section>
+
+      <!-- Voice Selector & Speech Rate Studio -->
+      <section class="voice-studio" id="voice-studio-section" aria-label="ตั้งค่าเสียงอ่านภาษาอังกฤษและปรับความเร็ว">
+        <div class="voice-studio-head">
+          <h2 class="voice-studio-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>ตั้งค่าเสียงอ่านภาษาอังกฤษ (Voice Selector &amp; Speed)</span>
+          </h2>
+          <span class="speech-status-inline" id="speech-status" aria-live="polite">พร้อมเล่นเสียงอ่านภาษาอังกฤษ</span>
+        </div>
+
+        <div class="voice-controls-grid">
+          <div class="control-group">
+            <label class="field-label" for="voice-select">เลือกเสียงอ่านภาษาอังกฤษ (จัดลำดับแนะนำ en-US Natural เป็นอันดับแรก)</label>
+            <select id="voice-select" class="select-input" onchange="handleVoiceChange(this.value)">
+              <option value="">กำลังโหลดรายชื่อเสียงจากเบราว์เซอร์...</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="rate-slider">ความเร็วในการพูด (Speech Rate)</label>
+            <div class="speed-control-row">
+              <input type="range" id="rate-slider" class="range-input" min="0.5" max="1.5" step="0.05" value="0.95" oninput="handleRateSlider(this.value)">
+              <span class="speed-badge" id="rate-readout">0.95x</span>
+            </div>
+            <div class="speed-presets" role="group" aria-label="ปุ่มเลือกความเร็วลัด">
+              <button type="button" class="preset-btn" data-rate="0.75" onclick="setRatePreset(0.75)">0.75x ช้า</button>
+              <button type="button" class="preset-btn is-active" data-rate="0.95" onclick="setRatePreset(0.95)">0.95x พอดี</button>
+              <button type="button" class="preset-btn" data-rate="1.0" onclick="setRatePreset(1.0)">1.0x ปกติ</button>
+              <button type="button" class="preset-btn" data-rate="1.2" onclick="setRatePreset(1.2)">1.2x เร็ว</button>
+            </div>
+          </div>
+
+          <div class="voice-actions-row">
+            <button type="button" class="btn-primary" id="test-voice-btn" onclick="testSelectedVoice()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>ทดสอบเสียง</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="stopSpeech()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/></svg>
+              <span>หยุด</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="voice-tip-box">
+          <div>
+            <strong>คำแนะนำการเลือกเสียงธรรมชาติ (Microsoft Natural Voices):</strong> หากต้องการใช้เสียง <em>Microsoft Online (Natural)</em> สำเนียง en-US ที่แนะนำ ได้แก่ Jenny, Guy, Aria, Andrew, Emma และ Brian ควรเปิดหน้าเว็บนี้ด้วยเบราว์เซอร์ <strong>Microsoft Edge</strong> (หรืออุปกรณ์และระบบที่รองรับชุดเสียงนี้) โดยระบบจะโหลดเสียงทั้งหมดที่มีในเบราว์เซอร์อัตโนมัติผ่าน <code>voiceschanged</code>
+          </div>
+          <div class="voice-priority-list" id="priority-voice-chips" aria-label="สถานะเสียงแนะนำ 6 เสียง"></div>
+        </div>
+      </section>
+
+      <!-- Display Mode Toolbar -->
+      <div class="toolbar-row">
+        <div class="segmented-group" role="group" aria-label="โหมดการแสดงผลบทเรียน">
+          <button type="button" class="seg-btn is-active" id="mode-all-btn" onclick="setViewMode('all')">แสดงทั้งหมด 16 บทเรียน</button>
+          <button type="button" class="seg-btn" id="mode-focus-btn" onclick="setViewMode('focus')">โฟกัสทีละบท (สำหรับสอน)</button>
+        </div>
+        <div class="segmented-group" id="focus-pager" style="display:none;">
+          <button type="button" class="btn-secondary" onclick="stepFocusLesson(-1)" style="min-height:44px;">← บทก่อนหน้า</button>
+          <button type="button" class="btn-secondary" onclick="stepFocusLesson(1)" style="min-height:44px;">บทถัดไป →</button>
+        </div>
+        <div class="dossier-meta" id="filter-status-text">กำลังแสดงครบทั้ง 16 บทเรียน</div>
+      </div>
+
+      <!-- Master Overview Table (16 Chapters) -->
+      <section class="overview-section" id="overview-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">INDEX 01–16</span>
+            <span class="dossier-meta">ตารางสรุปโครงสร้างหลักสูตรไวยากรณ์ทั้งหมด</span>
+          </div>
+        </div>
+        <h2 class="section-heading">ตารางภาพรวม 16 บทเรียน (คลิกเพื่อข้ามไปยังบทเรียน)</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>บทที่</th>
+                <th>หัวข้อไวยากรณ์ (Grammar Topic)</th>
+                <th>จุดเน้นสำคัญในการสอน</th>
+                <th>การเข้าถึง</th>
+              </tr>
+            </thead>
+            <tbody id="overview-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Empty Search State -->
+      <div class="empty-state-box" id="search-empty-state">
+        <div style="font-weight:700; font-size:1.1rem;">ไม่พบบทเรียนที่ตรงกับคำค้นหา</div>
+        <div style="color:var(--on-surface-variant);">ลองค้นหาด้วยคำสั้น ๆ เช่น Tense, used to, some, who หรือล้างคำค้นหาเพื่อดูทั้งหมด</div>
+        <button type="button" class="btn-primary" onclick="clearSearch()">ล้างคำค้นหา</button>
+      </div>
+
+      <!-- All 16 Grammar Lessons Container -->
+      <div class="lessons-container" id="lessons-container"></div>
+
+      <!-- Interactive 16-Question Review Quiz -->
+      <section class="quiz-section" id="quiz-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">EXAM DRILL</span>
+            <span class="dossier-meta">แบบฝึกหัดทบทวนครบทั้ง 16 บทเรียน • คลิกฟังเสียงประโยคที่ถูกต้องได้ทันที</span>
+          </div>
+          <span class="dossier-meta" id="quiz-score-meta">ตอบถูก 0 / 16 ข้อ</span>
+        </div>
+        <div class="quiz-header-row">
+          <h2 class="section-heading">แบบฝึกหัดเช็กความแม่นยำ (บทที่ 1 – 16)</h2>
+          <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">รีเซ็ตคำตอบ</button>
+        </div>
+        <div class="quiz-grid" id="quiz-grid"></div>
+      </section>
+
+      <footer class="page-footer">
+        <span>แหล่งข้อมูลอ้างอิง: เอกสารประกอบการสอนไวยากรณ์ภาษาอังกฤษฉบับสมบูรณ์ (อ้างอิงชุดสรุป KruDew Basic English)</span>
+        <span>เสียงอ่านขับเคลื่อนด้วย Web Speech API • สัทอักษร IPA (General American / Standard English)</span>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. COMPLETE SOURCE DATA: ALL 16 LESSONS + IPA VOCAB + ALL EXAMPLE SENTENCES
+       ========================================================================= */
+    const LESSONS_DATA = [
+      {
+        id: 1,
+        num: `01`,
+        title: `เห็นคำบอกเวลา กา Tense ได้เลย (6 Tenses พื้นฐาน)`,
+        shortTitle: `6 Tenses พื้นฐาน`,
+        focus: `โครงสร้างและคำบอกเวลาของ Present / Past / Future`,
+        lead: `หลักการสำคัญในการทำข้อสอบ Tense คือการสังเกต "คำบอกเวลา (Time Expressions)" เพื่อระบุช่วงเวลาของเหตุการณ์ แล้วเลือกโครงสร้างกริยาให้ถูกต้องตามประธาน`,
+        subtopics: [
+          {
+            code: `1.1`,
+            title: `Present Simple Tense (ปัจจุบันกาลธรรมดา)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `V.1 (เติม s / es เมื่อประธานเป็นเอกพจน์บุรุษที่ 3)` },
+              { label: `การผันกริยาตามประธาน`, text: `I / You / We / They -> V.1 (ไม่เติม s) | He / She / It -> V.1 เติม s (หรือ es)` }
+            ],
+            vocab: [
+              { word: `always`, ipa: `/ˈɔːlweɪz/`, th: `เสมอ` },
+              { word: `usually`, ipa: `/ˈjuːʒuəli/`, th: `โดยปกติ` },
+              { word: `often`, ipa: `/ˈɔːfən/`, th: `บ่อย ๆ` },
+              { word: `sometimes`, ipa: `/ˈsʌmtaɪmz/`, th: `บางครั้ง` },
+              { word: `never`, ipa: `/ˈnevər/`, th: `ไม่เคย` },
+              { word: `every day`, ipa: `/ˈevri deɪ/`, th: `ทุกวัน` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `She always drinks coffee before work.`, th: `เธอดื่มกาแฟก่อนทำงานเสมอ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We walk to school every day.`, th: `พวกเราเดินไปโรงเรียนทุกวัน` }
+            ]
+          },
+          {
+            code: `1.2`,
+            title: `Present Continuous Tense (ปัจจุบันกำลังกระทำ)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `is / am / are + V.ing` },
+              { label: `การผันกริยาตามประธาน`, text: `I -> am | He / She / It -> is | You / We / They -> are` }
+            ],
+            vocab: [
+              { word: `now`, ipa: `/naʊ/`, th: `ตอนนี้` },
+              { word: `right now`, ipa: `/raɪt naʊ/`, th: `เดี๋ยวนี้` },
+              { word: `at the moment`, ipa: `/æt ðə ˈmoʊmənt/`, th: `ขณะนี้` },
+              { word: `look!`, ipa: `/lʊk/`, th: `ดูสิ!` },
+              { word: `listen!`, ipa: `/ˈlɪsən/`, th: `ฟังสิ!` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Look! The children are playing in the garden.`, th: `ดูสิ! เด็ก ๆ กำลังเล่นอยู่ในสวน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `I am writing an email at the moment.`, th: `ฉันกำลังเขียนอีเมลอยู่ในขณะนี้` }
+            ]
+          },
+          {
+            code: `1.3`,
+            title: `Present Perfect Tense (เหตุการณ์ที่ทำเสร็จแล้ว หรือต่อเนื่องจากอดีตถึงปัจจุบัน)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `have / has + V.3` },
+              { label: `การผันกริยาตามประธาน`, text: `I / You / We / They -> have | He / She / It -> has` }
+            ],
+            vocab: [
+              { word: `since`, ipa: `/sɪns/`, th: `ตั้งแต่` },
+              { word: `for`, ipa: `/fɔːr/`, th: `เป็นเวลา` },
+              { word: `already`, ipa: `/ɔːlˈredi/`, th: `...แล้ว` },
+              { word: `yet`, ipa: `/jet/`, th: `ยัง` },
+              { word: `just`, ipa: `/dʒʌst/`, th: `เพิ่งจะ` },
+              { word: `ever`, ipa: `/ˈevər/`, th: `เคย` },
+              { word: `never`, ipa: `/ˈnevər/`, th: `ไม่เคย` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `They have lived in Chiang Mai since 2019.`, th: `พวกเขาอาศัยอยู่ที่เชียงใหม่ตั้งแต่ปี 2019` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `He has just finished his presentation.`, th: `เขาเพิ่งจะทำสไลด์นำเสนอเสร็จ` }
+            ]
+          },
+          {
+            code: `1.4`,
+            title: `Past Simple Tense (อดีตกาลธรรมดา)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `V.2 (ใช้เหมือนกันทุกประธาน)` }
+            ],
+            vocab: [
+              { word: `yesterday`, ipa: `/ˈjestərdeɪ/`, th: `เมื่อวาน` },
+              { word: `last week`, ipa: `/læst wiːk/`, th: `สัปดาห์ที่แล้ว` },
+              { word: `ago`, ipa: `/əˈɡoʊ/`, th: `...ที่แล้ว` },
+              { word: `in 2020`, ipa: `/ɪn ˈtwenti ˈtwenti/`, th: `ในปี 2020` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `We visited our grandparents last week.`, th: `พวกเราไปเยี่ยมคุณปู่คุณย่าเมื่อสัปดาห์ที่แล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `She bought a new laptop two days ago.`, th: `เธอซื้อแล็ปท็อปเครื่องใหม่เมื่อสองวันที่แล้ว` }
+            ]
+          },
+          {
+            code: `1.5`,
+            title: `Past Continuous Tense (เหตุการณ์ที่กำลังเกิดขึ้นในอดีต)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `was / were + V.ing` },
+              { label: `การผันกริยาตามประธาน`, text: `I / He / She / It -> was | You / We / They -> were` }
+            ],
+            vocab: [
+              { word: `while`, ipa: `/waɪl/`, th: `ขณะที่` },
+              { word: `at that time`, ipa: `/æt ðæt taɪm/`, th: `ตอนนั้น` },
+              { word: `at 8 p.m. yesterday`, ipa: `/æt eɪt piː em ˈjestərdeɪ/`, th: `ตอน 2 ทุ่มเมื่อวาน` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `I was reading a book at 8 p.m. yesterday.`, th: `ฉันกำลังอ่านหนังสืออยู่ตอน 2 ทุ่มเมื่อวาน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `They were having dinner while the phone rang.`, th: `พวกเขากำลังกินข้าวเย็นอยู่ขณะที่โทรศัพท์ดังขึ้น` }
+            ]
+          },
+          {
+            code: `1.6`,
+            title: `Future Simple Tense (อนาคตกาลธรรมดา)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `will + V.1` },
+              { label: `ข้อควรจำ`, text: `V.1 หลัง will ไม่ผัน ไม่เติมอะไรเลย` }
+            ],
+            vocab: [
+              { word: `will`, ipa: `/wɪl/`, th: `จะ` },
+              { word: `tomorrow`, ipa: `/təˈmɑːroʊ/`, th: `พรุ่งนี้` },
+              { word: `next week`, ipa: `/nekst wiːk/`, th: `สัปดาห์หน้า` },
+              { word: `soon`, ipa: `/suːn/`, th: `เร็ว ๆ นี้` },
+              { word: `tonight`, ipa: `/təˈnaɪt/`, th: `คืนนี้` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The train will arrive at the station soon.`, th: `รถไฟจะมาถึงสถานีเร็ว ๆ นี้` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We will start the new project next week.`, th: `พวกเราจะเริ่มโครงการใหม่ในสัปดาห์หน้า` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        num: `02`,
+        title: `A number of และ The number of กริยาผันต่างกัน`,
+        shortTitle: `A number of vs. The number of`,
+        focus: `การผันกริยาพหูพจน์และเอกพจน์ให้ตรงกับประธาน`,
+        lead: `แม้ทั้งสองวลีจะตามด้วยคำนามพหูพจน์เหมือนกัน แต่ความหมายและจุดเน้นของประธานต่างกัน ทำให้การผันคำกริยา (Subject-Verb Agreement) ต่างกันโดยสิ้นเชิง`,
+        subtopics: [
+          {
+            code: `2.1`,
+            title: `A number of (หลาย ๆ / จำนวนมาก)`,
+            rules: [
+              { label: `ความหมาย`, text: `หลาย ๆ / จำนวนมาก (เน้นที่ตัวคำนามหลายสิ่ง)` },
+              { label: `โครงสร้าง`, text: `A number of + N. พหูพจน์ + V. พหูพจน์` }
+            ],
+            vocab: [
+              { word: `number`, ipa: `/ˈnʌmbər/`, th: `จำนวน` },
+              { word: `students`, ipa: `/ˈstuːdənts/`, th: `นักเรียนหลายคน` },
+              { word: `absent`, ipa: `/ˈæbsənt/`, th: `ขาดเรียน / ไม่อยู่` },
+              { word: `tourists`, ipa: `/ˈtʊrɪsts/`, th: `นักท่องเที่ยว` },
+              { word: `donated`, ipa: `/ˈdoʊneɪtɪd/`, th: `ถูกบริจาค` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `A number of students are absent.`, th: `นักเรียนหลายคนขาดเรียน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `A number of tourists visit Thailand every year.`, th: `นักท่องเที่ยวจำนวนมากมาเที่ยวประเทศไทยทุกปี` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `A number of books were donated to the library.`, th: `หนังสือหลายเล่มถูกบริจาคให้กับห้องสมุด` }
+            ]
+          },
+          {
+            code: `2.2`,
+            title: `The number of (จำนวนของ...)`,
+            rules: [
+              { label: `ความหมาย`, text: `จำนวนของ... (เน้นที่ "ตัวเลข/จำนวน" ซึ่งเป็นเอกพจน์)` },
+              { label: `โครงสร้าง`, text: `The number of + N. พหูพจน์ + V. เอกพจน์` }
+            ],
+            vocab: [
+              { word: `increasing`, ipa: `/ɪnˈkriːsɪŋ/`, th: `กำลังเพิ่มขึ้น` },
+              { word: `applicants`, ipa: `/ˈæplɪkənts/`, th: `ผู้สมัคร` },
+              { word: `doubled`, ipa: `/ˈdʌbəld/`, th: `เพิ่มขึ้นเป็นสองเท่า` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `The number of students is increasing.`, th: `จำนวนนักเรียนกำลังเพิ่มขึ้น` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The number of applicants has doubled this year.`, th: `จำนวนผู้สมัครเพิ่มขึ้นเป็นสองเท่าในปีนี้` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `The number of cars on the road is very high.`, th: `จำนวนรถยนต์บนถนนมีมากทีเดียว` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        num: `03`,
+        title: `If-Clause ต้องจับคู่กริยา (ประโยคเงื่อนไข 3 แบบ)`,
+        shortTitle: `If-Clause (Type 1, 2, 3)`,
+        focus: `การจับคู่ Tense ระหว่างฝั่ง If และฝั่งประโยคหลัก`,
+        lead: `ประโยคเงื่อนไข (Conditional Sentences) ประกอบด้วย 2 ส่วนคือ ฝั่งเงื่อนไข (If-clause) และฝั่งผลลัพธ์ (Main clause) ซึ่งต้องจับคู่รูปแบบกริยาให้ตรงตามประเภทของเงื่อนไขเสมอ`,
+        subtopics: [
+          {
+            code: `3.1`,
+            title: `Type 1: เงื่อนไขที่เป็นไปได้จริง (ปัจจุบัน / อนาคต)`,
+            rules: [
+              { label: `หลักการจับคู่`, text: `เลือก will + V.1 เมื่อฝั่ง If เป็น V.1 (เติม s, es ตามประธาน)` }
+            ],
+            vocab: [
+              { word: `if`, ipa: `/ɪf/`, th: `ถ้า` },
+              { word: `rains`, ipa: `/reɪnz/`, th: `ฝนตก` },
+              { word: `will`, ipa: `/wɪl/`, th: `จะ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `If it rains, I will stay home.`, th: `ถ้าฝนตก ฉันจะอยู่บ้าน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `If she studies hard, she will pass the exam.`, th: `ถ้าเธอตั้งใจเรียน เธอจะสอบผ่าน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `If we leave now, we will catch the bus.`, th: `ถ้าเราออกเดินทางตอนนี้ เราจะขึ้นรถเมล์ทัน` }
+            ]
+          },
+          {
+            code: `3.2`,
+            title: `Type 2: เงื่อนไขสมมติ ตรงข้ามกับปัจจุบัน (ไม่จริงในตอนนี้)`,
+            rules: [
+              { label: `หลักการจับคู่`, text: `เลือก would + V.1 เมื่อฝั่ง If เป็น V.2 หรือ were (ใช้ were กับทุกประธานในประโยคสมมติ)` }
+            ],
+            vocab: [
+              { word: `were`, ipa: `/wɜːr/`, th: `เป็น / อยู่ (รูปสมมติ)` },
+              { word: `would`, ipa: `/wʊd/`, th: `คงจะ` },
+              { word: `knew`, ipa: `/nuː/`, th: `รู้ (V.2 ของ know)` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `If I were you, I would go.`, th: `ถ้าฉันเป็นคุณ ฉันจะไป` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `If he had more time, he would travel around the world.`, th: `ถ้าเขามีเวลามากกว่านี้ เขาคงเดินทางรอบโลกไปแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `If I knew her phone number, I would call her.`, th: `ถ้าฉันรู้เบอร์โทรศัพท์ของเธอ ฉันคงโทรหาเธอแล้ว` }
+            ]
+          },
+          {
+            code: `3.3`,
+            title: `Type 3: เงื่อนไขสมมติ ตรงข้ามกับอดีต (เกิดขึ้นไปแล้ว แก้ไขไม่ได้)`,
+            rules: [
+              { label: `หลักการจับคู่`, text: `เลือก would have + V.3 เมื่อฝั่ง If เป็น had + V.3` }
+            ],
+            vocab: [
+              { word: `had`, ipa: `/hæd/`, th: `ได้... (กริยาช่วย Past Perfect)` },
+              { word: `passed`, ipa: `/pæst/`, th: `สอบผ่าน` },
+              { word: `umbrella`, ipa: `/ʌmˈbrelə/`, th: `ร่ม` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `If I had studied, I would have passed.`, th: `ถ้าฉันตั้งใจเรียน ฉันคงสอบผ่านไปแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `If they had woken up earlier, they would have arrived on time.`, th: `ถ้าพวกเขาตื่นเร็วกว่านี้ พวกเขาคงมาถึงตรงเวลาแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `If she had taken an umbrella, she would not have gotten wet.`, th: `ถ้าเธอพกร่มมาด้วย เธอคงไม่เปียกฝนแล้ว` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        num: `04`,
+        title: `Verb ชน Verb อย่าเพิ่งเลือก to + V.1`,
+        shortTitle: `Verb ชน Verb (V.ing vs. to + V.1)`,
+        focus: `คำกริยาและวลีที่ตามด้วย V.ing หรือ to + V.1`,
+        lead: `เมื่อมีคำกริยา 2 ตัวเรียงต่อกัน กริยาตัวหลังจะเปลี่ยนรูปเป็น Gerund (V.ing) หรือ Infinitive (to + V.1) ขึ้นอยู่กับคำกริยาตัวหน้าเป็นหลัก`,
+        subtopics: [
+          {
+            code: `4.1`,
+            title: `กลุ่มที่ตามด้วย V.ing (Gerund)`,
+            rules: [
+              { label: `คำกริยาที่ต้องตามด้วย V.ing`, text: `enjoy, mind, finish, avoid, recommend, can't help` },
+              { label: `วลีที่ลงท้ายด้วย to แต่ต้องตามด้วย V.ing`, text: `look forward to, be used to` }
+            ],
+            vocab: [
+              { word: `enjoy`, ipa: `/ɪnˈdʒɔɪ/`, th: `สนุกกับ / ชอบ` },
+              { word: `mind`, ipa: `/maɪnd/`, th: `รังเกียจ / ถือสา` },
+              { word: `finish`, ipa: `/ˈfɪnɪʃ/`, th: `ทำเสร็จ` },
+              { word: `avoid`, ipa: `/əˈvɔɪd/`, th: `หลีกเลี่ยง` },
+              { word: `recommend`, ipa: `/ˌrekəˈmend/`, th: `แนะนำ` },
+              { word: `can't help`, ipa: `/kænt help/`, th: `อดไม่ได้ที่จะ...` },
+              { word: `look forward to`, ipa: `/lʊk ˈfɔːrwərd tuː/`, th: `ตั้งตารอ` },
+              { word: `be used to`, ipa: `/biː ˈjuːst tuː/`, th: `เคยชินกับ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `I look forward to meeting you.`, th: `ฉันตั้งตารอที่จะได้พบคุณ` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `She enjoys listening to jazz music in the evening.`, th: `เธอชอบฟังเพลงแจ๊สในตอนเย็น` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Please avoid making noise in the library.`, th: `กรุณาหลีกเลี่ยงการส่งเสียงดังในห้องสมุด` }
+            ]
+          },
+          {
+            code: `4.2`,
+            title: `กลุ่มที่ตามด้วย to + V.1 (Infinitive with to)`,
+            rules: [
+              { label: `คำกริยาที่ต้องตามด้วย to + V.1`, text: `want, need, decide, plan, hope, would like` }
+            ],
+            vocab: [
+              { word: `want`, ipa: `/wɑːnt/`, th: `ต้องการ` },
+              { word: `need`, ipa: `/niːd/`, th: `จำเป็นต้อง` },
+              { word: `decide`, ipa: `/dɪˈsaɪd/`, th: `ตัดสินใจ` },
+              { word: `plan`, ipa: `/plæn/`, th: `วางแผน` },
+              { word: `hope`, ipa: `/hoʊp/`, th: `หวังว่า` },
+              { word: `would like`, ipa: `/wʊd laɪk/`, th: `ต้องการ (สุภาพ)` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `She decided to order another cup.`, th: `เธอตัดสินใจสั่งอีกแก้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `They plan to launch the new product next month.`, th: `พวกเขาวางแผนที่จะเปิดตัวสินค้าใหม่ในเดือนหน้า` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `I would like to book a table for two.`, th: `ฉันต้องการจองโต๊ะสำหรับสองท่าน` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        num: `05`,
+        title: `หลัง used to ตามได้ 2 อย่าง (used to vs. be used to)`,
+        shortTitle: `used to vs. be used to`,
+        focus: `ความต่างระหว่างอดีตที่เคยทำ กับความเคยชิน`,
+        lead: `จุดสังเกตที่สำคัญที่สุดของเรื่องนี้คือการดูว่าด้านหน้าคำว่า used to มี Verb to be (หรือ get) อยู่หรือไม่ เพราะจะเปลี่ยนทั้งรูปกริยาที่ตามหลังและความหมายของประโยค`,
+        subtopics: [
+          {
+            code: `5.1`,
+            title: `used to + V.1 (อดีตเคยทำ ตอนนี้ไม่ทำแล้ว)`,
+            rules: [
+              { label: `หลักการใช้`, text: `เลือก V.1 หลัง used to (ต้องไม่มี be อยู่ข้างหน้า)` },
+              { label: `รูปปฏิเสธ`, text: `ใช้ didn't use to + V.1` }
+            ],
+            vocab: [
+              { word: `used to`, ipa: `/ˈjuːst tuː/`, th: `เคยทำ (ในอดีต)` },
+              { word: `didn't use to`, ipa: `/ˈdɪdənt ˈjuːs tuː/`, th: `ไม่เคยทำ` },
+              { word: `live`, ipa: `/lɪv/`, th: `อาศัยอยู่` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `He used to live in Paris.`, th: `เขาเคยอาศัยอยู่ที่ปารีส` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `I used to play football every weekend.`, th: `ฉันเคยเล่นฟุตบอลทุกสุดสัปดาห์ (แต่ตอนนี้ไม่ได้เล่นแล้ว)` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `She didn't use to drink tea, but now she loves it.`, th: `เธอไม่เคยดื่มชามาก่อน แต่ตอนนี้เธอชอบมาก` }
+            ]
+          },
+          {
+            code: `5.2`,
+            title: `be used to / get used to + V.ing (เคยชิน)`,
+            rules: [
+              { label: `หลักการใช้`, text: `เลือก V.ing หลัง be + used to (แปลว่า เคยชิน)` },
+              { label: `รูปแบบเพิ่มเติม`, text: `get used to + V.ing (แปลว่า เริ่มชิน / ค่อย ๆ ชิน)` }
+            ],
+            vocab: [
+              { word: `be used to`, ipa: `/biː ˈjuːst tuː/`, th: `เคยชินกับ` },
+              { word: `get used to`, ipa: `/ɡet ˈjuːst tuː/`, th: `เริ่มชิน / ค่อย ๆ ชิน` },
+              { word: `pressure`, ipa: `/ˈpreʃər/`, th: `ความกดดัน` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `I am used to getting up early.`, th: `ฉันชินกับการตื่นเช้า` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `He is used to working under pressure.`, th: `เขาชินกับการทำงานภายใต้ความกดดัน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `You will soon get used to living in a big city.`, th: `อีกไม่นานคุณจะค่อย ๆ ชินกับการอาศัยอยู่ในเมืองใหญ่` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        num: `06`,
+        title: `V. to be ไม่ได้ + Adj. อย่างเดียว`,
+        shortTitle: `V. to be + V.ing / V.3 / Adj.`,
+        focus: `การใช้ be + V.ing, be + V.3, be + adj. และการผัน`,
+        lead: `คำกริยา V. to be (is, am, are, was, were) สามารถตามด้วยส่วนเติมเต็มได้ 3 รูปแบบหลัก ซึ่งแต่ละแบบให้ความหมายทางไวยากรณ์ที่แตกต่างกัน`,
+        subtopics: [
+          {
+            code: `6.1`,
+            title: `รูปแบบที่ตามหลัง V. to be ทั้ง 3 แบบ`,
+            rules: [
+              { label: `1) be + V.ing`, text: `ประธานทำเอง (กำลังกระทำ...)` },
+              { label: `2) be + V.3`, text: `ประธานถูกกระทำ (Passive Voice)` },
+              { label: `3) be + adj.`, text: `บอกลักษณะ หรือความรู้สึก` }
+            ],
+            vocab: [
+              { word: `is`, ipa: `/ɪz/`, th: `เป็น / อยู่ / คือ (เอกพจน์ปัจจุบัน)` },
+              { word: `am`, ipa: `/æm/`, th: `เป็น / อยู่ / คือ (ใช้กับ I)` },
+              { word: `are`, ipa: `/ɑːr/`, th: `เป็น / อยู่ / คือ (พหูพจน์ปัจจุบัน)` },
+              { word: `was`, ipa: `/wʌz/`, th: `เป็น / อยู่ / คือ (เอกพจน์อดีต)` },
+              { word: `were`, ipa: `/wɜːr/`, th: `เป็น / อยู่ / คือ (พหูพจน์อดีต)` },
+              { word: `cooking`, ipa: `/ˈkʊkɪŋ/`, th: `กำลังทำอาหาร` },
+              { word: `repaired`, ipa: `/rɪˈperd/`, th: `ถูกซ่อม` },
+              { word: `happy`, ipa: `/ˈhæpi/`, th: `มีความสุข` }
+            ],
+            examples: [
+              { tag: `บทเรียน (be + V.ing)`, core: true, en: `She is cooking dinner.`, th: `เธอกำลังทำอาหารเย็น` },
+              { tag: `บทเรียน (be + V.3)`, core: true, en: `The car was repaired yesterday.`, th: `รถถูกซ่อมเมื่อวานนี้` },
+              { tag: `บทเรียน (be + adj.)`, core: true, en: `He is happy today.`, th: `วันนี้เขามีความสุข` },
+              { tag: `ตัวอย่างเพิ่มเติม 1 (be + V.ing)`, en: `The students are preparing for the science fair.`, th: `นักเรียนกำลังเตรียมตัวสำหรับงานสัปดาห์วิทยาศาสตร์` },
+              { tag: `ตัวอย่างเพิ่มเติม 2 (be + V.3)`, en: `The report was written by the manager.`, th: `รายงานถูกเขียนโดยผู้จัดการ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2 (be + adj.)`, en: `The weather is very cold tonight.`, th: `คืนนี้อากาศหนาวมาก` }
+            ]
+          },
+          {
+            code: `6.2`,
+            title: `ตารางการผัน V. to be ตามประธาน (ปัจจุบันและอดีต)`,
+            table: {
+              headers: [`ประเภทประธาน (Subject)`, `รูปปัจจุบัน (Present)`, `รูปอดีต (Past)`],
+              rows: [
+                [`I`, `am`, `was`],
+                [`He / She / It`, `is`, `was`],
+                [`You / We / They`, `are`, `were`],
+                [`คำนามเอกพจน์ (Singular Noun)`, `is`, `was`],
+                [`คำนามพหูพจน์ (Plural Noun)`, `are`, `were`],
+                [`คำนามนับไม่ได้ (Uncountable Noun)`, `is`, `was`]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 7,
+        num: `07`,
+        title: `เห็น than เลือก more/-er เห็น the เลือก most/-est (การเปรียบเทียบ)`,
+        shortTitle: `Comparative & Superlative`,
+        focus: `หลักการใช้ than, -er/more, the -est/most และสำนวนพิเศษ`,
+        lead: `การทำข้อสอบเปรียบเทียบ (Comparison) ให้สังเกตคำชี้แนะในประโยคเพื่อแยกแยะระหว่างขั้นกว่า (Comparative) และขั้นสุด (Superlative) รวมถึงโครงสร้างพิเศษที่ออกสอบบ่อย`,
+        subtopics: [
+          {
+            code: `7.1`,
+            title: `การเปรียบเทียบขั้นกว่า (Comparative)`,
+            rules: [
+              { label: `หลักพื้นฐาน`, text: `ใช้ -er / more เมื่อเจอคำว่า than` },
+              { label: `ขั้นกว่า and ขั้นกว่า`, text: `แปลว่า ยิ่ง...ขึ้นเรื่อย ๆ (เช่น better and better)` },
+              { label: `The + ขั้นกว่า, the + ขั้นกว่า`, text: `แปลว่า ยิ่ง... ยิ่ง...` },
+              { label: `คำเน้นขั้นกว่า`, text: `much / far / even + ขั้นกว่า (แปลว่า ...กว่ามาก)` }
+            ],
+            vocab: [
+              { word: `than`, ipa: `/ðæn/`, th: `กว่า` },
+              { word: `more`, ipa: `/mɔːr/`, th: `มากกว่า` },
+              { word: `much`, ipa: `/mʌtʃ/`, th: `มาก (ใช้เน้นขั้นกว่า)` },
+              { word: `far`, ipa: `/fɑːr/`, th: `ห่างไกล / มาก (เน้นขั้นกว่า)` },
+              { word: `even`, ipa: `/ˈiːvən/`, th: `ยิ่งกว่า (เน้นขั้นกว่า)` },
+              { word: `taller`, ipa: `/ˈtɔːlər/`, th: `สูงกว่า` },
+              { word: `better`, ipa: `/ˈbetər/`, th: `ดีกว่า` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `She is taller than her sister.`, th: `เธอสูงกว่าพี่สาว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The harder you practice, the better you become.`, th: `ยิ่งคุณฝึกฝนหนักเท่าไร คุณก็ยิ่งเก่งขึ้นเท่านั้น` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `This smartphone is much more expensive than the old model.`, th: `สมาร์ตโฟนเครื่องนี้แพงกว่ารุ่นเก่ามาก` }
+            ]
+          },
+          {
+            code: `7.2`,
+            title: `การเปรียบเทียบขั้นสุด (Superlative)`,
+            rules: [
+              { label: `หลักพื้นฐาน`, text: `ใช้ the + -est / the most เมื่อเจอคำบ่งชี้ขอบเขตต่อไปนี้` },
+              { label: `in the + สถานที่ / กลุ่ม`, text: `แปลว่า ...ที่สุดใน...` },
+              { label: `of all / of the three`, text: `แปลว่า ...ที่สุดในบรรดา...` },
+              { label: `one of the + ขั้นสุด + N. พหูพจน์`, text: `แปลว่า หนึ่งใน...ที่สุด` },
+              { label: `... S. + have/has + ever + V.3`, text: `แปลว่า ...ที่สุดเท่าที่เคย...` }
+            ],
+            vocab: [
+              { word: `most`, ipa: `/moʊst/`, th: `มากที่สุด` },
+              { word: `largest`, ipa: `/ˈlɑːrdʒəst/`, th: `ใหญ่ที่สุด` },
+              { word: `highest`, ipa: `/ˈhaɪəst/`, th: `สูงที่สุด` },
+              { word: `ever`, ipa: `/ˈevər/`, th: `เคย` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `The Sahara is the largest desert in the world.`, th: `ซาฮาราเป็นทะเลทรายที่ใหญ่ที่สุดในโลก` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Mount Everest is one of the highest mountains on Earth.`, th: `ยอดเขาเอเวอเรสต์เป็นหนึ่งในภูเขาที่สูงที่สุดในโลก` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `This is the best movie I have ever seen.`, th: `นี่คือภาพยนตร์ที่ดีที่สุดเท่าที่ฉันเคยดูมา` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        num: `08`,
+        title: `คำเชื่อมบอกเหตุผล (Because vs. Because of)`,
+        shortTitle: `Because vs. Because of`,
+        focus: `คำเชื่อมบอกเหตุผลที่ตามด้วยประโยค vs. คำนาม/V.ing`,
+        lead: `คำเชื่อมกลุ่มนี้มีความหมายเหมือนกันคือ "เพราะว่า / เนื่องจาก" แต่สิ่งที่ตามหลังคำเชื่อมจะบังคับว่าต้องเลือกใช้คำใด`,
+        subtopics: [
+          {
+            code: `8.1`,
+            title: `Because และคำที่ใช้แทนกันได้ (+ ประโยค)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `Because + S. + V. (ประโยคสมบูรณ์)` },
+              { label: `คำเชื่อมที่ใช้แทนได้`, text: `since / as / now that + S. + V.` }
+            ],
+            vocab: [
+              { word: `because`, ipa: `/bɪˈkɔːz/`, th: `เพราะว่า` },
+              { word: `since`, ipa: `/sɪns/`, th: `เนื่องจาก / เพราะว่า` },
+              { word: `as`, ipa: `/æz/`, th: `เพราะว่า / เนื่องจาก` },
+              { word: `now that`, ipa: `/naʊ ðæt/`, th: `เนื่องจากตอนนี้` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `Because it rained, we stayed home.`, th: `เพราะฝนตก เราจึงอยู่บ้าน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Since the traffic was heavy, he arrived late for the meeting.`, th: `เพราะการจราจรติดขัด เขาจึงมาประชุมสาย` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We canceled the picnic because the weather turned cold.`, th: `พวกเรายกเลิกการปิกนิกเพราะอากาศหนาวลง` }
+            ]
+          },
+          {
+            code: `8.2`,
+            title: `Because of และคำที่ใช้แทนกันได้ (+ คำนาม / V.ing)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `Because of + คำนาม (Noun) / V.ing` },
+              { label: `คำเชื่อมที่ใช้แทนได้`, text: `due to / owing to + N. / V.ing` }
+            ],
+            vocab: [
+              { word: `because of`, ipa: `/bɪˈkɔːz ʌv/`, th: `เนื่องจาก (+ นาม/V.ing)` },
+              { word: `due to`, ipa: `/duː tuː/`, th: `เนื่องจาก (+ นาม/V.ing)` },
+              { word: `owing to`, ipa: `/ˈoʊɪŋ tuː/`, th: `เนื่องจาก (+ นาม/V.ing)` },
+              { word: `exhausted`, ipa: `/ɪɡˈzɔːstɪd/`, th: `เหนื่อยล้า` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `Because of the rain, we stayed home.`, th: `เนื่องจากฝน เราจึงอยู่บ้าน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The flight was delayed due to the heavy fog.`, th: `เที่ยวบินล่าช้าเนื่องจากหมอกลงจัด` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Because of working overtime, she felt exhausted.`, th: `เนื่องจากการทำงานล่วงเวลา เธอจึงรู้สึกเหนื่อยล้า` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 9,
+        num: `09`,
+        title: `Prepositions + เวลา ต้องเลือกให้ถูกแบบ (in, on, at, by)`,
+        shortTitle: `Prepositions + เวลา (in, on, at, by)`,
+        focus: `การเลือกใช้บุพบทบอกเวลาตามขนาดของช่วงเวลา`,
+        lead: `การเลือกใช้คำบุพบทบอกเวลาให้ดูขนาดของเวลาหรือขอบเขตความหมายเป็นหลัก โดยเรียงจากช่วงเวลาที่ใหญ่ที่สุดไปจนถึงจุดเวลาและกำหนดเส้นตาย`,
+        subtopics: [
+          {
+            code: `9.0`,
+            title: `ตารางหลักการจำบุพบทบอกเวลา (in, on, at, by)`,
+            vocab: [
+              { word: `in`, ipa: `/ɪn/`, th: `มากกว่าวัน (เดือน/ปี/ฤดู)` },
+              { word: `on`, ipa: `/ɑːn/`, th: `เท่ากับวัน (วัน/วันที่/วันพิเศษ)` },
+              { word: `at`, ipa: `/æt/`, th: `จุดเวลา (นาฬิกา/เทศกาล)` },
+              { word: `by`, ipa: `/baɪ/`, th: `ภายใน / ไม่เกิน (เส้นตาย)` }
+            ],
+            prepTable: [
+              {
+                prep: `in`,
+                rule: `มากกว่าวัน (ช่วงเวลายาว)`,
+                items: [
+                  { label: `เดือน:`, phrase: `in May` },
+                  { label: `ปี:`, phrase: `in 2026` },
+                  { label: `ฤดู:`, phrase: `in summer` },
+                  { label: `ช่วงของวัน:`, phrase: `in the morning` },
+                  { label: `ศตวรรษ:`, phrase: `in the 21st century` }
+                ]
+              },
+              {
+                prep: `on`,
+                rule: `เท่ากับวัน`,
+                items: [
+                  { label: `วัน:`, phrase: `on Monday` },
+                  { label: `วันที่:`, phrase: `on 5 May` },
+                  { label: `วันพิเศษ:`, phrase: `on New Year's Day` },
+                  { label: `วัน + ช่วงของวัน:`, phrase: `on Monday morning` }
+                ]
+              },
+              {
+                prep: `at`,
+                rule: `จุดเวลา`,
+                items: [
+                  { label: `เวลานาฬิกา:`, phrase: `at 8 o'clock` },
+                  { label: `จุดเวลาในวัน:`, phrase: `at noon` },
+                  { label: `เทศกาล / วันหยุด:`, phrase: `at Christmas` }
+                ]
+              },
+              {
+                prep: `by`,
+                rule: `ภายใน / ไม่เกิน (เส้นตาย)`,
+                items: [
+                  { label: `เวลานาฬิกา:`, phrase: `by 5 p.m.` },
+                  { label: `วัน:`, phrase: `by Friday` },
+                  { label: `วันที่:`, phrase: `by 30 June` },
+                  { label: `ช่วงเวลาในอนาคต:`, phrase: `by next week` }
+                ]
+              }
+            ]
+          },
+          {
+            code: `9.1`,
+            title: `ตัวอย่างประโยคสำหรับใช้สอน (แยกตามบุพบท in, on, at, by)`,
+            examples: [
+              { tag: `in (มากกว่าวัน) — ตัวอย่าง 1`, en: `Our school was founded in 1995.`, th: `โรงเรียนของเราก่อตั้งขึ้นในปี 1995` },
+              { tag: `in (มากกว่าวัน) — ตัวอย่าง 2`, en: `Flowers bloom beautifully in spring.`, th: `ดอกไม้บานสะพรั่งอย่างสวยงามในฤดูใบไม้ผลิ` },
+              { tag: `on (เท่ากับวัน) — ตัวอย่าง 1`, en: `The exam will be held on 15 October.`, th: `การสอบจะจัดขึ้นในวันที่ 15 ตุลาคม` },
+              { tag: `on (เท่ากับวัน) — ตัวอย่าง 2`, en: `We always have a big dinner on New Year's Day.`, th: `พวกเรามักจะกินอาหารมื้อใหญ่ในวันปีใหม่เสมอ` },
+              { tag: `at (จุดเวลา) — ตัวอย่าง 1`, en: `The class starts at 9 o'clock sharp.`, th: `ชั้นเรียนเริ่มเวลา 9 นาฬิกาตรง` },
+              { tag: `at (จุดเวลา) — ตัวอย่าง 2`, en: `People exchange gifts at Christmas.`, th: `ผู้คนแลกเปลี่ยนของขวัญกันในเทศกาลคริสต์มาส` },
+              { tag: `by (ภายใน / ไม่เกิน) — ตัวอย่าง 1`, en: `Please submit your assignment by Friday.`, th: `กรุณาส่งงานที่ได้รับมอบหมายภายในวันศุกร์` },
+              { tag: `by (ภายใน / ไม่เกิน) — ตัวอย่าง 2`, en: `I must finish this report by 5 p.m. today.`, th: `ฉันต้องทำรายงานฉบับนี้ให้เสร็จภายใน 5 โมงเย็นวันนี้` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 10,
+        num: `10`,
+        title: `have / has / had ไม่ได้ + V.3 อย่างเดียว`,
+        shortTitle: `4 หน้าที่หลักของ have`,
+        focus: `4 หน้าที่หลักของ have (Perfect, กิน/ดื่ม, มี, ต้อง)`,
+        lead: `คำว่า have / has / had มีบทบาททั้งเป็นกริยาช่วยใน Perfect Tense และเป็นกริยาแท้ที่มีความหมายหลากหลายตามคำที่ตามหลัง`,
+        subtopics: [
+          {
+            code: `10.1`,
+            title: `have + V.3 (อยู่ใน Perfect Tense ทั้งหมด)`,
+            rules: [
+              { label: `หลักการใช้`, text: `ใช้สร้าง Perfect Tense โดยประธาน he / she / it ใช้ has` }
+            ],
+            vocab: [
+              { word: `have`, ipa: `/hæv/`, th: `มี / กิน / เคย (กริยาช่วย)` },
+              { word: `has`, ipa: `/hæz/`, th: `รูปเอกพจน์ของ have` },
+              { word: `had`, ipa: `/hæd/`, th: `รูปอดีตและ V.3 ของ have` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `I have finished my homework.`, th: `ฉันทำการบ้านเสร็จแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `She has already read that novel twice.`, th: `เธออ่านนิยายเล่มนั้นจบไปสองรอบแล้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `They had left the office before the storm began.`, th: `พวกเขาออกจากสำนักงานไปแล้วก่อนที่พายุจะเริ่ม` }
+            ]
+          },
+          {
+            code: `10.2`,
+            title: `have + ของกิน / มื้ออาหาร (แปลว่า กิน / ดื่ม)`,
+            rules: [
+              { label: `หลักการใช้`, text: `เมื่อตามด้วยอาหารหรือเครื่องดื่มจะแปลว่า กิน / ดื่ม และสามารถใช้รูป V.ing ได้ เช่น I am having lunch.` }
+            ],
+            vocab: [
+              { word: `having`, ipa: `/ˈhævɪŋ/`, th: `กำลังกิน / กำลังดื่ม` },
+              { word: `breakfast`, ipa: `/ˈbrekfəst/`, th: `อาหารเช้า` },
+              { word: `lunch`, ipa: `/lʌntʃ/`, th: `อาหารกลางวัน` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างวลีในหลักการใช้`, en: `I am having lunch.`, th: `ฉันกำลังกินข้าวกลางวัน` },
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `We have lunch at noon.`, th: `เรากินข้าวกลางวันตอนเที่ยง` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `He is having a cup of green tea right now.`, th: `เขากำลังดื่มชาเขียวหนึ่งแก้วอยู่ในขณะนี้` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Let's have breakfast together tomorrow morning.`, th: `พรุ่งนี้เช้ามากินข้าวเช้าด้วยกันนะ` }
+            ]
+          },
+          {
+            code: `10.3`,
+            title: `have + สิ่งของ (แปลว่า มี / เป็นเจ้าของ)`,
+            rules: [
+              { label: `หลักการใช้`, text: `ใช้แสดงความเป็นเจ้าของสิ่งของหรือคุณลักษณะ` }
+            ],
+            vocab: [
+              { word: `garage`, ipa: `/ɡəˈrɑːʒ/`, th: `โรงรถ` },
+              { word: `balcony`, ipa: `/ˈbælkəni/`, th: `ระเบียง` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `She has a car.`, th: `เธอมีรถยนต์` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `My brother has two bicycles in the garage.`, th: `พี่ชายของฉันมีจักรยานสองคันอยู่ในโรงรถ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `This apartment has a large balcony.`, th: `อพาร์ตเมนต์แห่งนี้มีระเบียงขนาดใหญ่` }
+            ]
+          },
+          {
+            code: `10.4`,
+            title: `have to + V.1 (แปลว่า ต้อง)`,
+            rules: [
+              { label: `หลักการใช้`, text: `I / You / We / They + have to | He / She / It + has to (ตามด้วย V.1 เสมอ)` }
+            ],
+            vocab: [
+              { word: `have to`, ipa: `/ˈhæv tuː/`, th: `ต้อง` },
+              { word: `uniform`, ipa: `/ˈjuːnɪfɔːrm/`, th: `ชุดเครื่องแบบ` },
+              { word: `strictly`, ipa: `/ˈstrɪktli/`, th: `อย่างเคร่งครัด` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `You have to wear a uniform.`, th: `คุณต้องใส่ชุดเครื่องแบบ` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `She has to wake up at 6 a.m. for her flight.`, th: `เธอต้องตื่นนอนตอน 6 โมงเช้าเพื่อไปขึ้นเครื่องบิน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We have to follow the safety rules strictly.`, th: `พวกเราต้องปฏิบัติตามกฎความปลอดภัยอย่างเคร่งครัด` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 11,
+        num: `11`,
+        title: `คำเชื่อมคู่ มาด้วยกันเสมอ (Correlative Conjunctions)`,
+        shortTitle: `คำเชื่อมคู่ (Correlative Conjunctions)`,
+        focus: `การจับคู่และผันกริยาใน both...and, either...or, neither...nor, not only...but also`,
+        lead: `คำเชื่อมคู่จะปรากฏเป็นคู่ตายตัวเสมอในข้อสอบ และมีกฎการผันกริยาเมื่อทำหน้าที่เชื่อมประธานที่ผู้เรียนต้องจำให้แม่นยำ`,
+        subtopics: [
+          {
+            code: `11.1`,
+            title: `both ... and (ทั้ง...และ...)`,
+            rules: [
+              { label: `การจับคู่`, text: `เจอ both กา and` },
+              { label: `การผันกริยา`, text: `Both ... and เป็นประธาน + V. พหูพจน์ เสมอ` }
+            ],
+            vocab: [
+              { word: `both`, ipa: `/boʊθ/`, th: `ทั้งสอง` },
+              { word: `and`, ipa: `/ænd/`, th: `และ` },
+              { word: `fluently`, ipa: `/ˈfluːəntli/`, th: `อย่างคล่องแคล่ว` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `Both Tom and Ben are here.`, th: `ทั้งทอมและเบนอยู่ที่นี่` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Both Anna and Lisa speak Japanese fluently.`, th: `ทั้งแอนนาและลิซ่าพูดภาษาญี่ปุ่นได้อย่างคล่องแคล่ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Both the teacher and the students were excited about the trip.`, th: `ทั้งคุณครูและนักเรียนต่างตื่นเต้นกับการเดินทางครั้งนี้` }
+            ]
+          },
+          {
+            code: `11.2`,
+            title: `either ... or (ไม่...ก็...)`,
+            rules: [
+              { label: `การจับคู่`, text: `เจอ either กา or` },
+              { label: `การผันกริยา`, text: `Either ... or เป็นประธาน + V. ผันตามประธานตัวหลัง or` }
+            ],
+            vocab: [
+              { word: `either`, ipa: `/ˈiːðər/`, th: `อย่างใดอย่างหนึ่ง` },
+              { word: `or`, ipa: `/ɔːr/`, th: `หรือ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `Either you or he is wrong.`, th: `ไม่คุณก็เขาที่ผิด` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Either my sister or my parents are coming to pick me up.`, th: `ไม่พี่สาวของฉันก็พ่อแม่ของฉันกำลังมารับฉัน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Either the manager or the assistant has the key.`, th: `ไม่ผู้จัดการก็ผู้ช่วยที่ถือกุญแจอยู่` }
+            ]
+          },
+          {
+            code: `11.3`,
+            title: `neither ... nor (ไม่ทั้ง...และไม่...)`,
+            rules: [
+              { label: `การจับคู่`, text: `เจอ neither กา nor` },
+              { label: `การผันกริยา`, text: `Neither ... nor เป็นประธาน + V. ผันตามประธานตัวหลัง nor` }
+            ],
+            caution: `ข้อควรจำ: ห้ามใส่ not ซ้ำเพราะ neither มีความหมายปฏิเสธอยู่แล้ว`,
+            vocab: [
+              { word: `neither`, ipa: `/ˈniːðər/`, th: `ไม่ทั้งสองอย่าง` },
+              { word: `nor`, ipa: `/nɔːr/`, th: `และไม่` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `Neither Mr. Smith nor Mrs. Jones came.`, th: `ทั้งคุณสมิธและคุณโจนส์ไม่ได้มา` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Neither the students nor the teacher knows the answer.`, th: `ทั้งนักเรียนและคุณครูต่างก็ไม่รู้คำตอบ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Neither John nor his friends were at the party.`, th: `ทั้งจอห์นและเพื่อน ๆ ของเขาไม่ได้อยู่ที่งานปาร์ตี้` }
+            ]
+          },
+          {
+            code: `11.4`,
+            title: `not only ... but also (ไม่เพียงแต่...แต่ยัง...)`,
+            rules: [
+              { label: `การจับคู่`, text: `เจอ not only กา but also` },
+              { label: `การผันกริยา`, text: `Not only ... but also เป็นประธาน + V. ผันตามตัวหลัง but also` }
+            ],
+            vocab: [
+              { word: `not only`, ipa: `/nɑːt ˈoʊnli/`, th: `ไม่เพียงแต่` },
+              { word: `but also`, ipa: `/bʌt ˈɔːlsoʊ/`, th: `แต่ยัง` },
+              { word: `victory`, ipa: `/ˈvɪktəri/`, th: `ชัยชนะ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `He is not only smart but also kind.`, th: `เขาไม่เพียงฉลาดแต่ยังใจดีด้วย` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Not only the players but also the coach is proud of the victory.`, th: `ไม่เพียงแต่นักกีฬาเท่านั้น แต่โค้ชก็ภูมิใจกับชัยชนะด้วย` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `She is not only a talented singer but also a great dancer.`, th: `เธอไม่เพียงเป็นนักร้องที่มีพรสวรรค์ แต่ยังเป็นนักเต้นที่ยอดเยี่ยมด้วย` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 12,
+        num: `12`,
+        title: `คำเชื่อมความขัดแย้ง (Despite / In spite of vs. Although / Even though)`,
+        shortTitle: `Despite / In spite of vs. Although / Even though`,
+        focus: `คำเชื่อมแสดงความขัดแย้งที่ตามด้วยนาม vs. ประโยค`,
+        lead: `คำเชื่อมกลุ่มนี้แปลว่า "แม้ว่า / ทั้ง ๆ ที่" เหมือนกัน แต่แบ่งออกเป็น 2 กลุ่มตามโครงสร้างของคำที่ตามหลัง`,
+        subtopics: [
+          {
+            code: `12.1`,
+            title: `Despite และ In spite of (+ คำนาม / V.ing)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `Despite / In spite of + คำนาม (Noun) / V.ing` }
+            ],
+            caution: `ข้อควรระวังในการสอบ: despite ห้ามมี of ตามหลัง ส่วน in spite ต้องมี of เสมอ (ทั้ง 2 ตัวใช้แทนกันได้)`,
+            vocab: [
+              { word: `despite`, ipa: `/dɪˈspaɪt/`, th: `แม้ว่า (+ นาม/V.ing)` },
+              { word: `in spite of`, ipa: `/ɪn spaɪt ʌv/`, th: `แม้ว่า (+ นาม/V.ing)` },
+              { word: `delay`, ipa: `/dɪˈleɪ/`, th: `ความล่าช้า` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `Despite the delay, the project was on time.`, th: `แม้จะล่าช้า โครงการก็เสร็จตรงเวลา` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `In spite of the heavy rain, they continued playing football.`, th: `แม้ว่าฝนจะตกหนัก พวกเขาก็ยังคงเล่นฟุตบอลต่อไป` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Despite feeling tired, he finished all his work.`, th: `แม้จะรู้สึกเหนื่อย เขาก็ทำงานทั้งหมดจนเสร็จ` }
+            ]
+          },
+          {
+            code: `12.2`,
+            title: `Although และ Even though (+ ประโยค S. + V.)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `Although / Even though + S. + V. (ประโยคสมบูรณ์)` },
+              { label: `รูปเชื่อมพิเศษ`, text: `หากต้องการใช้ Despite กับประโยค (S. + V.) ต้องใช้รูปเต็มว่า Despite the fact that + S. + V.` }
+            ],
+            vocab: [
+              { word: `although`, ipa: `/ɔːlˈðoʊ/`, th: `แม้ว่า (+ ประโยค)` },
+              { word: `even though`, ipa: `/ˈiːvən ðoʊ/`, th: `ถึงแม้ว่า (+ ประโยค)` },
+              { word: `confident`, ipa: `/ˈkɑːnfɪdənt/`, th: `มั่นใจ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `Although it rained, we went out.`, th: `แม้ฝนจะตก เราก็ออกไปข้างนอก` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Even though she studied all night, she still felt confident.`, th: `แม้ว่าเธอจะอ่านหนังสือทั้งคืน เธอก็ยังคงรู้สึกมั่นใจ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Despite the fact that the test was difficult, many students passed.`, th: `แม้ว่าข้อสอบจะยาก แต่นักเรียนหลายคนก็สอบผ่าน` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 13,
+        num: `13`,
+        title: `บอกเล่าใช้ some ปฏิเสธ / คำถามใช้ any`,
+        shortTitle: `การใช้ some และ any`,
+        focus: `หลักการใช้ในประโยคบอกเล่า ปฏิเสธ คำถาม และคำขอร้อง/เสนอ`,
+        lead: `ทั้ง some และ any ใช้ได้กับคำนามนับได้พหูพจน์และคำนามนับไม่ได้เหมือนกัน แต่แตกต่างกันที่ชนิดของประโยคและเจตนาของผู้พูด`,
+        subtopics: [
+          {
+            code: `13.1`,
+            title: `การใช้ some (บาง... / ...บ้าง)`,
+            rules: [
+              { label: `คำนามที่ตามหลัง`, text: `some + N. พหูพจน์ / N. นับไม่ได้` },
+              { label: `ชนิดประโยค`, text: `ใช้ในประโยคบอกเล่าเป็นหลัก` },
+              { label: `ข้อยกเว้นในประโยคคำถาม`, text: `ใช้ some เป็นคำถามได้เฉพาะกรณี ขอร้อง หรือ เสนอ (แปลว่า ...หน่อยไหม)` }
+            ],
+            vocab: [
+              { word: `some`, ipa: `/sʌm/`, th: `บาง... / ...บ้าง` },
+              { word: `refrigerator`, ipa: `/rɪˈfrɪdʒəreɪtər/`, th: `ตู้เย็น` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `I have some friends in Bangkok.`, th: `ฉันมีเพื่อนอยู่กรุงเทพฯ บ้าง` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `There is some milk left in the refrigerator.`, th: `มีนมเหลืออยู่บ้างในตู้เย็น` },
+              { tag: `ตัวอย่างเพิ่มเติม 2 (ประโยคเสนอ)`, en: `Would you like some tea?`, th: `คุณรับชาหน่อยไหมครับ/คะ?` }
+            ]
+          },
+          {
+            code: `13.2`,
+            title: `การใช้ any (...ใด ๆ / ไม่...เลย / ...บ้างไหม)`,
+            rules: [
+              { label: `คำนามที่ตามหลัง`, text: `any + N. พหูพจน์ / N. นับไม่ได้` },
+              { label: `ชนิดประโยค`, text: `ใช้ในประโยคปฏิเสธ (แปลว่า ไม่...เลย) และประโยคคำถามทั่วไป (แปลว่า ...บ้างไหม)` }
+            ],
+            vocab: [
+              { word: `any`, ipa: `/ˈeni/`, th: `...ใด ๆ / บ้างไหม` },
+              { word: `questions`, ipa: `/ˈkwestʃənz/`, th: `คำถาม` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `I don't have any money.`, th: `ฉันไม่มีเงินเลย` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Do you have any questions about the lesson?`, th: `คุณมีคำถามเกี่ยวกับบทเรียนบ้างไหม?` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `She didn't buy any apples at the market.`, th: `เธอไม่ได้ซื้อแอปเปิลเลยที่ตลาด` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 14,
+        num: `14`,
+        title: `คำบอกปริมาณ (many / few / much / little / a lot of)`,
+        shortTitle: `คำบอกปริมาณ (Quantifiers)`,
+        focus: `การเลือกใช้กับคำนามนับได้พหูพจน์และนามนับไม่ได้`,
+        lead: `หัวใจของการเลือกคำบอกปริมาณคือการแยกให้ออกว่าคำนามที่ตามหลังเป็น "คำนามนับได้พหูพจน์" หรือ "คำนามนับไม่ได้"`,
+        subtopics: [
+          {
+            code: `14.1`,
+            title: `many / few (ใช้กับคำนามนับได้พหูพจน์)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `many / (a) few + N. นับได้พหูพจน์` },
+              { label: `ความแตกต่างของ a few vs. few`, text: `a few = มีบ้าง (พอมีอยู่บ้าง) | few = แทบไม่มี (ความหมายเชิงลบ)` }
+            ],
+            vocab: [
+              { word: `many`, ipa: `/ˈmeni/`, th: `มาก (+ นามนับได้พหูพจน์)` },
+              { word: `few`, ipa: `/fjuː/`, th: `แทบไม่มี (เชิงลบ)` },
+              { word: `a few`, ipa: `/ə fjuː/`, th: `มีบ้าง / เล็กน้อย` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `There are many students here.`, th: `ที่นี่มีนักเรียนหลายคน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `I have a few good friends in this town.`, th: `ฉันมีเพื่อนที่ดีอยู่บ้างในเมืองนี้` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Few people attended the meeting because of the storm.`, th: `แทบไม่มีคนเข้าร่วมประชุมเลยเพราะพายุ` }
+            ]
+          },
+          {
+            code: `14.2`,
+            title: `much / little (ใช้กับคำนามนับไม่ได้)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `much / (a) little + N. นับไม่ได้` },
+              { label: `การถามปริมาณ/ราคา`, text: `How much + N. นับไม่ได้ = ...เท่าไร หรือ ราคาเท่าไร` },
+              { label: `ความแตกต่างของ a little vs. little`, text: `a little = มีบ้าง | little = แทบไม่มี` }
+            ],
+            vocab: [
+              { word: `much`, ipa: `/mʌtʃ/`, th: `มาก (+ นามนับไม่ได้)` },
+              { word: `little`, ipa: `/ˈlɪtəl/`, th: `แทบไม่มี (นามนับไม่ได้)` },
+              { word: `a little`, ipa: `/ə ˈlɪtəl/`, th: `มีบ้างเล็กน้อย` },
+              { word: `how much`, ipa: `/haʊ mʌtʃ/`, th: `เท่าไร / ราคาเท่าไร` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `I don't have much time.`, th: `ฉันมีเวลาไม่มาก` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Please add a little sugar to my coffee.`, th: `กรุณาเติมน้ำตาลลงในกาแฟของฉันเล็กน้อย` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `There is little water left in the bottle.`, th: `แทบไม่มีน้ำเหลืออยู่ในขวดเลย` }
+            ]
+          },
+          {
+            code: `14.3`,
+            title: `a lot of / lots of (ใช้ได้ทั้งนามนับได้พหูพจน์และนับไม่ได้)`,
+            rules: [
+              { label: `โครงสร้าง`, text: `a lot of / lots of + N. นับได้พหูพจน์ และ N. นับไม่ได้` },
+              { label: `การใช้งาน`, text: `ใช้บ่อยในประโยคบอกเล่า โดย a lot of และ lots of สามารถใช้แทนกันได้` }
+            ],
+            vocab: [
+              { word: `a lot of`, ipa: `/ə lɑːt ʌv/`, th: `จำนวนมาก (ใช้ได้ทั้งคู่)` },
+              { word: `lots of`, ipa: `/lɑːts ʌv/`, th: `จำนวนมาก (แทน a lot of ได้)` },
+              { word: `vocabulary`, ipa: `/voʊˈkæbjəleri/`, th: `คำศัพท์` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `She has a lot of money.`, th: `เธอมีเงินเยอะมาก` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `There are lots of books on the shelf.`, th: `มีหนังสือจำนวนมากอยู่บนชั้นวาง` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We learned a lot of new vocabulary today.`, th: `วันนี้พวกเราได้เรียนรู้คำศัพท์ใหม่ ๆ เยอะมาก` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 15,
+        num: `15`,
+        title: `กลุ่ม other ต้องดูนามข้างหลัง!`,
+        shortTitle: `กลุ่ม other และ another`,
+        focus: `ความแตกต่างของ other, others และ another`,
+        lead: `คำในกลุ่ม other มักทำให้ผู้เรียนสับสนเรื่องการเติม s และชนิดของคำนามที่ตามหลัง ให้ยึดหลักการดูว่ามีคำนามตามหลังหรือไม่ และเป็นเอกพจน์หรือพหูพจน์`,
+        subtopics: [
+          {
+            code: `15.1`,
+            title: `Other และ Others`,
+            rules: [
+              { label: `Other`, text: `หลัง other + N. พหูพจน์ / นามเอกพจน์นับไม่ได้` },
+              { label: `Others`, text: `เป็นคำสรรพนาม (Pronoun) ใช้ยืนเดี่ยว ๆ ไม่ต้อง + คำนามตามหลัง` }
+            ],
+            vocab: [
+              { word: `other`, ipa: `/ˈʌðər/`, th: `อื่น ๆ (+ คำนาม)` },
+              { word: `others`, ipa: `/ˈʌðərz/`, th: `คน/สิ่งอื่น ๆ (ยืนเดี่ยว)` },
+              { word: `diamonds`, ipa: `/ˈdaɪəməndz/`, th: `เพชร` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `The diamonds of other countries are always the most beautiful.`, th: `เพชรของประเทศอื่นสวยที่สุดเสมอ` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Some students prefer math, while other students prefer art.`, th: `นักเรียนบางคนชอบคณิตศาสตร์ ในขณะที่นักเรียนคนอื่น ๆ ชอบศิลปะ` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Some people like tea, and others prefer coffee.`, th: `บางคนชอบชา และคนอื่น ๆ ชอบกาแฟ (others ยืนเดี่ยว)` }
+            ]
+          },
+          {
+            code: `15.2`,
+            title: `Another (+ นามเอกพจน์นับได้ หรือยืนเดี่ยว)`,
+            rules: [
+              { label: `Another + N.`, text: `หลัง another + N. เอกพจน์นับได้ (มีความหมายว่า อีก 1 สิ่ง/คน)` },
+              { label: `Another (Pronoun)`, text: `สามารถใช้ another เป็น pronoun ยืนเดี่ยว ๆ ได้` }
+            ],
+            vocab: [
+              { word: `another`, ipa: `/əˈnʌðər/`, th: `อีกหนึ่ง (+ เอกพจน์ / ยืนเดี่ยว)` },
+              { word: `slice`, ipa: `/slaɪs/`, th: `ชิ้น / แผ่น` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `She decided to order another cup of coffee.`, th: `เธอตัดสินใจสั่งกาแฟอีกแก้ว` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `Would you like another slice of cake?`, th: `คุณต้องการเค้กอีกสักชิ้นไหม?` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `This pen is broken; please give me another.`, th: `ปากกาด้ามนี้เสียแล้ว กรุณาหยิบอีกด้ามให้ฉันหน่อย` }
+            ]
+          }
+        ]
+      },
+      {
+        id: 16,
+        num: `16`,
+        title: `who, whom, whose ต่างที่ตัวตามหลัง!`,
+        shortTitle: `who, whom, whose`,
+        focus: `การเลือกใช้ Relative Pronouns ตามหน้าที่ในประโยค`,
+        lead: `คำสรรพนามเชื่อมความ (Relative Pronouns) ทั้ง 3 คำนี้ใช้ขยายคำนามข้างหน้า แต่มีวิธีเลือกใช้อย่างรวดเร็วโดยดูที่คำด้านหน้าและคำที่ตามหลังทันที`,
+        subtopics: [
+          {
+            code: `16.1`,
+            title: `who = ผู้ซึ่ง (ทำหน้าที่ประธาน)`,
+            rules: [
+              { label: `หน้า who`, text: `ต้องเป็น คน` },
+              { label: `หลัง who`, text: `ตามด้วย V. (กริยา)` }
+            ],
+            vocab: [
+              { word: `who`, ipa: `/huː/`, th: `ผู้ซึ่ง (ประธาน + V.)` },
+              { word: `competition`, ipa: `/ˌkɑːmpəˈtɪʃən/`, th: `การแข่งขัน` },
+              { word: `cousin`, ipa: `/ˈkʌzən/`, th: `ลูกพี่ลูกน้อง` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `The man who lives next door is a doctor.`, th: `ผู้ชายที่อยู่ข้างบ้านเป็นหมอ` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The girl who won the competition is my cousin.`, th: `เด็กผู้หญิงที่ชนะการแข่งขันเป็นลูกพี่ลูกน้องของฉัน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `Anyone who arrives late will miss the introduction.`, th: `ใครก็ตามที่มาสายจะพลาดช่วงแนะนำบทเรียน` }
+            ]
+          },
+          {
+            code: `16.2`,
+            title: `whom = ผู้ซึ่ง (ทำหน้าที่กรรม)`,
+            rules: [
+              { label: `หน้า whom`, text: `ต้องเป็น คน` },
+              { label: `หลัง whom`, text: `ตามด้วย S. + V. (ประธาน + กริยา)` }
+            ],
+            vocab: [
+              { word: `whom`, ipa: `/huːm/`, th: `ผู้ซึ่ง (กรรม + S. + V.)` },
+              { word: `praised`, ipa: `/preɪzd/`, th: `ชมเชย` },
+              { word: `invited`, ipa: `/ɪnˈvaɪtɪd/`, th: `เชิญ` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `The woman whom I met yesterday is my teacher.`, th: `ผู้หญิงที่ฉันพบเมื่อวานเป็นครูของฉัน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `The student whom the teacher praised was very happy.`, th: `นักเรียนที่คุณครูชมเชยรู้สึกดีใจมาก` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `He is the friend whom we invited to the wedding.`, th: `เขาคือเพื่อนที่พวกเราเชิญไปงานแต่งงาน` }
+            ]
+          },
+          {
+            code: `16.3`,
+            title: `whose = ซึ่ง...ของเขา (แสดงความเป็นเจ้าของ)`,
+            rules: [
+              { label: `หน้า whose`, text: `เป็นได้ทั้ง คน หรือ สิ่งของ` },
+              { label: `หลัง whose`, text: `ตามด้วย N. (คำนามที่ถูกเป็นเจ้าของ)` }
+            ],
+            vocab: [
+              { word: `whose`, ipa: `/huːz/`, th: `ซึ่ง...ของเขา (+ N.)` },
+              { word: `pilot`, ipa: `/ˈpaɪlət/`, th: `นักบิน` },
+              { word: `bicycle`, ipa: `/ˈbaɪsɪkəl/`, th: `จักรยาน` }
+            ],
+            examples: [
+              { tag: `ตัวอย่างจากบทเรียน`, core: true, en: `I know a girl whose father is a pilot.`, th: `ฉันรู้จักเด็กผู้หญิงที่พ่อเป็นนักบิน` },
+              { tag: `ตัวอย่างเพิ่มเติม 1`, en: `That is the boy whose bicycle was stolen yesterday.`, th: `นั่นคือเด็กผู้ชายที่จักรยานของเขาถูกขโมยเมื่อวาน` },
+              { tag: `ตัวอย่างเพิ่มเติม 2`, en: `We visited a house whose roof was painted bright blue.`, th: `พวกเราไปเยี่ยมชมบ้านหลังหนึ่งที่หลังคาของมันทาสีฟ้าสดใส` }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* 16-Question Quick Exam Drill (Grounded 1:1 in Chapters 1-16) */
+    const QUIZ_DATA = [
+      { id: 1, lesson: 1, prompt: `They ___ in Chiang Mai since 2019.`, options: [`live`, `have lived`, `were living`], answer: 1, fullSentence: `They have lived in Chiang Mai since 2019.`, note: `เจอ since ใช้ Present Perfect (have / has + V.3)` },
+      { id: 2, lesson: 2, prompt: `The number of students ___ increasing.`, options: [`is`, `are`, `were`], answer: 0, fullSentence: `The number of students is increasing.`, note: `The number of + N. พหูพจน์ + V. เอกพจน์` },
+      { id: 3, lesson: 3, prompt: `If I ___ you, I would go.`, options: [`am`, `was`, `were`], answer: 2, fullSentence: `If I were you, I would go.`, note: `If-Clause Type 2 ใช้ were กับทุกประธานในประโยคสมมติ` },
+      { id: 4, lesson: 4, prompt: `I look forward to ___ you.`, options: [`meet`, `meeting`, `met`], answer: 1, fullSentence: `I look forward to meeting you.`, note: `look forward to เป็นวลีลงท้ายด้วย to ที่ต้องตามด้วย V.ing` },
+      { id: 5, lesson: 5, prompt: `I am used to ___ up early.`, options: [`get`, `getting`, `got`], answer: 1, fullSentence: `I am used to getting up early.`, note: `มี be หน้า used to (be used to) ต้องตามด้วย V.ing แปลว่า เคยชิน` },
+      { id: 6, lesson: 6, prompt: `The car ___ yesterday.`, options: [`repaired`, `was repaired`, `was repairing`], answer: 1, fullSentence: `The car was repaired yesterday.`, note: `ประธาน (รถ) ถูกกระทำในอดีต ใช้ be + V.3 (Passive Voice)` },
+      { id: 7, lesson: 7, prompt: `This is the best movie I ___ ever seen.`, options: [`have`, `had`, `did`], answer: 0, fullSentence: `This is the best movie I have ever seen.`, note: `โครงสร้างขั้นสุด: S. + have/has + ever + V.3` },
+      { id: 8, lesson: 8, prompt: `The flight was delayed ___ the heavy fog.`, options: [`because`, `since`, `due to`], answer: 2, fullSentence: `The flight was delayed due to the heavy fog.`, note: `the heavy fog เป็นคำนาม จึงใช้ due to / because of` },
+      { id: 9, lesson: 9, prompt: `Please submit your assignment ___ Friday.`, options: [`at`, `in`, `by`], answer: 2, fullSentence: `Please submit your assignment by Friday.`, note: `by + วัน ใช้บอกกำหนดเส้นตาย (ภายใน / ไม่เกิน)` },
+      { id: 10, lesson: 10, prompt: `She ___ wake up at 6 a.m. for her flight.`, options: [`has to`, `have to`, `having to`], answer: 0, fullSentence: `She has to wake up at 6 a.m. for her flight.`, note: `ประธาน She ใช้ has to + V.1 แปลว่า ต้อง` },
+      { id: 11, lesson: 11, prompt: `Either you or he ___ wrong.`, options: [`are`, `is`, `were`], answer: 1, fullSentence: `Either you or he is wrong.`, note: `Either ... or ผันกริยาตามประธานตัวหลัง or (he -> is)` },
+      { id: 12, lesson: 12, prompt: `___ the delay, the project was on time.`, options: [`Although`, `Despite`, `Despite of`], answer: 1, fullSentence: `Despite the delay, the project was on time.`, note: `the delay เป็นคำนาม ใช้ Despite (ห้ามมี of ตามหลัง)` },
+      { id: 13, lesson: 13, prompt: `Would you like ___ tea?`, options: [`some`, `any`, `many`], answer: 0, fullSentence: `Would you like some tea?`, note: `ประโยคขอร้องหรือเสนอใช้ some ในประโยคคำถามได้` },
+      { id: 14, lesson: 14, prompt: `There is ___ water left in the bottle.`, options: [`few`, `many`, `little`], answer: 2, fullSentence: `There is little water left in the bottle.`, note: `water เป็นคำนามนับไม่ได้ ใช้ little (แทบไม่มี)` },
+      { id: 15, lesson: 15, prompt: `Some people like tea, and ___ prefer coffee.`, options: [`other`, `others`, `another`], answer: 1, fullSentence: `Some people like tea, and others prefer coffee.`, note: `others เป็นคำสรรพนามใช้ยืนเดี่ยว ๆ ไม่ต้องมีคำนามตามหลัง` },
+      { id: 16, lesson: 16, prompt: `I know a girl ___ father is a pilot.`, options: [`who`, `whom`, `whose`], answer: 2, fullSentence: `I know a girl whose father is a pilot.`, note: `หลังช่องว่างเป็นคำนาม (father) แสดงความเป็นเจ้าของ ใช้ whose` }
+    ];
+
+    /* =========================================================================
+       2. PRIORITY MICROSOFT NATURAL EN-US VOICES & SPEECH ENGINE
+       ========================================================================= */
+    const PRIORITY_VOICES = [
+      {
+        label: `Microsoft Jenny Online (Natural) - English (United States) (en-US)`,
+        short: `Jenny (Natural en-US)`,
+        tokens: [`jenny`, `online`, `natural`]
+      },
+      {
+        label: `Microsoft Guy Online (Natural) - English (United States) (en-US)`,
+        short: `Guy (Natural en-US)`,
+        tokens: [`guy`, `online`, `natural`]
+      },
+      {
+        label: `Microsoft Aria Online (Natural) - English (United States) (en-US)`,
+        short: `Aria (Natural en-US)`,
+        tokens: [`aria`, `online`, `natural`]
+      },
+      {
+        label: `Microsoft Andrew Multilingual Online (Natural) - English (United States) (en-US)`,
+        short: `Andrew Multilingual (Natural en-US)`,
+        tokens: [`andrew`, `multilingual`, `natural`]
+      },
+      {
+        label: `Microsoft Emma Multilingual Online (Natural) - English (United States) (en-US)`,
+        short: `Emma Multilingual (Natural en-US)`,
+        tokens: [`emma`, `multilingual`, `natural`]
+      },
+      {
+        label: `Microsoft Brian Multilingual Online (Natural) - English (United States) (en-US)`,
+        short: `Brian Multilingual (Natural en-US)`,
+        tokens: [`brian`, `multilingual`, `natural`]
+      }
+    ];
+
+    /* Application State */
+    const appState = {
+      selectedVoiceURI: ``,
+      speechRate: 0.95,
+      viewMode: `all`,
+      focusedLessonId: 1,
+      activeNavId: `overview-section`,
+      searchQuery: ``,
+      completedLessons: [],
+      quizAnswers: {}
+    };
+
+    let englishVoices = [];
+    let activePlayBtn = null;
+    let activePlayContainer = null;
+    let voicesRetryTimer = null;
+
+    function getPriorityIndex(voice) {
+      const nameLower = (voice.name || ``).toLowerCase();
+      const langLower = (voice.lang || ``).toLowerCase();
+      const isEnUS = langLower === `en-us` || langLower.startsWith(`en_us`) || nameLower.includes(`united states`);
+      if (!isEnUS) return -1;
+
+      for (let i = 0; i < PRIORITY_VOICES.length; i++) {
+        const p = PRIORITY_VOICES[i];
+        const allMatch = p.tokens.every(function (tok) { return nameLower.includes(tok); });
+        if (allMatch) return i;
+      }
+      return -1;
+    }
+
+    function sortEnglishVoices(voices) {
+      return voices
+        .filter(function (v) {
+          return (v.lang || ``).toLowerCase().startsWith(`en`);
+        })
+        .sort(function (a, b) {
+          const pa = getPriorityIndex(a);
+          const pb = getPriorityIndex(b);
+          if (pa !== -1 && pb !== -1) return pa - pb;
+          if (pa !== -1) return -1;
+          if (pb !== -1) return 1;
+
+          const aName = (a.name || ``).toLowerCase();
+          const bName = (b.name || ``).toLowerCase();
+          const aLang = (a.lang || ``).toLowerCase();
+          const bLang = (b.lang || ``).toLowerCase();
+
+          const aNatUS = aLang.startsWith(`en-us`) && aName.includes(`natural`);
+          const bNatUS = bLang.startsWith(`en-us`) && bName.includes(`natural`);
+          if (aNatUS !== bNatUS) return aNatUS ? -1 : 1;
+
+          const aUS = aLang.startsWith(`en-us`);
+          const bUS = bLang.startsWith(`en-us`);
+          if (aUS !== bUS) return aUS ? -1 : 1;
+
+          const aNat = aName.includes(`natural`);
+          const bNat = bName.includes(`natural`);
+          if (aNat !== bNat) return aNat ? -1 : 1;
+
+          if (aLang !== bLang) return aLang.localeCompare(bLang);
+          return aName.localeCompare(bName);
+        });
+    }
+
+    function populateVoices() {
+      const selectEl = document.getElementById(`voice-select`);
+      const badgeEl = document.getElementById(`voice-count-badge`);
+      const chipsEl = document.getElementById(`priority-voice-chips`);
+      if (!selectEl) return;
+
+      if (!(`speechSynthesis` in window)) {
+        selectEl.innerHTML = `<option value="">เบราว์เซอร์นี้ไม่รองรับ Web Speech API</option>`;
+        if (badgeEl) badgeEl.textContent = `ไม่รองรับ Web Speech API`;
+        renderPriorityChips([]);
+        return;
+      }
+
+      const rawVoices = window.speechSynthesis.getVoices() || [];
+      englishVoices = sortEnglishVoices(rawVoices);
+
+      if (englishVoices.length === 0) {
+        selectEl.innerHTML = `<option value="">กำลังรอเบราว์เซอร์โหลดรายชื่อเสียง (voiceschanged)...</option>`;
+        if (badgeEl) badgeEl.textContent = `กำลังรอโหลดเสียงภาษาอังกฤษ...`;
+        renderPriorityChips([]);
+        return;
+      }
+
+      const recommended = [];
+      const others = [];
+      englishVoices.forEach(function (v) {
+        if (getPriorityIndex(v) !== -1) {
+          recommended.push(v);
+        } else {
+          others.push(v);
+        }
+      });
+
+      /* Keep user's saved selection if present; otherwise pick highest priority voice */
+      const hasSaved = appState.selectedVoiceURI && englishVoices.some(function (v) {
+        return v.voiceURI === appState.selectedVoiceURI;
+      });
+      if (!hasSaved) {
+        appState.selectedVoiceURI = englishVoices[0].voiceURI;
+      }
+
+      selectEl.innerHTML = ``;
+
+      if (recommended.length > 0) {
+        const grpRec = document.createElement(`optgroup`);
+        grpRec.label = `★ เสียงแนะนำ (Microsoft Online Natural en-US)`;
+        recommended.forEach(function (v) {
+          const opt = document.createElement(`option`);
+          opt.value = v.voiceURI;
+          opt.textContent = `★ ${v.name} (${v.lang})`;
+          if (v.voiceURI === appState.selectedVoiceURI) opt.selected = true;
+          grpRec.appendChild(opt);
+        });
+        selectEl.appendChild(grpRec);
+      }
+
+      if (others.length > 0) {
+        const grpOther = document.createElement(`optgroup`);
+        grpOther.label = `เสียงภาษาอังกฤษทั้งหมดในเบราว์เซอร์ (${others.length})`;
+        others.forEach(function (v) {
+          const opt = document.createElement(`option`);
+          opt.value = v.voiceURI;
+          opt.textContent = `${v.name} (${v.lang})`;
+          if (v.voiceURI === appState.selectedVoiceURI) opt.selected = true;
+          grpOther.appendChild(opt);
+        });
+        selectEl.appendChild(grpOther);
+      }
+
+      if (badgeEl) {
+        const natCount = recommended.length;
+        badgeEl.textContent = natCount > 0
+          ? `พบเสียงภาษาอังกฤษ ${englishVoices.length} เสียง (Natural en-US: ${natCount}/6)`
+          : `พบเสียงภาษาอังกฤษ ${englishVoices.length} เสียง`;
+      }
+
+      renderPriorityChips(recommended);
+    }
+
+    function renderPriorityChips(availableRecommended) {
+      const chipsEl = document.getElementById(`priority-voice-chips`);
+      if (!chipsEl) return;
+      chipsEl.innerHTML = ``;
+
+      PRIORITY_VOICES.forEach(function (pv, idx) {
+        const matchedVoice = availableRecommended.find(function (v) {
+          return getPriorityIndex(v) === idx;
+        });
+        const chip = document.createElement(`button`);
+        chip.type = `button`;
+        chip.className = `voice-chip`;
+        if (matchedVoice) {
+          chip.classList.add(`is-available`);
+          if (matchedVoice.voiceURI === appState.selectedVoiceURI) {
+            chip.classList.add(`is-selected`);
+          }
+          chip.title = `คลิกเพื่อเลือกใช้เสียง: ${matchedVoice.name}`;
+          chip.onclick = function () {
+            selectVoiceByURI(matchedVoice.voiceURI);
+          };
+        } else {
+          chip.disabled = true;
+          chip.title = `ไม่พบเสียงนี้ในเบราว์เซอร์ปัจจุบัน (แนะนำเปิดด้วย Microsoft Edge)`;
+        }
+
+        const dot = document.createElement(`span`);
+        dot.className = `status-dot`;
+        const txt = document.createElement(`span`);
+        txt.textContent = `${idx + 1}. ${pv.short}${matchedVoice ? `` : ` (ไม่พบ)`}`;
+        chip.appendChild(dot);
+        chip.appendChild(txt);
+        chipsEl.appendChild(chip);
+      });
+    }
+
+    function selectVoiceByURI(uri) {
+      appState.selectedVoiceURI = uri;
+      const selectEl = document.getElementById(`voice-select`);
+      if (selectEl) selectEl.value = uri;
+      const rec = englishVoices.filter(function (v) { return getPriorityIndex(v) !== -1; });
+      renderPriorityChips(rec);
+      const selected = englishVoices.find(function (v) { return v.voiceURI === uri; });
+      setSpeechStatus(selected ? `เลือกเสียง: ${selected.name}` : `อัปเดตเสียงอ่านแล้ว`);
+      savePersistentState();
+    }
+
+    function handleVoiceChange(uri) {
+      selectVoiceByURI(uri);
+    }
+
+    function setSpeechStatus(msg) {
+      const el = document.getElementById(`speech-status`);
+      if (el) el.textContent = msg;
+    }
+
+    function clearPlayingVisuals() {
+      if (activePlayBtn) {
+        activePlayBtn.classList.remove(`is-playing`);
+        const iconSpan = activePlayBtn.querySelector(`[data-role="play-icon"]`);
+        if (iconSpan) {
+          iconSpan.innerHTML = `<polygon points="6 4 20 12 6 20 6 4"/>`;
+        }
+        const labelSpan = activePlayBtn.querySelector(`[data-role="play-label"]`);
+        if (labelSpan) labelSpan.textContent = `ฟัง`;
+      }
+      if (activePlayContainer) {
+        activePlayContainer.classList.remove(`is-speaking`);
+      }
+      activePlayBtn = null;
+      activePlayContainer = null;
+    }
+
+    function stopSpeech() {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearPlayingVisuals();
+      setSpeechStatus(`หยุดเล่นเสียงอ่านแล้ว`);
+    }
+
+    function speakText(text, btnEl, containerEl) {
+      if (!(`speechSynthesis` in window)) {
+        setSpeechStatus(`เบราว์เซอร์นี้ไม่รองรับการสังเคราะห์เสียงพูด (Web Speech API)`);
+        return;
+      }
+
+      /* Toggle off if clicking the currently playing button */
+      if (btnEl && activePlayBtn === btnEl && window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      clearPlayingVisuals();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      const chosen = englishVoices.find(function (v) {
+        return v.voiceURI === appState.selectedVoiceURI;
+      }) || englishVoices[0] || null;
+
+      if (chosen) {
+        utter.voice = chosen;
+        utter.lang = chosen.lang || `en-US`;
+      } else {
+        utter.lang = `en-US`;
+      }
+      utter.rate = Number(appState.speechRate) || 0.95;
+
+      if (btnEl) {
+        activePlayBtn = btnEl;
+        btnEl.classList.add(`is-playing`);
+        const iconSpan = btnEl.querySelector(`[data-role="play-icon"]`);
+        if (iconSpan) {
+          iconSpan.innerHTML = `<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>`;
+        }
+        const labelSpan = btnEl.querySelector(`[data-role="play-label"]`);
+        if (labelSpan) labelSpan.textContent = `กำลังอ่าน`;
+      }
+      if (containerEl) {
+        activePlayContainer = containerEl;
+        containerEl.classList.add(`is-speaking`);
+      }
+
+      setSpeechStatus(`กำลังอ่าน (${utter.rate.toFixed(2)}x): "${text}"`);
+
+      utter.onend = function () {
+        clearPlayingVisuals();
+        setSpeechStatus(`เล่นเสียงจบแล้ว • พร้อมอ่านรายการถัดไป`);
+      };
+
+      utter.onerror = function () {
+        clearPlayingVisuals();
+        setSpeechStatus(`ไม่สามารถเล่นเสียงได้ในขณะนี้`);
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function testSelectedVoice() {
+      const btn = document.getElementById(`test-voice-btn`);
+      speakText(`Hello! Welcome to the 16-lesson English Grammar Dashboard. Let's practice together.`, btn, null);
+    }
+
+    function updateRateUI(rateNum) {
+      const clamped = Math.min(1.5, Math.max(0.5, Number(rateNum) || 0.95));
+      appState.speechRate = clamped;
+
+      const slider = document.getElementById(`rate-slider`);
+      const readout = document.getElementById(`rate-readout`);
+      if (slider && Number(slider.value) !== clamped) slider.value = String(clamped);
+      if (readout) readout.textContent = `${clamped.toFixed(2)}x`;
+
+      document.querySelectorAll(`.preset-btn`).forEach(function (b) {
+        const br = Number(b.getAttribute(`data-rate`));
+        b.classList.toggle(`is-active`, Math.abs(br - clamped) < 0.01);
+      });
+    }
+
+    function handleRateSlider(val) {
+      updateRateUI(val);
+      savePersistentState();
+    }
+
+    function setRatePreset(val) {
+      updateRateUI(val);
+      savePersistentState();
+    }
+
+    /* =========================================================================
+       3. RENDER OVERVIEW TABLE, SIDEBAR & ALL 16 LESSONS
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function createSmallPlayButton(textToSpeak, ariaLabel, containerEl) {
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `play-btn-sm`;
+      btn.setAttribute(`aria-label`, ariaLabel);
+      btn.title = `คลิกเพื่อฟังเสียง: ${textToSpeak}`;
+      btn.innerHTML = `<svg data-role="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+      btn.onclick = function () {
+        speakText(textToSpeak, btn, containerEl);
+      };
+      return btn;
+    }
+
+    function createSentencePlayButton(textToSpeak, containerEl) {
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `play-btn`;
+      btn.setAttribute(`aria-label`, `ฟังเสียงประโยค: ${textToSpeak}`);
+      btn.title = `คลิกเพื่อฟังเสียงอ่านประโยคนี้`;
+      btn.innerHTML = `<svg data-role="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span data-role="play-label">ฟัง</span>`;
+      btn.onclick = function () {
+        speakText(textToSpeak, btn, containerEl);
+      };
+      return btn;
+    }
+
+    function renderSidebarLessons() {
+      const container = document.getElementById(`sidebar-lessons-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      LESSONS_DATA.forEach(function (lesson) {
+        const isDone = appState.completedLessons.includes(lesson.id);
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `nav-btn`;
+        btn.setAttribute(`data-nav`, `lesson-${lesson.id}`);
+        btn.onclick = function () {
+          navigateToLesson(lesson.id);
+        };
+
+        const idxSpan = document.createElement(`span`);
+        idxSpan.className = `nav-index`;
+        idxSpan.textContent = lesson.num;
+
+        const textWrap = document.createElement(`span`);
+        textWrap.className = `nav-text`;
+        const titleSpan = document.createElement(`span`);
+        titleSpan.className = `nav-title`;
+        titleSpan.textContent = lesson.shortTitle;
+        const subSpan = document.createElement(`span`);
+        subSpan.className = `nav-sub`;
+        subSpan.textContent = `บทที่ ${lesson.id} • ${lesson.subtopics.length} หัวข้อย่อย`;
+        textWrap.appendChild(titleSpan);
+        textWrap.appendChild(subSpan);
+
+        btn.appendChild(idxSpan);
+        btn.appendChild(textWrap);
+
+        if (isDone) {
+          const doneIcon = document.createElement(`span`);
+          doneIcon.className = `nav-done-mark`;
+          doneIcon.setAttribute(`aria-label`, `เรียนแล้ว`);
+          doneIcon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+          btn.appendChild(doneIcon);
+        }
+
+        container.appendChild(btn);
+      });
+    }
+
+    function renderOverviewTable() {
+      const tbody = document.getElementById(`overview-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = ``;
+
+      LESSONS_DATA.forEach(function (lesson) {
+        const tr = document.createElement(`tr`);
+        const tdNum = document.createElement(`td`);
+        tdNum.innerHTML = `<span class="nav-index">${lesson.num}</span>`;
+
+        const tdTopic = document.createElement(`td`);
+        tdTopic.style.fontWeight = `600`;
+        tdTopic.textContent = lesson.shortTitle;
+
+        const tdFocus = document.createElement(`td`);
+        tdFocus.textContent = lesson.focus;
+
+        const tdAction = document.createElement(`td`);
+        const jumpBtn = document.createElement(`button`);
+        jumpBtn.type = `button`;
+        jumpBtn.className = `table-jump-btn`;
+        jumpBtn.textContent = `เปิดบทที่ ${lesson.id} →`;
+        jumpBtn.onclick = function () {
+          navigateToLesson(lesson.id);
+        };
+        tdAction.appendChild(jumpBtn);
+
+        tr.appendChild(tdNum);
+        tr.appendChild(tdTopic);
+        tr.appendChild(tdFocus);
+        tr.appendChild(tdAction);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAllLessons() {
+      const container = document.getElementById(`lessons-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      let totalSubtopics = 0;
+      let totalSentences = 0;
+
+      LESSONS_DATA.forEach(function (lesson) {
+        totalSubtopics += lesson.subtopics.length;
+        const isDone = appState.completedLessons.includes(lesson.id);
+
+        const section = document.createElement(`section`);
+        section.className = `lesson-section`;
+        section.id = `lesson-${lesson.id}`;
+        section.setAttribute(`data-lesson-id`, String(lesson.id));
+
+        /* Dossier Header Bar */
+        const dossierBar = document.createElement(`div`);
+        dossierBar.className = `dossier-bar`;
+        dossierBar.innerHTML = `
+          <div class="dossier-bar-left">
+            <span class="dossier-pill is-thai">บทที่ ${lesson.num}</span>
+            <span class="dossier-meta">${escapeHtml(lesson.focus)}</span>
+          </div>
+          <span class="dossier-meta">${lesson.subtopics.length} หัวข้อย่อย</span>
+        `;
+        section.appendChild(dossierBar);
+
+        /* Lesson Title + Done Toggle */
+        const headerTop = document.createElement(`div`);
+        headerTop.className = `lesson-header-top`;
+
+        const h2 = document.createElement(`h2`);
+        h2.className = `section-heading`;
+        h2.textContent = `บทที่ ${lesson.id}: ${lesson.title}`;
+
+        const doneBtn = document.createElement(`button`);
+        doneBtn.type = `button`;
+        doneBtn.className = `mastered-toggle-btn${isDone ? ` is-done` : ``}`;
+        doneBtn.setAttribute(`data-done-lesson`, String(lesson.id));
+        doneBtn.innerHTML = isDone
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>สอนแล้ว / เข้าใจแล้ว</span>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>ทำเครื่องหมายว่าเรียนแล้ว</span>`;
+        doneBtn.onclick = function () {
+          toggleLessonComplete(lesson.id);
+        };
+
+        headerTop.appendChild(h2);
+        headerTop.appendChild(doneBtn);
+        section.appendChild(headerTop);
+
+        /* Lead Summary */
+        const leadP = document.createElement(`p`);
+        leadP.className = `lesson-lead`;
+        leadP.textContent = lesson.lead;
+        section.appendChild(leadP);
+
+        /* Subtopics */
+        const subList = document.createElement(`div`);
+        subList.className = `subtopics-list`;
+
+        lesson.subtopics.forEach(function (sub) {
+          const subBlock = document.createElement(`article`);
+          subBlock.className = `subtopic-block`;
+
+          const h3 = document.createElement(`h3`);
+          h3.className = `subtopic-title`;
+          h3.innerHTML = `<span class="nav-index">${escapeHtml(sub.code)}</span><span>${escapeHtml(sub.title)}</span>`;
+          subBlock.appendChild(h3);
+
+          /* Rules Grid */
+          if (sub.rules && sub.rules.length > 0) {
+            const rulesGrid = document.createElement(`div`);
+            rulesGrid.className = `rules-grid`;
+            sub.rules.forEach(function (r) {
+              const rBox = document.createElement(`div`);
+              rBox.className = `rule-box`;
+              rBox.innerHTML = `<span class="rule-label">${escapeHtml(r.label)}</span><div class="rule-text">${escapeHtml(r.text)}</div>`;
+              rulesGrid.appendChild(rBox);
+            });
+            subBlock.appendChild(rulesGrid);
+          }
+
+          /* Caution Note */
+          if (sub.caution) {
+            const warn = document.createElement(`div`);
+            warn.className = `warning-callout`;
+            warn.textContent = sub.caution;
+            subBlock.appendChild(warn);
+          }
+
+          /* Single Words / Keywords with IPA + Play Icon */
+          if (sub.vocab && sub.vocab.length > 0) {
+            const vocabSec = document.createElement(`div`);
+            vocabSec.className = `vocab-section`;
+
+            const vHead = document.createElement(`div`);
+            vHead.className = `vocab-heading`;
+            vHead.textContent = `คำศัพท์สำคัญ & คำบอกเวลา (พร้อมคำอ่านสัทอักษร IPA และเสียงอ่าน):`;
+            vocabSec.appendChild(vHead);
+
+            const vGrid = document.createElement(`div`);
+            vGrid.className = `vocab-grid`;
+
+            sub.vocab.forEach(function (v) {
+              const chip = document.createElement(`div`);
+              chip.className = `vocab-chip`;
+
+              const info = document.createElement(`div`);
+              info.className = `vocab-info`;
+
+              const wordRow = document.createElement(`div`);
+              wordRow.className = `vocab-word-row`;
+
+              const wordSpan = document.createElement(`span`);
+              wordSpan.className = `vocab-word`;
+              wordSpan.textContent = v.word;
+
+              const ipaSpan = document.createElement(`span`);
+              ipaSpan.className = `vocab-ipa`;
+              ipaSpan.textContent = v.ipa;
+
+              wordRow.appendChild(wordSpan);
+              wordRow.appendChild(ipaSpan);
+
+              const meanSpan = document.createElement(`span`);
+              meanSpan.className = `vocab-meaning`;
+              meanSpan.textContent = v.th;
+
+              info.appendChild(wordRow);
+              info.appendChild(meanSpan);
+
+              const playWordBtn = createSmallPlayButton(v.word, `ฟังเสียงคำศัพท์ ${v.word}`, chip);
+
+              chip.appendChild(info);
+              chip.appendChild(playWordBtn);
+              vGrid.appendChild(chip);
+            });
+
+            vocabSec.appendChild(vGrid);
+            subBlock.appendChild(vocabSec);
+          }
+
+          /* Standard Table (e.g., 6.2 V. to be conjugation) */
+          if (sub.table) {
+            const tWrap = document.createElement(`div`);
+            tWrap.className = `table-scroll`;
+            const tbl = document.createElement(`table`);
+            tbl.className = `data-table`;
+            const thead = document.createElement(`thead`);
+            const headTr = document.createElement(`tr`);
+            sub.table.headers.forEach(function (h) {
+              const th = document.createElement(`th`);
+              th.textContent = h;
+              headTr.appendChild(th);
+            });
+            thead.appendChild(headTr);
+            tbl.appendChild(thead);
+
+            const tbody = document.createElement(`tbody`);
+            sub.table.rows.forEach(function (row) {
+              const tr = document.createElement(`tr`);
+              row.forEach(function (cell, cellIdx) {
+                const td = document.createElement(`td`);
+                if (cellIdx > 0) {
+                  const pill = document.createElement(`span`);
+                  pill.className = `inline-phrase-pill`;
+                  const txt = document.createElement(`span`);
+                  txt.style.fontWeight = `700`;
+                  txt.textContent = cell;
+                  pill.appendChild(txt);
+                  pill.appendChild(createSmallPlayButton(cell, `ฟังเสียง ${cell}`, pill));
+                  td.appendChild(pill);
+                } else {
+                  td.style.fontWeight = `600`;
+                  td.textContent = cell;
+                }
+                tr.appendChild(td);
+              });
+              tbody.appendChild(tr);
+            });
+            tbl.appendChild(tbody);
+            tWrap.appendChild(tbl);
+            subBlock.appendChild(tWrap);
+          }
+
+          /* Prepositions Table (Chapter 9) */
+          if (sub.prepTable) {
+            const tWrap = document.createElement(`div`);
+            tWrap.className = `table-scroll`;
+            const tbl = document.createElement(`table`);
+            tbl.className = `data-table`;
+            tbl.innerHTML = `
+              <thead>
+                <tr>
+                  <th>คำบุพบท</th>
+                  <th>หลักการจำ</th>
+                  <th>การใช้งานและตัวอย่างในบทเรียน (คลิกฟังเสียงได้)</th>
+                </tr>
+              </thead>
+            `;
+            const tbody = document.createElement(`tbody`);
+            sub.prepTable.forEach(function (row) {
+              const tr = document.createElement(`tr`);
+              const tdPrep = document.createElement(`td`);
+              tdPrep.innerHTML = `<span class="nav-index" style="font-size:0.9rem;">${escapeHtml(row.prep)}</span>`;
+
+              const tdRule = document.createElement(`td`);
+              tdRule.style.fontWeight = `600`;
+              tdRule.textContent = row.rule;
+
+              const tdItems = document.createElement(`td`);
+              const listDiv = document.createElement(`div`);
+              listDiv.className = `inline-audio-list`;
+
+              row.items.forEach(function (item) {
+                const pill = document.createElement(`span`);
+                pill.className = `inline-phrase-pill`;
+                const lbl = document.createElement(`span`);
+                lbl.style.color = `var(--on-surface-variant)`;
+                lbl.textContent = item.label;
+                const phr = document.createElement(`strong`);
+                phr.textContent = item.phrase;
+                pill.appendChild(lbl);
+                pill.appendChild(phr);
+                pill.appendChild(createSmallPlayButton(item.phrase, `ฟังเสียง ${item.phrase}`, pill));
+                listDiv.appendChild(pill);
+              });
+
+              tdItems.appendChild(listDiv);
+              tr.appendChild(tdPrep);
+              tr.appendChild(tdRule);
+              tr.appendChild(tdItems);
+              tbody.appendChild(tr);
+            });
+            tbl.appendChild(tbody);
+            tWrap.appendChild(tbl);
+            subBlock.appendChild(tWrap);
+          }
+
+          /* Example Sentences List with Play Icon at the End */
+          if (sub.examples && sub.examples.length > 0) {
+            const exList = document.createElement(`div`);
+            exList.className = `examples-list`;
+
+            sub.examples.forEach(function (ex) {
+              totalSentences += 1;
+              const item = document.createElement(`div`);
+              item.className = `example-item`;
+
+              const content = document.createElement(`div`);
+              content.className = `example-content`;
+
+              const tag = document.createElement(`span`);
+              tag.className = `example-tag${ex.core ? ` is-core` : ``}`;
+              tag.textContent = ex.tag;
+
+              const enDiv = document.createElement(`div`);
+              enDiv.className = `example-en`;
+              enDiv.textContent = ex.en;
+
+              const thDiv = document.createElement(`div`);
+              thDiv.className = `example-th`;
+              thDiv.textContent = ex.th;
+
+              content.appendChild(tag);
+              content.appendChild(enDiv);
+              content.appendChild(thDiv);
+
+              const playBtn = createSentencePlayButton(ex.en, item);
+
+              item.appendChild(content);
+              item.appendChild(playBtn);
+              exList.appendChild(item);
+            });
+
+            subBlock.appendChild(exList);
+          }
+
+          subList.appendChild(subBlock);
+        });
+
+        section.appendChild(subList);
+        container.appendChild(section);
+      });
+
+      const kpiSub = document.getElementById(`kpi-subtopics`);
+      const kpiSen = document.getElementById(`kpi-sentences`);
+      if (kpiSub) kpiSub.textContent = `${totalSubtopics} หัวข้อ`;
+      if (kpiSen) kpiSen.textContent = `${totalSentences} ประโยค`;
+    }
+
+    /* =========================================================================
+       4. INTERACTIVE 16-QUESTION QUIZ
+       ========================================================================= */
+    function renderQuiz() {
+      const grid = document.getElementById(`quiz-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      QUIZ_DATA.forEach(function (q) {
+        const card = document.createElement(`div`);
+        card.className = `quiz-card`;
+
+        const head = document.createElement(`div`);
+        head.className = `quiz-q-head`;
+        head.innerHTML = `<span class="nav-index">บทที่ ${q.lesson}</span>`;
+
+        const jumpMini = document.createElement(`button`);
+        jumpMini.type = `button`;
+        jumpMini.className = `table-jump-btn`;
+        jumpMini.textContent = `ทบทวนบทที่ ${q.lesson}`;
+        jumpMini.onclick = function () { navigateToLesson(q.lesson); };
+        head.appendChild(jumpMini);
+
+        const promptP = document.createElement(`p`);
+        promptP.className = `quiz-prompt`;
+        promptP.textContent = `${q.id}. ${q.prompt}`;
+
+        const optsWrap = document.createElement(`div`);
+        optsWrap.className = `quiz-options`;
+
+        const chosenIdx = appState.quizAnswers[String(q.id)];
+        const isAnswered = typeof chosenIdx === `number`;
+
+        q.options.forEach(function (optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt-btn`;
+          btn.textContent = optText;
+
+          if (isAnswered) {
+            if (idx === q.answer) btn.classList.add(`is-correct`);
+            else if (idx === chosenIdx) btn.classList.add(`is-wrong`);
+          }
+
+          btn.onclick = function () {
+            appState.quizAnswers[String(q.id)] = idx;
+            renderQuiz();
+            savePersistentState();
+          };
+          optsWrap.appendChild(btn);
+        });
+
+        const fb = document.createElement(`div`);
+        fb.className = `quiz-feedback`;
+        if (isAnswered) {
+          const ok = chosenIdx === q.answer;
+          fb.classList.add(`is-visible`, ok ? `is-ok` : `is-err`);
+          const fbText = document.createElement(`span`);
+          fbText.textContent = ok ? `✓ ถูกต้อง! ${q.note}` : `✗ ลองดูใหม่: ${q.note}`;
+          fb.appendChild(fbText);
+          fb.appendChild(createSmallPlayButton(q.fullSentence, `ฟังประโยคเฉลย: ${q.fullSentence}`, card));
+        }
+
+        card.appendChild(head);
+        card.appendChild(promptP);
+        card.appendChild(optsWrap);
+        card.appendChild(fb);
+        grid.appendChild(card);
+      });
+
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const meta = document.getElementById(`quiz-score-meta`);
+      if (!meta) return;
+      let correctCount = 0;
+      QUIZ_DATA.forEach(function (q) {
+        if (appState.quizAnswers[String(q.id)] === q.answer) correctCount += 1;
+      });
+      meta.textContent = `ตอบถูก ${correctCount} / ${QUIZ_DATA.length} ข้อ`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `คลิกอีกครั้งเพื่อยืนยันรีเซ็ต`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `รีเซ็ตคำตอบ`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      savePersistentState();
+    }
+
+    /* =========================================================================
+       5. NAVIGATION, RESPONSIVE SIDEBAR, VIEW MODE & SEARCH
+       ========================================================================= */
+    function openMobileSidebar() {
+      const sb = document.getElementById(`sidebar`);
+      const bd = document.getElementById(`mobile-backdrop`);
+      if (sb) sb.classList.add(`is-open`);
+      if (bd) bd.classList.add(`is-open`);
+    }
+
+    function closeMobileSidebar() {
+      const sb = document.getElementById(`sidebar`);
+      const bd = document.getElementById(`mobile-backdrop`);
+      if (sb) sb.classList.remove(`is-open`);
+      if (bd) bd.classList.remove(`is-open`);
+    }
+
+    function setActiveNavButton(navId) {
+      appState.activeNavId = navId;
+      document.querySelectorAll(`.nav-btn[data-nav]`).forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-nav`) === navId);
+      });
+    }
+
+    function jumpToSection(sectionId) {
+      closeMobileSidebar();
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+        setActiveNavButton(sectionId);
+      }
+    }
+
+    function navigateTo(sectionId) {
+      if (appState.viewMode === `focus` && (sectionId === `overview-section` || sectionId === `quiz-section`)) {
+        /* Keep overview/quiz accessible anytime even in focus mode */
+      }
+      jumpToSection(sectionId);
+    }
+
+    function navigateToLesson(lessonId) {
+      closeMobileSidebar();
+      appState.focusedLessonId = lessonId;
+      if (appState.searchQuery.trim() !== ``) {
+        appState.searchQuery = ``;
+        const sInput = document.getElementById(`search-input`);
+        if (sInput) sInput.value = ``;
+      }
+      applyLessonVisibility();
+      setActiveNavButton(`lesson-${lessonId}`);
+
+      const target = document.getElementById(`lesson-${lessonId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      savePersistentState();
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode === `focus` ? `focus` : `all`;
+      const allBtn = document.getElementById(`mode-all-btn`);
+      const focusBtn = document.getElementById(`mode-focus-btn`);
+      const pager = document.getElementById(`focus-pager`);
+
+      if (allBtn) allBtn.classList.toggle(`is-active`, appState.viewMode === `all`);
+      if (focusBtn) focusBtn.classList.toggle(`is-active`, appState.viewMode === `focus`);
+      if (pager) pager.style.display = appState.viewMode === `focus` ? `inline-flex` : `none`;
+
+      applyLessonVisibility();
+      savePersistentState();
+    }
+
+    function stepFocusLesson(delta) {
+      let next = appState.focusedLessonId + delta;
+      if (next < 1) next = 16;
+      if (next > 16) next = 1;
+      navigateToLesson(next);
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val || ``;
+      applyLessonVisibility();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = ``;
+      const sInput = document.getElementById(`search-input`);
+      if (sInput) sInput.value = ``;
+      applyLessonVisibility();
+    }
+
+    function applyLessonVisibility() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      const statusEl = document.getElementById(`filter-status-text`);
+      const emptyBox = document.getElementById(`search-empty-state`);
+      let visibleCount = 0;
+
+      document.querySelectorAll(`.lesson-section`).forEach(function (sec) {
+        const lid = Number(sec.getAttribute(`data-lesson-id`));
+        let show = true;
+
+        if (q !== ``) {
+          const textContent = (sec.textContent || ``).toLowerCase();
+          show = textContent.includes(q);
+        } else if (appState.viewMode === `focus`) {
+          show = lid === appState.focusedLessonId;
+        }
+
+        sec.classList.toggle(`is-hidden`, !show);
+        if (show) visibleCount += 1;
+      });
+
+      /* Filter sidebar buttons when searching */
+      document.querySelectorAll(`#sidebar-lessons-list .nav-btn`).forEach(function (btn) {
+        const targetId = btn.getAttribute(`data-nav`);
+        const sec = document.getElementById(targetId);
+        if (q !== `` && sec) {
+          btn.style.display = sec.classList.contains(`is-hidden`) ? `none` : `flex`;
+        } else {
+          btn.style.display = `flex`;
+        }
+      });
+
+      if (emptyBox) {
+        emptyBox.classList.toggle(`is-visible`, visibleCount === 0);
+      }
+
+      if (statusEl) {
+        if (q !== ``) {
+          statusEl.textContent = `พบ ${visibleCount} จาก 16 บทเรียน ที่ตรงกับ "${appState.searchQuery.trim()}"`;
+        } else if (appState.viewMode === `focus`) {
+          statusEl.textContent = `โหมดโฟกัส: กำลังแสดงบทที่ ${appState.focusedLessonId} / 16`;
+        } else {
+          statusEl.textContent = `กำลังแสดงครบทั้ง 16 บทเรียน`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       6. PROGRESS TRACKING & NOTEBOOK SHIM STATE PERSISTENCE
+       ========================================================================= */
+    function updateProgressUI() {
+      const count = appState.completedLessons.length;
+      const pct = Math.round((count / LESSONS_DATA.length) * 100);
+      const progLbl = document.getElementById(`progress-label`);
+      const progFill = document.getElementById(`progress-fill`);
+      const kpiComp = document.getElementById(`kpi-completed`);
+
+      if (progLbl) progLbl.textContent = `${count} / ${LESSONS_DATA.length} บท`;
+      if (progFill) progFill.style.width = `${pct}%`;
+      if (kpiComp) kpiComp.textContent = `${count} / ${LESSONS_DATA.length}`;
+    }
+
+    function toggleLessonComplete(lessonId) {
+      const idx = appState.completedLessons.indexOf(lessonId);
+      if (idx === -1) {
+        appState.completedLessons.push(lessonId);
+      } else {
+        appState.completedLessons.splice(idx, 1);
+      }
+
+      const btn = document.querySelector(`[data-done-lesson="${lessonId}"]`);
+      if (btn) {
+        const isDone = idx === -1;
+        btn.classList.toggle(`is-done`, isDone);
+        btn.innerHTML = isDone
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>สอนแล้ว / เข้าใจแล้ว</span>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span>ทำเครื่องหมายว่าเรียนแล้ว</span>`;
+      }
+
+      renderSidebarLessons();
+      setActiveNavButton(appState.activeNavId);
+      updateProgressUI();
+      savePersistentState();
+    }
+
+    async function savePersistentState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedVoiceURI: appState.selectedVoiceURI,
+            speechRate: appState.speechRate,
+            viewMode: appState.viewMode,
+            focusedLessonId: appState.focusedLessonId,
+            completedLessons: appState.completedLessons,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (err) {
+          /* Non-fatal if host rejects transient update */
+        }
+      }
+    }
+
+    async function loadPersistentState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedVoiceURI === `string`) appState.selectedVoiceURI = saved.selectedVoiceURI;
+            if (typeof saved.speechRate === `number`) appState.speechRate = saved.speechRate;
+            if (saved.viewMode === `focus` || saved.viewMode === `all`) appState.viewMode = saved.viewMode;
+            if (typeof saved.focusedLessonId === `number`) appState.focusedLessonId = saved.focusedLessonId;
+            if (Array.isArray(saved.completedLessons)) appState.completedLessons = saved.completedLessons;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          /* Fall back to clean initial state */
+        }
+      }
+    }
+
+    /* ScrollSpy to keep Side Nav synchronized while scrolling */
+    function initScrollObserver() {
+      if (!(`IntersectionObserver` in window)) return;
+      const targets = document.querySelectorAll(`#overview-section, #voice-studio-section, .lesson-section, #quiz-section`);
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && entry.target && entry.target.id) {
+            setActiveNavButton(entry.target.id);
+          }
+        });
+      }, { rootMargin: `-15% 0px -70% 0px`, threshold: 0.05 });
+
+      targets.forEach(function (el) { observer.observe(el); });
+    }
+
+    /* =========================================================================
+       7. INITIALIZATION
+       ========================================================================= */
+    async function initDashboard() {
+      await loadPersistentState();
+
+      updateRateUI(appState.speechRate);
+      renderOverviewTable();
+      renderSidebarLessons();
+      renderAllLessons();
+      renderQuiz();
+      updateProgressUI();
+      setViewMode(appState.viewMode);
+
+      /* Web Speech API Voice Loading with full voiceschanged support */
+      if (`speechSynthesis` in window) {
+        populateVoices();
+        if (typeof window.speechSynthesis.addEventListener === `function`) {
+          window.speechSynthesis.addEventListener(`voiceschanged`, populateVoices);
+        }
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+
+        /* Retry polling briefly for browsers that populate getVoices() asynchronously */
+        let attempts = 0;
+        voicesRetryTimer = setInterval(function () {
+          attempts += 1;
+          const voices = window.speechSynthesis.getVoices() || [];
+          if (voices.length > 0 || attempts >= 8) {
+            populateVoices();
+            if (voices.length > 0 || attempts >= 8) {
+              clearInterval(voicesRetryTimer);
+            }
+          }
+        }, 250);
+      } else {
+        populateVoices();
+      }
+
+      initScrollObserver();
+
+      document.addEventListener(`keydown`, function (e) {
+        if (e.key === `Escape`) closeMobileSidebar();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initDashboard);
+  </script>
+</body>
+</html>
